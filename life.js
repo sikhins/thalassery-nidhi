@@ -100,7 +100,7 @@ export function Life(c){
   document.querySelectorAll('.jb').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,pc=$('pop').checked,cost=PIC[i][0]+(pc?30:0);c.shut();if(!spend(cost))return;if(pc){L.food=Math.min(100,L.food+15);mark()}c.say(x.cinL);await c.cinema(i,x.films[i][0],x.the);c.say(x.cinE)})}
  function autoPage(){const x=X();c.open(`<h2>${x.auto}</h2><p>${x.where}</p><div class="ls">${RIDE.map(([k,p],i)=>`<button class="jb" data-i="${i}"><span><b>${x.go[k]}</b></span><em>₹${p}</em></button>`).join('')}<button class="jb" id="dr"${pz?.owns(1)?'':' hidden'}><span><b>${x.drive}</b><i>${x.driven}</i></span></button></div><button id="no">${x.close}</button>`);$('no').onclick=c.shut;$('dr').onclick=()=>{c.shut();wheel()};if(pz?.owns(3)){const e=document.createElement('button');e.className='alt';e.textContent=au.kind==='car'?pz.txt().aut:pz.txt().car;e.onclick=()=>{au.kind=au.kind==='car'?'auto':'car';c.shut();c.ride()};$('no').after(e)}
   document.querySelectorAll('.jb[data-i]').forEach(b=>b.onclick=()=>{const[,p,x0,z0]=RIDE[b.dataset.i];c.shut();if(L.cash<p){spend(p);return}if(c.drive.ride(x0,z0,mark))spend(p)})}
- function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
+ function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
  // ---- chat: the newest line travels with your position, so it reaches everyone in the room
  const log=$('log'),heads=new Map();let lastSay=0;
  function bubble(P,s){const o=heads.get(P);if(o)P.g.remove(o.m);const m=c.tag(s,0xffffff);m.position.y=2.42;P.g.add(m);heads.set(P,{m,t:6})}
