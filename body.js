@@ -1,0 +1,21 @@
+// Arms and legs that reach for real things: a plate, a glass, a phone, a handlebar, the floor of the auto.
+export function Body(THREE){
+ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion(),S=V(),E=V(),H=V(),T=V(),D=V(),P0=V(),a1=V(),a2=V(),a3=V(),b1=V(),b2=V(),b3=V(),pq=Q(),dq=Q(),pi=Q(),m1=new THREE.Matrix4(),m2=new THREE.Matrix4(),q3=Q(),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+ // turn a bone by a rotation given in the world
+ function spin(b,q){b.parent.getWorldQuaternion(pq);b.quaternion.premultiply(pi.copy(pq).invert().multiply(q).multiply(pq));b.updateMatrixWorld(true)}
+ // two bones and a joint: put the end at a point, with the joint pushed towards the pole
+ function reach(P,A,F,N,to,pole){const a=P.b[A],f=P.b[F],n=P.b[N];if(!a||!f||!n)return;a.getWorldPosition(S);f.getWorldPosition(E);n.getWorldPosition(H);const u=E.distanceTo(S),l=H.distanceTo(E);D.subVectors(to,S);const d=cl(D.length(),Math.abs(u-l)+.02,u+l-.004);D.normalize();const c=cl((u*u+d*d-l*l)/(2*u*d),-1,1);P0.copy(pole).addScaledVector(D,-pole.dot(D)).normalize();T.copy(S).addScaledVector(D,u*c).addScaledVector(P0,u*Math.sqrt(1-c*c));
+  spin(a,dq.setFromUnitVectors(a1.subVectors(E,S).normalize(),a2.subVectors(T,S).normalize()));f.getWorldPosition(E);n.getWorldPosition(H);T.copy(S).addScaledVector(D,d);spin(f,dq.setFromUnitVectors(a1.subVectors(H,E).normalize(),a2.subVectors(T,E).normalize()))}
+ // which way the fingers point and which way the palm looks
+ function hand(P,s,fing,palm){const h=P.b[s+'Hand'],m=P.b[s+'HandMiddle1'],i=P.b[s+'HandIndex1'],p=P.b[s+'HandPinky1'];if(!h||!m||!i||!p)return;h.getWorldPosition(S);m.getWorldPosition(E);i.getWorldPosition(H);p.getWorldPosition(T);const k=s==='Left'?1:-1;a1.subVectors(E,S).normalize();a2.subVectors(H,T);a3.crossVectors(a1,a2).multiplyScalar(k).normalize();a2.crossVectors(a3,a1);b1.copy(fing).normalize();b3.copy(palm).addScaledVector(b1,-palm.dot(b1)).normalize();b2.crossVectors(b3,b1);m1.makeBasis(a1,a2,a3);m2.makeBasis(b1,b2,b3);spin(h,dq.setFromRotationMatrix(m2.multiply(m1.transpose())))}
+ function curl(P,s,a,th=.35,spread=0){const i=P.b[s+'HandIndex1'],p=P.b[s+'HandPinky1'];if(!i||!p)return;i.getWorldPosition(H);p.getWorldPosition(T);a2.subVectors(H,T).normalize().multiplyScalar(s==='Left'?-1:1);dq.setFromAxisAngle(a2,1);['Index','Middle','Ring','Pinky'].forEach((f,k)=>{for(let j=1;j<4;j++){const b=P.b[s+'Hand'+f+j];if(b)spin(b,q3.setFromAxisAngle(a2,a*(j===1?.8:1)*(1+k*spread)))}});for(let j=2;j<4;j++){const b=P.b[s+'HandThumb'+j];if(b)spin(b,q3.setFromAxisAngle(a2,th))}}
+ const at=(P,n,o)=>(P.b[n]||P.b.Head).getWorldPosition(o);
+ // the mouth opens: for a bite, for tea, for words
+ function jaw(P,a){const j=P.b.Bip01_MJaw;if(!j||a<.004)return;a1.set(1,0,0).applyQuaternion(P.g.quaternion);spin(j,q3.setFromAxisAngle(a1,a))}
+ // sitting: hips on the seat, feet on the floor, hands where they belong. Everything in the vehicle's own metres.
+ const L=V(),W=V(),fwd=V(),up=V(0,1,0),rt=V(),pole=V();function local(p,y,x,h,z,o){const c=Math.cos(y),s=Math.sin(y);return o.set(p.x+x*c+z*s,p.y+h,p.z-x*s+z*c)}
+ const SEAT={drive:{hip:[0,.76,.02],feet:[.15,.39,.46],hands:[.255,1.0,.50]},ride:{hip:[0,.82,-.70],feet:[.12,.40,-.26],hands:[.15,.86,-.40]}};
+ function sit(P,p,y,mode){const c=SEAT[mode]||SEAT.drive,g=P.g;g.rotation.set(0,y,0);g.position.set(p.x,p.y,p.z);g.updateMatrixWorld(true);const hp=P.b.Hips;hp.getWorldPosition(W);local(p,y,...c.hip,L);g.position.add(L.sub(W));g.updateMatrixWorld(true);fwd.set(Math.sin(y),0,Math.cos(y));rt.set(-Math.cos(y),0,Math.sin(y));
+  for(const[s,k]of[['Left',1],['Right',-1]]){local(p,y,k*c.feet[0],c.feet[1],c.feet[2],L);reach(P,s+'UpLeg',s+'Leg',s+'Foot',L,pole.copy(up).addScaledVector(fwd,.9).addScaledVector(rt,-k*.12));
+   local(p,y,k*c.hands[0],c.hands[1]+(mode==='drive'?.02:0),c.hands[2]-(mode==='drive'?.07:0),L);reach(P,s+'Arm',s+'ForeArm',s+'Hand',L,pole.copy(rt).multiplyScalar(-k*.55).addScaledVector(up,-1).addScaledVector(fwd,-.25));if(mode==='drive'){hand(P,s,a3.copy(fwd).addScaledVector(up,-.25).clone(),up.clone().multiplyScalar(-1).addScaledVector(fwd,.15));curl(P,s,.95,.5)}else{hand(P,s,fwd.clone().addScaledVector(up,-.35),up.clone().multiplyScalar(-1));curl(P,s,.22,.1)}}}
+ return{reach,hand,curl,jaw,sit,at,spin,V}}

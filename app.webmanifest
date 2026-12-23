@@ -1,0 +1,1 @@
+{"name": "Thalassery Nidhi", "short_name": "Thalassery", "start_url": "./", "scope": "./", "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "landscape", "background_color": "#0b0c0f", "theme_color": "#0b0c0f", "icons": [{"src": "./icon.png", "sizes": "512x512", "type": "image/png"}]}
