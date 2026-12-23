@@ -26,7 +26,7 @@ export function Drive(c){
  const XC=new Set(),o9={},point=k=>route?at(route,Math.min(route[route.length-1].s,sNow+k),G.auto?LANE:0,o9):null;
  const room=()=>{const fx=Math.sin(au.yaw),fz=Math.cos(au.yaw);let m=99;for(const t of[...T,...XC])if(t.P){const a=(t.x-au.p.x)*fx+(t.z-au.p.z)*fz,b=Math.abs((t.x-au.p.x)*fz-(t.z-au.p.z)*fx);if(a>0&&b<1.6)m=Math.min(m,a-LEN[t.k]-1.4)}return m};
  // ---- traffic
- const T=[],KIND=LOW?['auto','car1','busb','auto']:['auto','busb','car1','auto','car3','busr','auto','car2'],LEN={auto:1.4,car1:2,car2:2,car3:2,busb:4.9,busr:4.9},SPD={auto:8,car1:9.5,car2:10,car3:9,busb:8,busr:8};let ready=false;
+ const T=[],KIND=LOW?['auto','car1','busb','auto']:['auto','busb','car1','auto','car3','busr','car4','auto','car2'],LEN={auto:1.4,car1:2.2,car2:1.95,car3:1.95,car4:2.2,busb:4.9,busr:4.9},SPD={auto:8,car1:9.5,car2:10,car3:9,car4:9,busb:8,busr:8};let ready=false;
  function make(){for(const k of KIND){const w=[],g=k==='auto'?c.newAuto(w):new THREE.Group();if(k!=='auto'){g.add(c.clone(k));scene.add(g)}g.visible=false;T.push({k,g,w,P:null,s:0,v:0,x:0,z:0,y:0,ho:0})}ready=true}
  function spawn(t){const p=pl.p;for(let i=0;i<12;i++){const a=Math.random()*N.length|0,d=Math.hypot(N[a].x-p.x,N[a].z-p.z);if(d<(LOW?55:70)||d>(LOW?120:170))continue;const b=Math.random()*N.length|0,P=path(N[a].x,N[a].z,N[b].x,N[b].z);if(!P||P[P.length-1].s<90)continue;if(T.some(o=>o!==t&&o.P&&Math.hypot(o.x-N[a].x,o.z-N[a].z)<16))continue;t.P=P;t.s=0;t.v=SPD[t.k]*.7;const q=at(P,0,LANE,o1);t.y=q.y;t.x=q.x;t.z=q.z;t.g.visible=true;return}}
  const o2={};let sT=0;

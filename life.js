@@ -101,7 +101,7 @@ export function Life(c){
   document.querySelectorAll('.jb').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,pc=$('pop').checked,cost=PIC[i][0]+(pc?30:0);c.shut();if(!spend(cost))return;if(pc){L.food=Math.min(100,L.food+15);mark()}c.say(x.cinL);await c.cinema(i,x.films[i][0],x.the);c.say(x.cinE)})}
  function autoPage(){const x=X();c.open(`<h2>${x.auto}</h2><p>${x.where}</p><div class="ls">${RIDE.map(([k,p],i)=>`<button class="jb" data-i="${i}"><span><b>${x.go[k]}</b></span><em>₹${p}</em></button>`).join('')}<button class="jb" id="dr"${mayDrive()?'':' hidden'}><span><b>${x.drive}</b><i>${x.driven}</i></span></button></div><button id="no">${x.close}</button>`);$('no').onclick=c.shut;$('dr').onclick=()=>{c.shut();wheel()};if(pz?.owns(3)){const e=document.createElement('button');e.className='alt';e.textContent=au.kind==='car'?pz.txt().aut:pz.txt().car;e.onclick=()=>{au.kind=au.kind==='car'?'auto':'car';c.shut();c.ride()};$('no').after(e)}
   document.querySelectorAll('.jb[data-i]').forEach(b=>b.onclick=()=>{const[,p,x0,z0]=RIDE[b.dataset.i];c.shut();if(L.cash<p){spend(p);return}if(c.drive.ride(x0,z0,mark))spend(p)})}
- function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
+ function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
  // ---- chat: the newest line travels with your position, so it reaches everyone in the room
  const log=$('log'),heads=new Map();let lastSay=0;
  function bubble(P,s){const o=heads.get(P);if(o)P.g.remove(o.m);const m=c.tag(s,0xffffff);m.position.y=2.42;P.g.add(m);heads.set(P,{m,t:6})}
@@ -115,7 +115,7 @@ export function Life(c){
  $('bd').onclick=jobsPage;$('coins').onclick=profile;chips();store();
  return{L,pay:n=>spend(n),line:(a,b)=>line(a,tidy(b)),avSaved(){mark()},begin,jobsPage,profile,menu,autoPage,send,heard,chat,gain,get job(){return job},level,
   pzBegin(o){const k={...c,...o,L,mark,gain,stall,pay:n=>spend(n),name:()=>net.name||'',net,top,jobOn:()=>!!job||G.hunt||ms?.on>=0};pz=Shop(k);this.pz=pz;pz.begin();ms=Missions({...k,jobsPage,clearJob(){G.hunt=false;clear()},award:(a,b)=>pz.award(a,b),owns:i=>pz.owns(i),own:i=>pz.own(i),mine:()=>pz.mine(),board:()=>pz.board()});this.ms=ms},welcome(){const x=X();if(L.n.hi)return;L.n.hi=1;L.met=true;mark();if(ms)return;c.open(`<h2>${x.welcome}</h2><p class="h">${x.intro}</p><button id="ok">${x.see}</button>`);$('ok').onclick=()=>{c.shut();jobsPage()}},
-  chips,speed:()=>(item?.72:1),tired:()=>L.food<8,
+  hint(){ms?.hint()},chips,speed:()=>(item?.72:1),tired:()=>L.food<8,
   target(){if(G.hunt)return null;if(!job)return ms?.target()??null;const q=job.st[job.i];if(!q)return null;const x=q.auto?au.p.x:q.x,z=q.auto?au.p.z:q.z;return V(x,ground(x,z,hgt(x,z)+.8),z)},
   goal(){if(G.hunt)return null;if(!job)return ms?.goal()??X().none;const q=job.st[job.i];if(!q)return'';const s=X().s[q.goal],n=job.limit?Math.ceil(job.limit-job.t):0;return(typeof s==='function'?s(X().go[job.to]):s)+(job.k==='clean'||job.k==='load'?` ${job.i}/${job.st.length}`:'')+(n>0?` <b>${n}s</b>`:'')},
   find(){{const q=ms?.find();if(q||G.hold)return q}const q=!G.hunt&&job?.st[job.i];if(q&&q.act&&d2(q.x,q.z)<q.r&&!!q.car===!!G.auto){if(q.car&&Math.abs(au.v)>2.2)return null;return{l:X().a[q.act],f:step}}
