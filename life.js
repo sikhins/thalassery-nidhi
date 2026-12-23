@@ -112,7 +112,7 @@ export function Life(c){
  $('ch').onclick=()=>chat();bar.onsubmit=e=>{e.preventDefault();send(inp.value);inp.value='';chat(false)};inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')chat(false)};inp.onkeyup=e=>e.stopPropagation();
  addEventListener('keydown',e=>{if(e.code==='KeyT'&&bar.hidden&&$('modal').hidden&&G.mode==='play'&&!e.repeat){e.preventDefault();chat(true)}if(e.code==='KeyJ'&&bar.hidden&&$('modal').hidden&&G.mode==='play')jobsPage()});
  $('bd').onclick=jobsPage;$('coins').onclick=profile;chips();store();
- return{L,avSaved(){mark()},begin,jobsPage,profile,menu,autoPage,send,heard,chat,gain,get job(){return job},level,
+ return{L,pay:n=>spend(n),avSaved(){mark()},begin,jobsPage,profile,menu,autoPage,send,heard,chat,gain,get job(){return job},level,
   pzBegin(o){pz=Puzzle({...c,...o,L,mark,gain,stall,pay:n=>spend(n),name:()=>net.name||''});this.pz=pz;pz.begin()},welcome(){const x=X();if(L.n.hi)return;L.n.hi=1;L.met=true;mark();if(pz){pz.hello();return}c.open(`<h2>${x.welcome}</h2><p class="h">${x.intro}</p><button id="ok">${x.see}</button>`);$('ok').onclick=()=>{c.shut();jobsPage()}},
   chips,speed:()=>(item?.72:1),tired:()=>L.food<8,
   target(){if(G.hunt)return null;if(!job)return pz?.target()??null;const q=job.st[job.i];if(!q)return null;const x=q.auto?au.p.x:q.x,z=q.auto?au.p.z:q.z;return V(x,ground(x,z,hgt(x,z)+.8),z)},
