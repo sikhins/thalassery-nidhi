@@ -163,6 +163,12 @@ b,strong{font-weight:650}
 @media (orientation:landscape) and (max-height:520px){#title{overflow:auto}#title h1{font-size:min(64px,17vh)}#title h1::after{margin-top:.12em;height:3px}#cap{font-size:18px;width:min(50vw,560px)}#goal{font-size:15px}#pg h2{font-size:30px}}
 #fs{position:absolute;left:188px;top:84px;width:44px;height:44px;border-radius:4px;background:var(--glass);color:#f4efe6;display:grid;place-items:center;pointer-events:auto}#fs[hidden]{display:none}@media (orientation:portrait){#fs{top:122px}}@media (orientation:landscape) and (max-height:520px){#fs{left:calc(max(12px,env(safe-area-inset-left)) + 164px);top:74px}}
 @media (orientation:landscape) and (max-height:520px) and (hover:hover){#act{transform:none}}
+body:has(#call:not([hidden])) :is(#go,#km){visibility:hidden}
+/* driving buttons: speed, then Auto Drive or Stop, then the action, never on top of each other */
+@media (hover:hover) and (pointer:fine){#km{bottom:18px}#go{bottom:62px}#act{bottom:126px}}
+@media (orientation:landscape) and (max-height:520px){#km{bottom:14px}#go{bottom:56px}#act{bottom:96px}}
+@media (orientation:landscape) and (min-height:521px) and (hover:none){#km{bottom:22px}#go{bottom:66px}}
+@media (orientation:portrait) and (hover:none){#km{bottom:182px}#go{bottom:226px}#fs{left:auto;right:max(12px,env(safe-area-inset-right));top:270px}}
 </style>
 <div id="jz" hidden></div>
 <div id="cin" hidden aria-live="polite"><b></b></div>
