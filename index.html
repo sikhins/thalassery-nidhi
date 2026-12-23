@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8">
 <title>തലശ്ശേരി നിധി</title>
-<meta name="description" content="തലശ്ശേരി കോട്ടയും കടൽപ്പാലവും ചുറ്റി ഒരു 3D നിധിവേട്ട. Designed by Sikhin S Panoor.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chilanka&family=Manjari:wght@400;700&display=swap">
 <style>@font-face{font-family:"Baloo Nidhi";font-weight:800;font-display:swap;src:url(./fonts/baloo-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+20B9}@font-face{font-family:"Baloo Nidhi";font-weight:800;font-display:swap;src:url(./fonts/baloo-ml2.woff2) format("woff2");unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}</style>
 <style>
@@ -30,7 +29,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #cr{font-size:11px;opacity:.7;margin-top:12px}
 </style>
 <section id="title"><h1 id="tt">തലശ്ശേരി<br>നിധി</h1>
-<div><p id="tp"></p><label id="nw" hidden><span id="nl"></span><input id="nm" maxlength="14" autocomplete="off" enterkeyhint="done"></label><div id="row"><div id="ld" role="progressbar"><i></i></div><button class="go" id="play" hidden></button><button class="lk" id="cont" hidden></button><button class="lk" id="lang"></button></div><div id="keys"></div><div id="cr">3D people: Microsoft Rocketbox (MIT License, © Microsoft). Textures and props: Poly Haven (CC0).</div></div></section>
+<div><p id="tp"></p><label id="nw"><span id="nl"></span><input id="nm" maxlength="14" autocomplete="off" enterkeyhint="done"></label><div id="row"><div id="ld" role="progressbar"><i></i></div><button class="go" id="play" hidden></button><button class="lk" id="cont" hidden></button><button class="lk" id="avb"></button><button class="lk" id="lang"></button><claude-share></claude-share></div><div id="keys"></div><div id="cr">3D people: Microsoft Rocketbox (MIT License, © Microsoft). Textures and props: Poly Haven (CC0).</div></div></section>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}#hud button{pointer-events:auto}
@@ -53,6 +52,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #ch{background:#2a1512c4;border-radius:12px;width:44px;height:44px;display:grid;place-items:center}#ch svg{width:24px;stroke:#fff6e3;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #log{position:absolute;left:12px;top:96px;width:min(62vw,340px);display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:15px}#log div{background:#2a1512b8;border-radius:10px;padding:5px 11px 2px;overflow-wrap:anywhere;max-width:100%;transition:opacity 1s}#log b{color:var(--gold)}#log .old{opacity:0}
 #cb{position:absolute;left:12px;right:12px;bottom:20px;max-width:560px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}#cq{display:flex;gap:8px;flex-wrap:wrap;width:100%}#cq button,#cs{background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 15px 7px;font-weight:700;min-height:44px}#cs{background:var(--gold);color:var(--night)}#ci{flex:1;min-width:0;font:16px Manjari,sans-serif;height:46px;padding:5px 14px 0;border:0;border-radius:12px;background:#fff6e3;color:var(--ink);user-select:text;-webkit-user-select:text;touch-action:auto}
+#km{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#2a1512c4;border-radius:12px;padding:6px 14px 3px;font-weight:700;font-variant-numeric:tabular-nums}
+#hn{position:absolute;right:max(26px,4vw);bottom:34px;width:62px;height:62px;border-radius:50%;background:var(--gold);display:grid;place-items:center;z-index:1}#hn svg{width:30px;stroke:var(--night);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@media (orientation:landscape) and (max-height:520px){#hud{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}#title{padding:14px max(22px,env(safe-area-inset-left)) 14px}#title h1{font-size:46px}#title p{margin-bottom:8px;font-size:15px;max-width:52ch}#nw{margin-bottom:8px}#keys,#cr{margin-top:6px}#goal{left:max(12px,env(safe-area-inset-left));max-width:min(270px,34vw);font-size:14px}#tr{right:max(12px,env(safe-area-inset-right))}#sub{top:12px;right:calc(max(12px,env(safe-area-inset-right)) + 118px);flex-direction:row;flex-wrap:wrap-reverse;justify-content:flex-end;align-items:center;max-width:44vw}#stick{bottom:22px;left:max(26px,calc(env(safe-area-inset-left) + 12px))}#jump,#hn{bottom:22px;right:max(26px,calc(env(safe-area-inset-right) + 12px))}#act{bottom:96px;right:max(24px,calc(env(safe-area-inset-right) + 10px));max-width:38vw}#say{bottom:20px;width:min(46vw,440px)}#km{bottom:14px}#log{top:86px;width:32vw}#pg{max-height:94vh;padding-top:16px;width:min(100%,600px)}.ls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#cb{bottom:12px}.mz{max-height:62vh}}
+.mz{max-height:58vh;overflow:auto;border-radius:4px;touch-action:pan-x pan-y}#pg .mz canvas{width:920px;max-width:none}#zl{position:absolute;left:50%;top:40%;width:44px;height:44px;margin:-22px}#zl i{display:block;width:100%;height:100%;border-radius:50%;border:5px solid #2a151288;border-top-color:var(--gold);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
 .fl{position:absolute;left:50%;top:34%;transform:translateX(-50%);font:800 40px/1 "Baloo Nidhi",Manjari,sans-serif;color:#d9f59a;text-shadow:0 2px 0 #1d3a12,0 4px 16px #0009;animation:fl 1.9s ease-out forwards;white-space:nowrap}.fl.bad{color:#ffb49a;text-shadow:0 2px 0 #5a1a10,0 4px 16px #0009;font-size:32px}@keyframes fl{0%{opacity:0;margin-top:20px}15%{opacity:1}70%{opacity:1}100%{opacity:0;margin-top:-50px}}
 </style>
 <div id="vig"></div><div id="hud" hidden>
@@ -61,7 +64,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  <div id="sub"><button id="coins" aria-label="Profile"><i></i><span></span></button><div id="fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM9 4c-1 1.500 1 2.500 0 4M14 4c-1 1.500 1 2.500 0 4"/></svg><i><b id="fd"></b></i></div><div id="on" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.800.9 2.800 2.800 3 5.500"/></svg><span></span></div><button id="ch" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button><button id="wv" hidden><svg viewBox="0 0 24 24"><path d="M8 13V5.500a1.500 1.500 0 0 1 3 0V11M11 10V4a1.500 1.500 0 0 1 3 0v7M14 11V5.500a1.500 1.500 0 0 1 3 0V14c0 4-2.500 7-6 7-3 0-4.500-1.500-6-4l-2-3.500c-.8-1.500 1-2.600 2-1.500L8 15"/></svg></button><button id="snd" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button></div>
  <div id="ptr"><svg viewBox="0 0 30 30"><path d="M15 3l10 22-10-6-10 6z" fill="#ffc35c" stroke="#2a1512" stroke-width="2"/></svg></div>
  <div id="stick"><i></i></div><button id="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 14l7-7 7 7M5 20l7-7 7 7"/></svg></button>
- <div id="log" aria-live="polite"></div><form id="cb" hidden><div id="cq"></div><input id="ci" maxlength="70" autocomplete="off" enterkeyhint="send"><button id="cs" type="submit"></button></form>
+ <div id="km" hidden></div><button id="hn" hidden aria-label="Horn"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l8 5V5l-8 5zM18 9a4 4 0 0 1 0 6"/></svg></button><div id="zl" hidden><i></i></div><div id="log" aria-live="polite"></div><form id="cb" hidden><div id="cq"></div><input id="ci" maxlength="70" autocomplete="off" enterkeyhint="send"><button id="cs" type="submit"></button></form>
  <button id="act" hidden></button><div id="say" hidden aria-live="polite"></div>
 </div>
 
@@ -77,11 +80,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #pg h3{font:800 20px/1.2 "Baloo Nidhi",Manjari,sans-serif;color:var(--brick);margin:18px 0 6px}.rw{display:flex;justify-content:space-between;gap:14px;margin:0 0 6px}.rw.big{font-size:20px;border-top:2px solid #3a211433;padding-top:9px;margin:10px 0 16px}.ls{display:grid;gap:8px;margin:0 0 16px}
 #pg .jb{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:0;text-align:left;background:#fff6e3;color:var(--ink);padding:11px 14px 7px;font-weight:400}.jb span{display:grid}.jb i{font-style:normal;font-size:14px;line-height:1.35}.jb em{font:800 20px/1 "Baloo Nidhi",sans-serif;color:var(--brick);white-space:nowrap}
 #pg .alt{background:#3a2114}.cur{font-weight:700;margin:0 0 8px}.bar{height:9px;border-radius:9px;background:#3a211426;overflow:hidden;margin:0 0 14px}.bar i{display:block;height:100%;background:var(--brick)}#lb{margin:0 0 18px;padding-left:24px}#lb li b{float:right}#lb .me{color:var(--brick);font-weight:700}
+#cin{position:fixed;inset:0;z-index:14;pointer-events:none;display:grid;place-items:center;background:#0000;transition:background .9s}#cin b{font:800 clamp(30px,8vw,64px)/1.2 "Baloo Nidhi",Manjari,sans-serif;color:#ffe2a8;opacity:0;transition:opacity .9s;text-align:center;padding:0 24px;text-shadow:0 2px 24px #000}#cin.t{background:#000b}#cin.t b{opacity:1}#cin[hidden]{display:none}.pc{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;margin:4px 0 8px}.pc input{width:22px;height:22px;accent-color:var(--brick)}
+#av{position:fixed;z-index:16;left:0;right:0;bottom:0;background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom));max-height:56vh;overflow:auto;touch-action:pan-y}#av h2{font:800 22px/1 "Baloo Nidhi",Manjari,sans-serif;color:var(--brick);margin:0 0 10px}
+.ar{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;margin:0 0 9px}.ar span{font-weight:700;font-size:14px;line-height:1.2}.ar div{display:flex;flex-wrap:wrap;gap:7px}.ar button{min-width:36px;height:36px;border-radius:10px;background:#fff6e3;padding:4px 10px 0;font-weight:700;font-size:15px;border:3px solid #0000}.ar button[aria-pressed=true]{border-color:var(--brick)}#avd{margin-top:4px}
+@media (orientation:landscape){#av{left:auto;top:0;width:min(430px,50vw);max-height:none;border-radius:16px 0 0 16px;padding-right:max(18px,env(safe-area-inset-right))}}
 #lens{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0000 min(40vw,38vh),#1a0d0a min(40.6vw,38.6vh))}
 #lens i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border:2px solid #fff6e3aa;border-radius:50%}
 #lens svg{position:absolute;left:50%;top:50%;width:70px;margin:-35px;transform:rotate(-90deg)}
 #fade{position:fixed;inset:0;background:#ffd98a;opacity:0;pointer-events:none;z-index:14;transition:opacity .8s}
 </style>
+<div id="cin" hidden aria-live="polite"><b></b></div>
+<section id="av" hidden aria-label="Avatar"></section>
 <div id="lens" hidden><i></i><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="#ffc35c" stroke-width="5" stroke-dasharray="0 200"/></svg></div>
 <div id="fade"></div>
 <div id="modal" hidden><div id="pg" role="dialog" aria-modal="true"></div></div>
