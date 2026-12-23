@@ -28,11 +28,11 @@ export function Life(c){
  const{G,pl,au,net,V,THREE,scene,$,esc,hgt,ground}=c,X=()=>TXT[c.lang()],el=(t,o={})=>Object.assign(document.createElement(t),o);
  const L={cash:60,food:85,earned:0,jobs:0,n:{},met:false,at:0};let job=null,npc=null,item=null,litter=[],pet=0,petD=0,warn=0,dirty=false,ride=false,last=V(au.p.x,0,au.p.z);
  try{const o=JSON.parse(localStorage.getItem('tly-life'));if(o)merge(o)}catch{}
- function merge(o){for(const k of['cash','food','earned','jobs','at'])if(Number.isFinite(o[k])&&o[k]>=0)L[k]=o[k];if(o.n&&typeof o.n==='object')L.n={...o.n};L.met=!!o.met||L.met}
+ function merge(o){for(const k of['cash','food','earned','jobs','at'])if(Number.isFinite(o[k])&&o[k]>=0)L[k]=o[k];if(o.n&&typeof o.n==='object'){for(const k in L.n)delete L.n[k];Object.assign(L.n,o.n)}L.met=!!o.met||L.met}
  const level=()=>1+Math.floor(Math.sqrt(L.earned/120));
  // ---- saving: this device always, the shared store when the page has one
  let doc=null,busy=false,coll=null;const mark=()=>{L.at=Date.now();dirty=true;try{localStorage.setItem('tly-life',JSON.stringify(L))}catch{}chips()};
- async function store(){const k=window.claude;if(!k?.use)return;try{const[db,user]=await Promise.all([k.use('db'),k.use('user')]);if(!db)return;coll=db.collection('players');const id=await user?.id();if(!id)return;const d=db.doc('players/'+id),s=await d.get();if(s.exists&&(s.data().at||0)>L.at){let own=null;try{own=localStorage.getItem('tly-av')}catch{}if(!own&&s.data().av)c.wear(String(s.data().av));merge(s.data());chips()}doc=d;if(L.at)dirty=true}catch{}}
+ async function store(){const k=window.claude;if(!k?.use)return;try{const[db,user]=await Promise.all([k.use('db'),k.use('user')]);if(!db)return;coll=db.collection('players');const id=await user?.id();if(!id)return;const d=db.doc('players/'+id),s=await d.get();if(s.exists&&(s.data().at||0)>L.at){let own=null;try{own=localStorage.getItem('tly-av')}catch{}if(!own&&s.data().av)c.wear(String(s.data().av));merge(s.data());chips();pz?.sync()}doc=d;if(L.at)dirty=true}catch{}}
  async function flush(){if(!doc||busy||!dirty)return;busy=true;dirty=false;try{await doc.set({cash:Math.round(L.cash),food:Math.round(L.food),earned:Math.round(L.earned),jobs:L.jobs,n:L.n,met:L.met,at:L.at,nick:net.name||'',av:net.av})}catch(e){if(e?.code==='invalid_argument'||e?.code==='revoked')doc=null;else dirty=true}busy=false}
  setInterval(flush,8000);addEventListener('visibilitychange',()=>document.hidden&&flush());
  // ---- small helpers
@@ -100,7 +100,7 @@ export function Life(c){
   document.querySelectorAll('.jb').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,pc=$('pop').checked,cost=PIC[i][0]+(pc?30:0);c.shut();if(!spend(cost))return;if(pc){L.food=Math.min(100,L.food+15);mark()}c.say(x.cinL);await c.cinema(i,x.films[i][0],x.the);c.say(x.cinE)})}
  function autoPage(){const x=X();c.open(`<h2>${x.auto}</h2><p>${x.where}</p><div class="ls">${RIDE.map(([k,p],i)=>`<button class="jb" data-i="${i}"><span><b>${x.go[k]}</b></span><em>₹${p}</em></button>`).join('')}<button class="jb" id="dr"${pz?.owns(1)?'':' hidden'}><span><b>${x.drive}</b><i>${x.driven}</i></span></button></div><button id="no">${x.close}</button>`);$('no').onclick=c.shut;$('dr').onclick=()=>{c.shut();wheel()};if(pz?.owns(3)){const e=document.createElement('button');e.className='alt';e.textContent=au.kind==='car'?pz.txt().aut:pz.txt().car;e.onclick=()=>{au.kind=au.kind==='car'?'auto':'car';c.shut();c.ride()};$('no').after(e)}
   document.querySelectorAll('.jb[data-i]').forEach(b=>b.onclick=()=>{const[,p,x0,z0]=RIDE[b.dataset.i];c.shut();if(L.cash<p){spend(p);return}if(c.drive.ride(x0,z0,mark))spend(p)})}
- function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
+ function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
  // ---- chat: the newest line travels with your position, so it reaches everyone in the room
  const log=$('log'),heads=new Map();let lastSay=0;
  function bubble(P,s){const o=heads.get(P);if(o)P.g.remove(o.m);const m=c.tag(s,0xffffff);m.position.y=2.42;P.g.add(m);heads.set(P,{m,t:6})}
@@ -112,7 +112,7 @@ export function Life(c){
  $('ch').onclick=()=>chat();bar.onsubmit=e=>{e.preventDefault();send(inp.value);inp.value='';chat(false)};inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')chat(false)};inp.onkeyup=e=>e.stopPropagation();
  addEventListener('keydown',e=>{if(e.code==='KeyT'&&bar.hidden&&$('modal').hidden&&G.mode==='play'&&!e.repeat){e.preventDefault();chat(true)}if(e.code==='KeyJ'&&bar.hidden&&$('modal').hidden&&G.mode==='play')jobsPage()});
  $('bd').onclick=jobsPage;$('coins').onclick=profile;chips();store();
- return{L,pay:n=>spend(n),avSaved(){mark()},begin,jobsPage,profile,menu,autoPage,send,heard,chat,gain,get job(){return job},level,
+ return{L,pay:n=>spend(n),line:(a,b)=>line(a,tidy(b)),avSaved(){mark()},begin,jobsPage,profile,menu,autoPage,send,heard,chat,gain,get job(){return job},level,
   pzBegin(o){pz=Puzzle({...c,...o,L,mark,gain,stall,pay:n=>spend(n),name:()=>net.name||''});this.pz=pz;pz.begin()},welcome(){const x=X();if(L.n.hi)return;L.n.hi=1;L.met=true;mark();if(pz){pz.hello();return}c.open(`<h2>${x.welcome}</h2><p class="h">${x.intro}</p><button id="ok">${x.see}</button>`);$('ok').onclick=()=>{c.shut();jobsPage()}},
   chips,speed:()=>(item?.72:1),tired:()=>L.food<8,
   target(){if(G.hunt)return null;if(!job)return pz?.target()??null;const q=job.st[job.i];if(!q)return null;const x=q.auto?au.p.x:q.x,z=q.auto?au.p.z:q.z;return V(x,ground(x,z,hgt(x,z)+.8),z)},
