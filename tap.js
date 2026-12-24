@@ -2,7 +2,7 @@
 // Every question carries a clue. Read it, choose, and the road answers.
 import {BRAIN} from './brain.js';
 const TX={
-ml:{chance:'Chance',good:['Brilliant!','Super!','കലക്കി!','Smart!'],bad:'അയ്യോ!',slow:'സമയം കഴിഞ്ഞു!',lost:'Chance തീർന്നു',lv:'Mission',pol:'POLICE',dir:['മുന്നിൽ','വലത്ത്','പിന്നിൽ','ഇടത്ത്'],come:'Police വരുന്നുണ്ട്!',sec:n=>`${n} s പോയി`,
+ml:{ouch:'അയ്യോ! ഇടിച്ചു',chance:'Chance',good:['Brilliant!','Super!','കലക്കി!','Smart!'],bad:'അയ്യോ!',slow:'സമയം കഴിഞ്ഞു!',lost:'Chance തീർന്നു',lv:'Mission',pol:'POLICE',dir:['മുന്നിൽ','വലത്ത്','പിന്നിൽ','ഇടത്ത്'],come:'Police വരുന്നുണ്ട്!',sec:n=>`${n} s പോയി`,
  q:{
   bus:{h:'മുന്നിൽ Bus നിർത്തി',
    a:['ആളെ ഇറക്കുകയാണ്. എതിരെ വണ്ടി ഒന്നുമില്ല.',['Overtake ചെയ്യാം','Bus പോകുന്നത് വരെ കാക്കാം','Horn അടിച്ചു കൊണ്ടിരിക്കാം','ഇറങ്ങി വഴക്കിടാം'],'Bus കടന്നു പോയി','വെറുതെ സമയം പോയി'],
@@ -49,7 +49,7 @@ ml:{chance:'Chance',good:['Brilliant!','Super!','കലക്കി!','Smart!'],
   pass:{h:'സജി തൊട്ടു മുന്നിൽ',
    a:['സജി ഒരു Bus-ന്റെ പിന്നിൽ കുടുങ്ങി. വലത് വശം ഒഴിഞ്ഞു കിടക്കുന്നു.',['വലത്തൂടെ Overtake','സജിയുടെ പിന്നിൽ നിൽക്കാം','ഇടത്തൂടെ കുത്തിക്കയറ്റാം','Horn അടിക്കാം'],'പറന്നു പോയി!','അവസരം പോയി. സജി രക്ഷപ്പെട്ടു'],
    b:['സജി വലത് വശം അടച്ചു. ഇടത്ത് നല്ല വീതിയുണ്ട്.',['ഇടത്തൂടെ Overtake','വലത്തൂടെ ഇടിച്ചു കയറ്റാം','Horn അടിക്കാം','വിട്ടു കൊടുക്കാം'],'സജി വാ പൊളിച്ചു നിന്നു!','സജി വഴി അടച്ചു']}}},
-en:{chance:'Chances',good:['Brilliant!','Super!','Nice one!','Smart!'],bad:'Oh no!',slow:'Too slow!',lost:'No chances left',lv:'Mission',pol:'POLICE',dir:['ahead','right','behind','left'],come:'The police are coming!',sec:n=>`${n} s lost`,
+en:{ouch:'Ouch! You hit it',chance:'Chances',good:['Brilliant!','Super!','Nice one!','Smart!'],bad:'Oh no!',slow:'Too slow!',lost:'No chances left',lv:'Mission',pol:'POLICE',dir:['ahead','right','behind','left'],come:'The police are coming!',sec:n=>`${n} s lost`,
  q:{
   bus:{h:'A bus has stopped ahead',a:['People are getting off. Nothing is coming the other way.',['Overtake','Wait for the bus','Keep honking','Get out and argue'],'Past the bus','You waited for nothing'],b:['There is a bend past the bus. You cannot see who is coming.',['Wait until it moves','Overtake boldly','Honk and push through','Squeeze by on the left'],'A lorry was coming. Good that you waited!','A lorry in the bend! That was close']},
   kids:{h:'Children are crossing',a:['School is over. They are in the middle of the road.',['Stop and let them cross','Honk and go','Swerve round them','Flash the lights'],'They waved and went on','You scared them! People shouted at you'],b:['The children stand aside and wave you through.',['Go on slowly','Wait for them','Speed past','Switch off the engine'],'Wave and go!','Everybody waited for everybody']},
@@ -71,8 +71,8 @@ export function Tap(c,M){
  const box=$('ask'),LS={g:k=>{try{return localStorage.getItem(k)}catch{return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};let Q=null,todo=0,spec=0,odo=0,last=null,next=0,left=0,used=[],hold=0,things=[],cruise=0,cruiseT=0,kick=0,streak=0;
  const S={round:+LS.g('tly-rd')||0,at:+LS.g('tly-ri')||0};
  // how hard it is: the mission, and how many times the town has been won
- const level=()=>M.on<0?0:(c.L.n.ms>4||S.round?5*Math.max(S.round,1)+M.on:M.on),diff=()=>Math.min(9,level()),secs=()=>Math.max(4.5,13-diff()*.95),many=()=>Math.min(6,2+Math.floor(diff()*.62)),choices=()=>diff()<1?2:diff()<4?3:4;
- function begin(){end();left=diff()<1?3:diff()<6?2:1;todo=many();spec=Math.min(4,2+Math.floor(diff()/2));odo=0;last=null;next=34;used=[];streak=0}
+ const level=()=>M.on<0?(M.live()?c.L.n.auto||0:0):(c.L.n.ms>4||S.round?5*Math.max(S.round,1)+M.on:M.on),diff=()=>Math.min(9,level()),secs=()=>Math.max(4.5,13-diff()*.95),many=()=>Math.min(6,2+Math.floor(diff()*.62)),choices=()=>diff()<1?2:diff()<4?3:4;
+ function begin(){end();left=diff()<1?3:diff()<6?2:1;todo=many()+1;spec=Math.min(4,2+Math.floor(diff()/2));odo=0;last=null;next=34;used=[];streak=0}
  function end(){close_();for(const o of things)o.kill();things=[];todo=spec=0;hold=cruise=kick=0;G.slow=1;drive.shift?.(0)}
  function close_(){Q=null;box.hidden=true;document.body.classList.remove('ask');G.slow=1}
  // ---- what stands in the road
@@ -130,7 +130,9 @@ export function Tap(c,M){
   look(){const o=Q?.open&&!(Q.over>.7)?Q.o:null;if(!o)return null;const fx=Math.sin(au.yaw),fz=Math.cos(au.yaw);return{at:[au.p.x-fx*3.6-fz*1.5,au.p.y+3.3,au.p.z-fz*3.6+fx*1.5],to:[o.g.position.x,o.g.position.y+1,o.g.position.z],fov:innerWidth<innerHeight?58:44,k:4,ap:.0002}},
   label:()=>`${X().chance} ${left}`,name:()=>`${X().lv} ${level()+1}`,txt:X,
   won(i){if(c.L.n.ms>4){S.at=(i+1)%5;if(i===4)S.round++;LS.s('tly-rd',S.round);LS.s('tly-ri',S.at)}},
-  tick(dt){const rt=dt/(G.slow||1);for(const o of[...things]){roll(o,dt);if(o.dead)things.splice(things.indexOf(o),1)}if(hold>0)hold-=dt;if(cruiseT>0)cruiseT-=dt;if(M.on<0)return;
-   if(last)odo+=Math.min(3,Math.hypot(au.p.x-last.x,au.p.z-last.z));(last??=au.p.clone()).copy(au.p);
-   if(Q){if(!Q.open){Q.wait+=dt;const near=Q.o?Math.hypot(Q.o.x-au.p.x,Q.o.z-au.p.z)<15&&Math.abs(au.v)<4||Q.wait>7:Q.wait>.6;if(near&&!M.busy())open_()}else if(Q.over){if((Q.over+=rt)>Q.life)close_()}else{Q.t-=rt;Q.bar.style.transform=`scaleX(${cl(Q.t/Q.T,0,1)})`;Q.bar.classList.toggle('low',Q.t<3);if(Q.t<=0)answer(0,-1,null)}return}
-   const road=M.mode()==='road';if((road?todo:spec)>0&&G.auto&&!G.hold&&!M.busy()&&odo>next&&(!road||drive.left>40)){if(start()){road?todo--:spec--;odo=0;next=(road?46:40)-Math.min(18,diff()*3)+Math.random()*16}else next=odo+4}}}}
+  hit(q,s){for(const o of things)if(!o.done&&!o.hitd&&Math.hypot(o.x-q.x,o.z-q.z)<5.6){o.hitd=1;const n=5+Math.min(5,diff());streak=0;M.lose(n);c.bad();M.big(X().ouch,1.4,'no',`-${X().sec(n)}`);if(o.people.length&&o.k!=='busb'&&diff()>1)M.wanted(1);o.kids=o.kids||0;clear(o);return true}return false},
+  tick(dt){for(const o of[...things]){roll(o,dt);if(o.dead){things.splice(things.indexOf(o),1);continue}const dx=o.x-au.p.x,dz=o.z-au.p.z,d=Math.hypot(dx,dz),f=dx*Math.sin(au.yaw)+dz*Math.cos(au.yaw);
+    if(o.kind==='kids'&&!o.done&&d<17){o.kids=1;clear(o)}if((o.kind==='bus'||o.kind==='car')&&!o.done&&o.near>o.wait)clear(o);if(d<22)o.near=(o.near||0)+dt;
+    if(!o.past&&d<14&&f<-3.5){o.past=1;if(!o.hitd&&M.live()){streak++;const m=5+Math.min(5,diff())*2;c.gain(m);c.pluck(784,0,.08,.4);c.pluck(1175,.07,.1,.6);M.big(pick(X().good),1.1,'ok',`+₹${m}`)}if(!o.done&&o.kind==='work')o.done=.01}}
+   if(!M.live()){last=null;odo=0;return}if(last)odo+=Math.min(3,Math.hypot(au.p.x-last.x,au.p.z-last.z));(last??=au.p.clone()).copy(au.p);
+   if(todo>0&&G.auto&&!G.hold&&!G.ride&&M.mode()==='road'&&odo>next&&drive.left>62&&things.length<2&&!M.busy()){const k=pick(['bus','car','kids','work'].filter(q=>q!==used.at(-1))),p=drive.point(34),b=drive.point(1),a_=(y)=>Math.abs(Math.atan2(Math.sin(y-au.yaw),Math.cos(y-au.yaw)));let o=null;if(p&&b){const y=p.y,q=b.y;if(a_(y)<.45&&a_(q)<.4&&drive.room()>40)o=thing(k,'a')}if(o){o.kind=k;o.wait=5+Math.random()*4;used.push(k);todo--;odo=0;next=64-Math.min(24,diff()*3)+Math.random()*22}else next=odo+4}}}}
