@@ -2,7 +2,7 @@
 // Every question carries a clue. Read it, choose, and the road answers.
 import {BRAIN} from './brain.js';
 const TX={
-ml:{chance:'Chance',good:['Brilliant!','Super!','കലക്കി!','Smart!'],bad:'അയ്യോ!',slow:'സമയം കഴിഞ്ഞു!',lost:'Chance തീർന്നു',lv:'Level',pol:'POLICE',dir:['മുന്നിൽ','വലത്ത്','പിന്നിൽ','ഇടത്ത്'],come:'Police വരുന്നുണ്ട്!',sec:n=>`${n} s പോയി`,
+ml:{chance:'Chance',good:['Brilliant!','Super!','കലക്കി!','Smart!'],bad:'അയ്യോ!',slow:'സമയം കഴിഞ്ഞു!',lost:'Chance തീർന്നു',lv:'Mission',pol:'POLICE',dir:['മുന്നിൽ','വലത്ത്','പിന്നിൽ','ഇടത്ത്'],come:'Police വരുന്നുണ്ട്!',sec:n=>`${n} s പോയി`,
  q:{
   bus:{h:'മുന്നിൽ Bus നിർത്തി',
    a:['ആളെ ഇറക്കുകയാണ്. എതിരെ വണ്ടി ഒന്നുമില്ല.',['Overtake ചെയ്യാം','Bus പോകുന്നത് വരെ കാക്കാം','Horn അടിച്ചു കൊണ്ടിരിക്കാം','ഇറങ്ങി വഴക്കിടാം'],'Bus കടന്നു പോയി','വെറുതെ സമയം പോയി'],
@@ -49,7 +49,7 @@ ml:{chance:'Chance',good:['Brilliant!','Super!','കലക്കി!','Smart!'],
   pass:{h:'സജി തൊട്ടു മുന്നിൽ',
    a:['സജി ഒരു Bus-ന്റെ പിന്നിൽ കുടുങ്ങി. വലത് വശം ഒഴിഞ്ഞു കിടക്കുന്നു.',['വലത്തൂടെ Overtake','സജിയുടെ പിന്നിൽ നിൽക്കാം','ഇടത്തൂടെ കുത്തിക്കയറ്റാം','Horn അടിക്കാം'],'പറന്നു പോയി!','അവസരം പോയി. സജി രക്ഷപ്പെട്ടു'],
    b:['സജി വലത് വശം അടച്ചു. ഇടത്ത് നല്ല വീതിയുണ്ട്.',['ഇടത്തൂടെ Overtake','വലത്തൂടെ ഇടിച്ചു കയറ്റാം','Horn അടിക്കാം','വിട്ടു കൊടുക്കാം'],'സജി വാ പൊളിച്ചു നിന്നു!','സജി വഴി അടച്ചു']}}},
-en:{chance:'Chances',good:['Brilliant!','Super!','Nice one!','Smart!'],bad:'Oh no!',slow:'Too slow!',lost:'No chances left',lv:'Level',pol:'POLICE',dir:['ahead','right','behind','left'],come:'The police are coming!',sec:n=>`${n} s lost`,
+en:{chance:'Chances',good:['Brilliant!','Super!','Nice one!','Smart!'],bad:'Oh no!',slow:'Too slow!',lost:'No chances left',lv:'Mission',pol:'POLICE',dir:['ahead','right','behind','left'],come:'The police are coming!',sec:n=>`${n} s lost`,
  q:{
   bus:{h:'A bus has stopped ahead',a:['People are getting off. Nothing is coming the other way.',['Overtake','Wait for the bus','Keep honking','Get out and argue'],'Past the bus','You waited for nothing'],b:['There is a bend past the bus. You cannot see who is coming.',['Wait until it moves','Overtake boldly','Honk and push through','Squeeze by on the left'],'A lorry was coming. Good that you waited!','A lorry in the bend! That was close']},
   kids:{h:'Children are crossing',a:['School is over. They are in the middle of the road.',['Stop and let them cross','Honk and go','Swerve round them','Flash the lights'],'They waved and went on','You scared them! People shouted at you'],b:['The children stand aside and wave you through.',['Go on slowly','Wait for them','Speed past','Switch off the engine'],'Wave and go!','Everybody waited for everybody']},
