@@ -435,7 +435,7 @@ function steer(dt){const q=goAt();if(!q){stopNav();return[0,0]}const p=G.auto?au
  navS.t+=dt;if(navS.t>1.6){const m=Math.hypot(p.x-navS.x,p.z-navS.z);if(m<.5&&(!G.auto||drive.room()>4)){if(++navS.k>5){navS.k=0;stopNav();if(!(life?.ms?.on>=0||life?.job))say(t.blocked);return[0,0]}drive.replan();navS.t=0;navS.x=p.x;navS.z=p.z;return[0,0]}navS.k=0;navS.t=0;navS.x=p.x;navS.z=p.z}
  if(d<(G.auto?6:.8)||left<(G.auto?5:.9)){if(dest&&d<(G.auto?9:3.5))dest=null;stopNav();return[0,G.auto&&au.v>.5?1:0]}
  const o=drive.point(G.auto?4+Math.abs(au.v)*.6:Math.min(navS.k?.55:1.05,left)),yaw=Math.atan2(o.x-p.x,o.z-p.z);
- if(!G.auto)return[Math.sin(yaw-cv.yaw),Math.cos(yaw-cv.yaw)];
+ if(!G.auto){let w=yaw;if(T5)for(const v of drive.T)if(v.P&&Math.abs(v.v||0)<.8){const L=(v.k[0]==='b'?5:2)+.45,H=(v.k[0]==='b'?1.3:.9)+.45,f=Math.sin(v.y),h=Math.cos(v.y),X=p.x-v.x,Z=p.z-v.z,A=X*f+Z*h,B=X*h-Z*f;if(Math.abs(A)<L+1.3&&Math.abs(B)<H+.1&&Math.abs(A)>L-1&&Math.sign(A)*(Math.sin(yaw)*f+Math.cos(yaw)*h)<-.3){const u=(B<0?-1:1)*(navS.k%2?-1:1)*(H+.5),q=Math.sign(A)*(L+.25);w=Math.atan2(v.x+f*q+h*u-p.x,v.z+h*q-f*u-p.z);break}}return[Math.sin(w-cv.yaw),Math.cos(w-cv.yaw)]}
  let a=yaw-au.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));const lim=Math.min(10.5*clamp(1.12-Math.abs(a)*1.1,.22,1),Math.sqrt(Math.max(.4,left*3.2)),Math.max(0,(drive.room()-1.6)*1.1),drive.safe(au.v),life?.ms?.cap?.()??99);return[clamp(-a*2.2,-1,1),au.v<lim-.4?-1:au.v>lim+.6||lim<.1&&au.v>.05?1:0]}
 const jump=()=>{if(G.mode==='play'&&!G.auto&&!pl.air){pl.vy=4.6;pl.air=true}};
 $('jump').onclick=jump;$('act').onclick=()=>cur?.f();$('bm').onclick=$('mm').onclick=mapPage;

@@ -1,5 +1,5 @@
 // The postcards and the wall map of THALASSERY 50.
-import{PLACES,MAPW,MAPH}from './t50-data.js';import{LINES}from './t50-lines.js';import{done as count}from './t50-core.js';import{fare,limited}from './t50-bus.js';
+import{PLACES,MAPW,MAPH}from './t50-data.js';import{LINES}from './t50-lines.js';import{done as count}from './t50-core.js';import{price,tier}from './t50-price.js';
 const two=n=>String(n).padStart(2,'0'),el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};
 // the paper of a ticket: one colour for every side of the country. The picture is printed on it in one ink
 export const PAPER={T:'#f1b9ba',P:'#f0d583',K:'#b5d59c',M:'#a9cfe6',D:'#f2bd8a'},paperOf=p=>PAPER[PLACES[p-1].g]||'#f0d583';
@@ -9,12 +9,12 @@ export const artOf=p=>{const i=(p-1)%10;return{pp:paperOf(p),url:`url(./t50/art$
 // how much a name must shrink to stay on one line of the card
 let mc=null;const size=(t,font,px,room)=>{mc??=document.createElement('canvas').getContext('2d');mc.font=font;const w=mc.measureText(t).width/100*px;return Math.min(1,room/w)};
 // front: a bus ticket to the place. Back: who bought it first, and the day
-export function cardEl(q,lang){const P=PLACES[q.p-1],a=artOf(q.p),ml=lang==='ml',by=ml?'ആദ്യം എടുത്തത്':'First bought by',d=q.d.split('-').reverse().join('.'),far=limited(q.p),row=(...k)=>el('div',{className:'tkr'},...k);
+export function cardEl(q,lang){const P=PLACES[q.p-1],a=artOf(q.p),ml=lang==='ml',by=ml?'ആദ്യം എടുത്തത്':'First bought by',d=q.d.split('-').reverse().join('.'),far=tier(q.p),row=(...k)=>el('div',{className:'tkr'},...k);
  const m=el('b',{className:'m',textContent:P.m,lang:'ml'}),e=el('span',{className:'e',textContent:P.e.toUpperCase()});m.style.setProperty('--s',size(P.m,'800 100px Anek,"Noto Sans Malayalam",sans-serif',.150,.84).toFixed(3));e.style.setProperty('--s',size(P.e.toUpperCase(),'700 100px Anek,sans-serif',.075,.84).toFixed(3));
  const c=el('div',{className:'tcd'},el('div',{className:'in'},el('div',{className:'fr'},
-   row(el('span',{textContent:'തലശ്ശേരി 50',lang:'ml'}),el('span',{className:'no',textContent:'No '+serial(q.u)})),el('div',{className:'tkt',textContent:far?'LIMITED STOP':'BUS TICKET'}),
-   row(el('u',{textContent:two(q.p)}),el('strong',{textContent:'₹'+fare(q.p)})),el('i',{style:`background-image:${a.url};background-position:${a.pos}`}),
-   el('small',{textContent:ml?'തലശ്ശേരിയിൽ നിന്ന്':'From Thalassery to'}),m,e,row(el('span',{textContent:q.f}),el('span',{textContent:d}))),
+   row(el('span',{textContent:'തലശ്ശേരി 50',lang:'ml'}),el('span',{className:'no',textContent:'No '+serial(q.u)})),el('div',{className:'tkt',textContent:far===2?'SPECIAL CARD':'PLACE CARD'}),
+   row(el('u',{textContent:two(q.p)}),el('strong',{textContent:'₹'+price(q.p)})),el('i',{style:`background-image:${a.url};background-position:${a.pos}`}),
+   el('small',{textContent:ml?'തലശ്ശേരിയുടെ അയൽനാട്':'Around Thalassery'}),m,e,row(el('span',{textContent:q.f}),el('span',{textContent:d}))),
   el('div',{className:'bk'},el('u',{textContent:`${two(q.p)}/50`}),el('b',{textContent:P.m}),el('hr'),el('span',{textContent:by}),el('strong',{textContent:q.f}),el('span',{textContent:d}),el('em',{textContent:'THALASSERY 50'}))));c.style.setProperty('--pp',a.pp);return c}
 const PW=138,PH=102,im=s=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=x;i.src=s});
 export function Chart(o){const{c,S,X}=o,k0=c.LOW?.62:1;let base=null,bg=null,A=null,M0=null,M1=null,ink=null,rd=null;
@@ -26,7 +26,7 @@ export function Chart(o){const{c,S,X}=o,k0=c.LOW?.62:1;let base=null,bg=null,A=n
  const srcOf=p=>{const i=(p-1)%10;return[A[Math.floor((p-1)/10)],i%5*480,Math.floor(i/5)*352]};
  // the torn-off ticket that is pasted: drawn once for every place
  const stubs=new Map();function stub(P){let e=stubs.get(P.n);if(e)return e;const w=PW+12,h=PH+12,k=2;e=el('canvas',{width:w*k,height:h*k});const g=e.getContext('2d'),ink='#2b2350';g.scale(k,k);g.beginPath();g.moveTo(0,0);g.lineTo(w,0);const n=9,st=h/n;for(let i=0;i<n;i++)g.arc(w,st*(i+.5),3.1,-Math.PI/2,Math.PI/2,true);g.lineTo(w,h);g.lineTo(0,h);for(let i=n-1;i>=0;i--)g.arc(0,st*(i+.5),3.1,Math.PI/2,-Math.PI/2,true);g.closePath();g.fillStyle=paperOf(P.n);g.fill();g.clip();
-  const[i,sx,sy]=srcOf(P.n);g.globalCompositeOperation='luminosity';g.globalAlpha=.92;g.drawImage(i,sx,sy+20,480,238,9,24,w-18,h-54);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=ink;g.textBaseline='middle';g.textAlign='left';g.font='800 18px Anek,sans-serif';g.fillText(two(P.n),10,14);g.textAlign='right';g.font='750 13px Anek,sans-serif';g.fillText('₹'+fare(P.n),w-10,14);g.textAlign='center';g.font='700 8px Anek,sans-serif';g.fillText(limited(P.n)?'LIMITED STOP':'BUS TICKET',w/2+2,13);
+  const[i,sx,sy]=srcOf(P.n);g.globalCompositeOperation='luminosity';g.globalAlpha=.92;g.drawImage(i,sx,sy+20,480,238,9,24,w-18,h-54);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=ink;g.textBaseline='middle';g.textAlign='left';g.font='800 18px Anek,sans-serif';g.fillText(two(P.n),10,14);g.textAlign='right';g.font='750 13px Anek,sans-serif';g.fillText('₹'+price(P.n),w-10,14);g.textAlign='center';g.font='700 8px Anek,sans-serif';g.fillText(tier(P.n)===2?'SPECIAL CARD':'PLACE CARD',w/2+2,13);
   g.strokeStyle=ink;g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(9,h-27);g.lineTo(w-9,h-27);g.stroke();let f=18;do g.font=`800 ${f}px Anek,"Noto Sans Malayalam",sans-serif`;while(g.measureText(P.m).width>w-18&&(f-=.5)>7);g.fillText(P.m,w/2,h-13);stubs.set(P.n,e);return e}
  function slot(g,P,z,pop=1){const on=S.wall[P.n],x=P.x-PW/2,y=P.y-PH/2;
   if(on){g.save();g.translate(P.x,P.y);g.rotate(((P.n*37)%7-3)*.012);const s=pop;g.scale(s,s);g.shadowColor='#0009';g.shadowBlur=9*z;g.shadowOffsetY=4*z;g.drawImage(stub(P),-PW/2-6,-PH/2-6,PW+12,PH+12);g.restore()}
