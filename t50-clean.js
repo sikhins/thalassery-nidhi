@@ -1,0 +1,51 @@
+// THALASSERY 50: honest work. Pick up what lies on the walkway and carry it to the bin; wash the moss off the fort with the squirter.
+// Both come back dirty every five minutes.
+const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};
+const TX={ml:{pick:'ചപ്പുചവറ് പെറുക്കൂ',way:'Walkway വൃത്തിയാക്കൂ',fort:'കോട്ട കഴുകൂ',bin:'കൊട്ടയിൽ ഇടൂ',binB:n=>`കൊട്ടയിൽ ഇടൂ ₹${n}`,binN:'ചവറുകൊട്ട',full:'ചാക്ക് നിറഞ്ഞു! കൊട്ടയിൽ ഇട്ടാൽ പൈസ കിട്ടും.',tipL:'Walkway-യിൽ ചപ്പുചവറുണ്ട്. അടുത്തുകൂടി നടന്നാൽ ചാക്കിൽ കയറും. ഒന്നിന് ₹5.',tipM:'കോട്ടമതിലിൽ പായൽ. ചീറ്റി കഴുകിയാൽ ഒന്നിന് ₹8.',shine:n=>`കോട്ട തിളങ്ങി! സമ്മാനം ₹${n}`,thank:n=>`നന്ദി! ₹${n} കിട്ടി.`,h:'പൈസ ഉണ്ടാക്കാം',p:'ഏത് പണിയും എപ്പോഴും ചെയ്യാം.',go:'പോകാം',fish:'മീൻ പിടിക്കൂ, വിൽക്കൂ',fishP:'കടൽപ്പാലം',wayP:n=>`${n} എണ്ണം കിടക്കുന്നു, ഒന്നിന് ₹5`,fortP:n=>`${n} പായൽ, ഒന്നിന് ₹8`,none:t=>`വൃത്തിയാണ്. ${t} കഴിഞ്ഞ് വരൂ.`,rest:'Health വേണം'},
+ en:{pick:'Pick up the litter',way:'Clean the walkway',fort:'Wash the fort',bin:'Take it to the bin',binB:n=>`Into the bin ₹${n}`,binN:'Bin',full:'The sack is full! The bin pays you.',tipL:'Litter on the walkway. Walk close and it goes into your sack. ₹5 each.',tipM:'Moss on the fort wall. Wash it off with your squirter: ₹8 each.',shine:n=>`The fort shines! A gift of ₹${n}`,thank:n=>`Thank you! You got ₹${n}.`,h:'Earn money',p:'Any of these, any time.',go:'Go',fish:'Catch fish and sell them',fishP:'Kadalpalam',wayP:n=>`${n} pieces lying about, ₹5 each`,fortP:n=>`${n} patches of moss, ₹8 each`,none:t=>`Clean now. Come back in ${t}.`,rest:'You need health'}};
+export const TURN=300000,SACK=10,PIECE=5,PATCH=8,GIFT=20,NL=16,NM=8;
+const mul=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const KIND=['cup','bottle','shell','paper','packet','peel'];
+// the walkway runs along x -53 to -50; the bins stand on the land side of it
+export const BINS=[[-49.55,126,-1.571],[-49.55,164,-1.571],[-49.55,202,-1.571]];
+// the front wall of the fort: x, how far it leans, z at height 3.6
+export const WALL=[[-30,1,34.18],[-26,1,34.18],[-22,1,34.18],[-16.6,1,29.18],[-12.4,1,29.18],[-6.6,0,31.32],[6.6,0,31.32],[13,1,29.18],[17.2,1,29.18],[23.6,1,34.18],[27.4,1,34.18],[31.2,1,34.18]];
+export function litter(turn){const r=mul(turn*6113+31),o=[];for(let i=0;i<900&&o.length<NL;i++){const x=-52.7+r()*2.6,z=118+r()*92;if(o.some(q=>Math.hypot(q.x-x,q.z-z)<3.6)||BINS.some(b=>Math.hypot(b[0]-x,b[1]-z)<1.6))continue;o.push({id:o.length,x,z,k:KIND[Math.floor(r()*KIND.length)],a:r()*6.283})}return o}
+export function moss(turn){const r=mul(turn*3571+7),L=WALL.map((_,i)=>i);for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L.slice(0,NM).map(i=>{const[x,b,z]=WALL[i],y=4.25+r()*.75;return{id:100+i,wash:true,need:3,x:x+(r()-.5)*.8,y,z:z-(b?(y-3.6)*.2:0),b,s:2.3+r()*.7,m:r()<.5?-1:1}})}
+export function Clean(c,T,W){const{THREE,V,scene,G,pl,hgt,ground,S}=c,X=()=>TX[c.lang()]||TX.en,now=()=>T.bs.now(),d2=(x,z)=>Math.hypot(pl.p.x-x,pl.p.z-z),R=(a,b)=>a+Math.random()*(b-a),PF=[-26,2];
+ let kit=null;const wait=[];Promise.all([fetch('./t50/clean.json').then(r=>r.json()),new THREE.TextureLoader().loadAsync('./t50/clean.jpg')]).then(async([j,t])=>{t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const D=await c.unpack(j),m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:new THREE.Color(.16,.15,.13),roughness:.7,envMap:c.ENV,envMapIntensity:.7,side:THREE.DoubleSide});kit={};D.scene.traverse(o=>{if(o.isMesh){o.material=m;o.castShadow=o.receiveShadow=true}if([...KIND,'sack','bin'].includes(o.name)&&!kit[o.name])kit[o.name]=o});wait.splice(0).forEach(f=>f())}).catch(e=>console.warn('clean',e));
+ const part=n=>{const g=new THREE.Group(),f=()=>g.add(kit[n].clone(true));kit?f():wait.push(f);return g};
+ let mt=null;const mossT=()=>mt??=(()=>{const t=new THREE.TextureLoader().load('./t50/moss.webp');t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t})(),geo=new THREE.PlaneGeometry(1,1);
+ // ---- what is dirty now
+ let turn=-1,L=[],M=[];const wipe=q=>{if(q.g){scene.remove(q.g);q.g=null}},mark=id=>{S.cl.push(id);T.keep()};
+ function deal(){const n=Math.floor(now()/TURN);if(n===turn)return;turn=n;[...L,...M].forEach(wipe);if(S.cl?.[0]!==n)S.cl=[n];L=litter(n).filter(q=>!S.cl.includes(q.id));M=moss(n).filter(q=>!S.cl.includes(q.id))}
+ const left=()=>{const l=Math.ceil((TURN-now()%TURN)/1000);return`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`};
+ function lay(q){q.g=part(q.k);q.g.position.set(q.x,ground(q.x,q.z,hgt(q.x,q.z)+.7)+.004,q.z);q.g.rotation.y=q.a;q.g.scale.setScalar(1.25);scene.add(q.g)}
+ function grow(q){const g=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:mossT(),emissiveMap:mossT(),emissive:0x4c5c40,color:0xffffff,transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));g.scale.set(q.s*q.m,q.s,1);g.material.side=THREE.DoubleSide;g.position.set(q.x,q.y,q.z+.045);g.rotation.x=q.b?-.1974:0;g.receiveShadow=true;q.g=g;q.op=1;q.hp=0;q.hit=()=>hit(q);scene.add(g)}
+ // three squirts: it runs down the wall and is gone
+ function hit(q){if(q.done)return;q.hp++;c.puff(V(q.x,q.y,q.z+.2),5,0x4d6b35,1.5,8);if(q.hp<q.need)return;q.done=true;mark(q.id);W.pay(PATCH);c.pluck(1318,0,.07,.3);M=M.filter(o=>o!==q);fade.push(q);if(!M.length){setTimeout(()=>{W.pay(GIFT);c.chime();c.say(X().shine(GIFT),null,4200)},700)}}
+ const fade=[],fly=[];
+ // ---- the sack
+ const chip=el('div',{id:'t5sk',hidden:true,innerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1.500 3.500C18 9 20 13 20 16.500 20 20 17 21 12 21s-8-1-8-4.500C4 13 6 9 10.500 6.500zM10 6.500h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b></b>'});let sack=null;
+ const foot=()=>!G.auto&&!G.bus&&!G.boat&&!G.room&&!W.on&&!S.fish.length;
+ function bar(){chip.hidden=!S.sk;const s=`${S.sk}/${SACK}`;if(chip.lastChild.textContent!==s)chip.lastChild.textContent=s;chip.classList.toggle('full',S.sk>=SACK)}
+ function take(q){L=L.filter(o=>o!==q);mark(q.id);S.sk++;T.keep();fly.push({g:q.g,t:0,p:q.g.position.clone()});q.g=null;if(pl.v<2.6&&!(c.hero().bend>0))c.hero().bend=.9;c.pluck(520+S.sk*46,0,.06,.16);c.thud(.12,1500);if(S.sk>=SACK){c.say(X().full,null,4200)}bar()}
+ function empty(b){const n=S.sk*PIECE;S.sk=0;c.hero().bend=1;c.thud(.4,420);c.thud(.2,900);W.pay(n);c.say(X().thank(n),null,3200);bar()}
+ const bins=[];let said=0;
+ return{X,chip,bar,litter,moss,get L(){return L},get M(){return M},get marks(){return foot()?M:[]},get sack(){return S.sk>0},left,
+  build(){for(const[x,z,r]of BINS){const y=ground(x,z,hgt(x,z)+.6),g=part('bin');g.position.set(x,y,z);g.rotation.y=r;scene.add(g);bins.push(g);c.addCol({x0:x-.3,x1:x+.3,z0:z-.3,z1:z+.3,lo:y-1,hi:y+.8})}c.fresh?.();bar()},
+  // the nearest thing to do in each trade
+  way(){if(S.sk>=SACK||S.sk&&!L.length){const b=[...BINS].sort((a,b)=>d2(...a)-d2(...b))[0];return{x:b[0]-.95,z:b[1],y:hgt(b[0],b[1]),l:X().bin,n:X().binN,bin:true}}let b=null,m=1e9;for(const q of L){const d=d2(q.x,q.z);if(d<m){m=d;b=q}}return b?{x:b.x,z:b.z,y:hgt(b.x,b.z),l:`${X().pick} <u>${S.sk}/${SACK}</u>`,n:X().way,d:m}:null},
+  fort(){let b=null,m=1e9;for(const q of M){const d=d2(q.x,q.z+6);if(d<m){m=d;b=q}}return b?{x:b.x,z:b.z+6,y:hgt(b.x,b.z+6),l:`${X().fort} <u>${NM-M.length}/${NM}</u>`,n:X().fort,d:m}:null},
+  dots:()=>[...BINS.map(b=>[b[0],b[1],'#2f9a5c']),...L.map(q=>[q.x,q.z,'#d9d2bd']),...M.map(q=>[q.x,q.z,'#5f8f3a'])].filter(q=>d2(q[0],q[1])<46),
+  find(){if(!foot()||!S.sk)return null;for(const b of BINS)if(d2(b[0],b[1])<3)return{l:X().binB(S.sk*PIECE),f:()=>empty(b)};return null},
+  // the ways to earn, side by side
+  sheet(fish){const x=X(),w=this.way(),f=this.fort(),rows=[[x.fish,x.fishP,fish,null],[x.way,w?.bin?x.binN:w?x.wayP(L.length):x.none(left()),w,null],[x.fort,f?x.fortP(M.length):x.none(left()),f,S.en<5?x.rest:null]].map(r=>({r,d:r[2]?d2(r[2].x,r[2].z):1e9})).sort((a,b)=>a.d-b.d);T.lay('box food',el('div',{className:'t5p t5b'},el('button',{className:'t5x',textContent:'✕',ariaLabel:'Close',onclick:T.lift}),el('div',{className:'t5bh'},el('h3',{textContent:x.h}),el('b',{textContent:'₹'+S.cash}),el('p',{textContent:x.p})),...rows.map(({r:[a,b,q,no],d})=>el('div',{className:'t5fp'},el('div',{},el('b',{textContent:a}),el('small',{textContent:no||b})),el('small',{textContent:q?Math.round(d)+' m':''}),q&&!no?el('button',{className:'go',textContent:x.go,onclick(){T.lift();c.goTo(q.x,q.z,a)}}):el('span')))))},
+  tick(dt){deal();const lo=c.LOW,ok=foot()&&!T.first.on;for(const q of L){const d=d2(q.x,q.z);if(!q.g&&d<(lo?42:60))lay(q);else if(q.g&&d>(lo?52:72))wipe(q)}for(const q of M){const d=d2(q.x,q.z);if(!q.g&&d<(lo?55:80))grow(q);else if(q.g&&d>(lo?66:92))wipe(q);if(q.g){q.op+=(1-q.hp*.27-q.op)*Math.min(1,dt*7);q.g.material.opacity=q.op}}
+   for(const g of bins)g.visible=d2(g.position.x,g.position.z)<(lo?60:110);
+   if(ok&&S.sk<SACK)for(const q of L)if(q.g&&d2(q.x,q.z)<1.7){take(q);break}
+   for(let i=fly.length-1;i>=0;i--){const f=fly[i];f.t+=dt/.34;const k=Math.min(1,f.t),y=pl.yaw;f.g.position.lerpVectors(f.p,V(pl.p.x+Math.cos(y)*.26,pl.p.y+.72,pl.p.z-Math.sin(y)*.26),k);f.g.position.y+=Math.sin(k*Math.PI)*.35;f.g.rotation.x+=dt*9;f.g.scale.setScalar(1.25*(1-.7*k*k));if(k>=1){scene.remove(f.g);fly.splice(i,1)}}
+   for(let i=fade.length-1;i>=0;i--){const q=fade[i];q.op-=dt*1.8;if(!q.g||q.op<=0){wipe(q);fade.splice(i,1)}else{q.g.material.opacity=q.op;q.g.position.y-=dt*.25}}
+   if(ok&&S.tu>=9&&T.free()&&(said-=dt)<=0){said=1.2;const near=(A,r)=>A.some(q=>d2(q.x,q.z)<r);if(S.got>=1&&near(L,9)&&T.first.tip('lit')){c.say(X().tipL,null,6500);said=8}else if(S.got>=1&&near(M,17)&&T.first.tip('moss')){c.say(X().tipM,null,6500);said=8}}bar()},
+  // it hangs from the left hand, and fills
+  late(){const v=S.sk>0&&foot()&&c.hero().g.visible;if(v&&!sack){sack=part('sack');scene.add(sack)}if(!sack)return;sack.visible=v;if(!v)return;const P=c.hero(),B=c.body;P.g.updateMatrixWorld(true);const h=B.at(P,'LeftHandMiddle1',V(0,0,0));B.curl(P,'Left',1.15,.6);const k=.62+.38*S.sk/SACK;sack.scale.set(k,.82+.18*S.sk/SACK,k);sack.position.copy(h);sack.position.y-=.01;sack.rotation.set(Math.min(.35,pl.v*.07),pl.yaw,0,'YXZ')}}}
