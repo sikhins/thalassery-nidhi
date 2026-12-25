@@ -2,7 +2,7 @@
 export function Sound(c){
  const{G,pl,au,cam,W}=c,L_='./sound/',SEA=-62,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));let A=null,out=null,on=false,music=null,cur='',t=0,pend='evening',pT=0;
  const SPOT=[[-10,95,30],[196,218,34],[62,128,22],[238,142,24],[95,303,24],[62,336,22],[95,78,20]],PARK=[[0,0,48],[92,-170,40],[110,-140,40],[46,-92,40],[20,-50,30]];
- const beds={sea:0,town:0,crowd:0,birds:0},N={};
+ const beds={sea:0,town:0,crowd:0,birds:0,rain:0,night:0},N={};
  const buf={},get=n=>buf[n]??=fetch(L_+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,q)=>A.decodeAudioData(b,y,q))).catch(()=>{delete buf[n];return null});
  // two decks: one fades out while the other brings in the next piece
  function deck(){const e=new Audio();e.loop=true;e.preload='none';const g=A.createGain();g.gain.value=0;A.createMediaElementSource(e).connect(g).connect(out);return{e,g,v:0,n:''}}
@@ -25,7 +25,8 @@ export function Sound(c){
    const T=A.currentTime;for(const m of music){const g=m.n===cur?(cur==='chase'?.42:G.auto?.24:.30)*(talk?.10:1):0,o=m.v;m.v+=(g-m.v)*Math.min(1,dt*(g>m.v?(talk?1.2:.9):talk?9:1.4));if(Math.abs(m.v-o)>.0004)m.g.gain.setTargetAtTime(m.v,T,.05);if(m.n!==cur&&m.v<.004&&!m.e.paused){m.e.pause();if(m.n==='chase')m.e.currentTime=0}}
    // the four beds
    const co=p.x-SEA,sea=co<0?1:Math.exp(-co/34),road=c.road?.(p.x,p.z)??40,cr=near(SPOT,p),pk=near(PARK,p),town=clamp(Math.exp(-road/16)*(1-sea*.7)*(1-pk*.75),0,1),q=(G.auto?.6:1)*(talk?.28:1);
-   const g={sea:.62*sea,town:.10+.42*town,crowd:.50*cr*(1-pk*.6),birds:.16+.44*Math.max(pk,sea*.3)*(1-town*.6)};
+   const x=c.wx?.()||{rain:0,night:0,hr:12},late=x.hr>22||x.hr<5?.4:1,dawn=x.hr>5.3&&x.hr<8.5?1.5:1; // rain hushes the birds, night gives the town to the crickets
+   const g={sea:.62*sea*(1+.25*x.rain),town:(.10+.42*town)*late,crowd:.50*cr*(1-pk*.6)*late*(1-.5*x.rain),birds:(.16+.44*Math.max(pk,sea*.3)*(1-town*.6))*dawn*(1-x.night)*(1-.85*x.rain),rain:.46*x.rain,night:x.night*(1-.75*x.rain)*(.13+.20*Math.max(pk,1-town)*(1-sea*.6))};
    for(const k in g){const o=beds[k];beds[k]+=(g[k]*q-o)*Math.min(1,dt*(talk?6:1.4));if(Math.abs(beds[k]-o)>.0003)N[k].gain.setTargetAtTime(beds[k],T,.08)}
    if(!play)return;if((next-=dt)<=0){next=9+Math.random()*13;const o=CALL.filter(k=>Math.hypot(k[1]-p.x,k[2]-p.z)<48);if(o.length&&!talk){const k=o[Math.random()*o.length|0];shot(k[0],k[1]+Math.random()*4-2,k[2],k[3],.96+Math.random()*.08);if(k[0]==='station')next+=14}}
    if((train-=dt)<=0){train=100+Math.random()*90;if(Math.hypot(p.x-262,p.z-120)<210)shot('train',285,100,3.2)}}}}
