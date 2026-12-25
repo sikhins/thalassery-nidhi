@@ -12,7 +12,7 @@ const okCard=c=>c&&Number.isInteger(c.p)&&c.p>=1&&c.p<=N&&typeof c.u==='string'&
 export function load(s){const o=fresh();if(!s||typeof s!=='object'||s.v!==1)return o;const seen=new Set(),take=c=>{if(!okCard(c)||seen.has(c.u))return null;seen.add(c.u);return{p:c.p,u:c.u,f:c.f.slice(0,14),d:c.d.slice(0,10)}};
  if(typeof s.id==='string'&&s.id.length>5)o.id=s.id;for(const k in s.wall||{}){const c=take(s.wall[k]);if(c&&c.p===+k)o.wall[k]=c}
  for(let i=0;i<HAND;i++)o.hand[i]=take(s.hand?.[i]);for(const c of s.box||[]){const q=take(c);if(q)o.box.push(q)}
- o.run=Math.max(0,s.run|0);o.got=Math.max(0,s.got|0);if(Array.isArray(s.out)&&s.out.length===3&&s.out.every(Number.isFinite))o.out=s.out;if(okHome(s.home))o.home=s.home;if(Number.isFinite(s.cash))o.cash=Math.max(0,Math.min(1e6,Math.round(s.cash)));if(Array.isArray(s.fish))o.fish=s.fish.filter(f=>f&&/^(mathi|ayala|kili|chem|avoli|king)$/.test(f.k)&&Number.isFinite(f.rs)).slice(0,12).map(f=>({k:f.k,rs:Math.max(1,Math.min(150,Math.round(f.rs)))}));o.fn=Math.max(0,s.fn|0);return o}
+ o.run=Math.max(0,s.run|0);o.got=Math.max(0,s.got|0);if(Array.isArray(s.out)&&s.out.length===3&&s.out.every(Number.isFinite))o.out=s.out;if(okHome(s.home))o.home=s.home;if(Number.isFinite(s.cash))o.cash=Math.max(0,Math.min(1e6,Math.round(s.cash)));if(Array.isArray(s.fish))o.fish=s.fish.filter(f=>f&&/^(mathi|ayala|kili|chem|avoli|king)$/.test(f.k)&&Number.isFinite(f.rs)).slice(0,30).map(f=>({k:f.k,rs:Math.max(1,Math.min(150,Math.round(f.rs)))}));o.fn=Math.max(0,s.fn|0);return o}
 export const free=s=>s.hand.indexOf(null);
 export const full=s=>free(s)<0;
 export const done=s=>Object.keys(s.wall).length;
