@@ -122,8 +122,8 @@ export function Sky(c){const{THREE,R,scene,sun,V,LOW,LITE,H,FOGD,PM,W}=c,{S,LP}=
  function lights(cam,p,extra){if(st.in){S[27]=1;R.toneMappingExposure=1.06}if(S[27]<.01)return;if(--pickT<=0||Math.abs(p.x-pX)+Math.abs(p.z-pZ)>5){pickT=6;pX=p.x;pZ=p.z;near.length=0;for(const l of L){const d=(l[0]-p.x)**2+(l[2]-p.z)**2;if(d<6400)near.push([d,l])}near.sort((a,b)=>a[0]-b[0])}
   cam.updateMatrixWorld();const n=LP.length/4;let i=0;const far=near.length>n?Math.sqrt(near[n][0]):90;for(const x of extra||[]){if(!x||i>=n)continue;v.set(x[0],x[1],x[2]).applyMatrix4(cam.matrixWorldInverse);LP.set([v.x,v.y,v.z,x[3]],i++*4)}
   for(const[,l]of near){if(i>=n)break;const d=Math.hypot(l[0]-p.x,l[2]-p.z);v.set(l[0],l[1],l[2]).applyMatrix4(cam.matrixWorldInverse);LP.set([v.x,v.y,v.z,Math.max(1e-4,l[3]*cl((far-d)/9))],i++*4)}for(;i<n;i++)LP[i*4+3]=0}
- return{st,DISC,LIGHT,skyM,dome,RT,lamps,lights,rainTick,folk,glows,env:()=>ENVR,force(o){force=o;last=-1e9;return apply()},async init(){for(let k=0;k<40&&!apply();k++)await Promise.race([Promise.allSettled(Object.values(pics)),new Promise(r=>setTimeout(r,1500))]);if(!ENVR)env()},
-  wake(){last=-1e9},addLamp(x,y,z,w){L.push([x,y,z,w,1])},tick(t){if(Math.abs(t-last)<10)return;last=t;apply()},now,
+ return{now,st,DISC,LIGHT,skyM,dome,RT,lamps,lights,rainTick,folk,glows,env:()=>ENVR,force(o){force=o;last=-1e9;return apply()},async init(){for(let k=0;k<40&&!apply();k++)await Promise.race([Promise.allSettled(Object.values(pics)),new Promise(r=>setTimeout(r,1500))]);if(!ENVR)env()},
+  wake(){last=-1e9},addLamp(x,y,z,w){const o=[x,y,z,w,1];L.push(o);return o},tick(t){if(Math.abs(t-last)<10)return;last=t;apply()},now,
   // "6:42 pm" in Thalassery
   clock(){const h=st.hr,H_=Math.floor(h),m=Math.floor((h-H_)*60);return`${(H_+11)%12+1}:${String(m).padStart(2,'0')} ${H_<12?'AM':'PM'}`},
   kind(){return st.rain>.12?'rain':st.mist>.35?'mist':st.cov>.55?'cloud':st.night>.6?'night':'clear'}}}

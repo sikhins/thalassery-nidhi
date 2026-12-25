@@ -3,13 +3,15 @@
 export const HAND=3,N=50;
 export const two=n=>String(n).padStart(2,'0');
 const uid=()=>{const a=new Uint8Array(9);globalThis.crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_')};
-export const fresh=()=>({v:1,id:uid(),hand:[null,null,null],box:[],wall:{},run:0,got:0,out:null});
+export const fresh=()=>({v:1,id:uid(),hand:[null,null,null],box:[],wall:{},run:0,got:0,out:null,home:null});
+// where the room stands in town: x, z, the way its door looks
+export const okHome=h=>Array.isArray(h)&&h.length===3&&h.every(Number.isFinite)&&Math.abs(h[0])<400&&Math.abs(h[1])<500;
 const okCard=c=>c&&Number.isInteger(c.p)&&c.p>=1&&c.p<=N&&typeof c.u==='string'&&c.u.length>5&&typeof c.f==='string'&&typeof c.d==='string';
 // read a save: anything broken is left out, a copy seen twice is kept once
 export function load(s){const o=fresh();if(!s||typeof s!=='object'||s.v!==1)return o;const seen=new Set(),take=c=>{if(!okCard(c)||seen.has(c.u))return null;seen.add(c.u);return{p:c.p,u:c.u,f:c.f.slice(0,14),d:c.d.slice(0,10)}};
  if(typeof s.id==='string'&&s.id.length>5)o.id=s.id;for(const k in s.wall||{}){const c=take(s.wall[k]);if(c&&c.p===+k)o.wall[k]=c}
  for(let i=0;i<HAND;i++)o.hand[i]=take(s.hand?.[i]);for(const c of s.box||[]){const q=take(c);if(q)o.box.push(q)}
- o.run=Math.max(0,s.run|0);o.got=Math.max(0,s.got|0);if(Array.isArray(s.out)&&s.out.length===3&&s.out.every(Number.isFinite))o.out=s.out;return o}
+ o.run=Math.max(0,s.run|0);o.got=Math.max(0,s.got|0);if(Array.isArray(s.out)&&s.out.length===3&&s.out.every(Number.isFinite))o.out=s.out;if(okHome(s.home))o.home=s.home;return o}
 export const free=s=>s.hand.indexOf(null);
 export const full=s=>free(s)<0;
 export const done=s=>Object.keys(s.wall).length;
@@ -18,6 +20,14 @@ export const missing=(s,p)=>!s.wall[p];
 // which place is on the back of the next hidden card
 export function draw(s,pity,rng=Math.random){const have=owned(s),left=[];for(let p=1;p<=N;p++)if(!have.has(p))left.push(p);if(left.length&&s.run>=pity)return left[Math.floor(rng()*left.length)];return 1+Math.floor(rng()*N)}
 export function collect(s,name,day,pity,rng){const i=free(s);if(i<0)return null;const p=draw(s,pity,rng),dup=owned(s).has(p),c={p,u:uid(),f:String(name||'').slice(0,14),d:day};s.run=dup?s.run+1:0;s.got++;s.hand[i]=c;return{c,i,dup}}
+// a ticket from the bus to place p
+export function ticket(s,p,name,day){const i=free(s);if(i<0)return null;const dup=owned(s).has(p),c={p,u:uid(),f:String(name||'').slice(0,14),d:day};s.got++;s.hand[i]=c;return{c,i,dup}}
+// ---- the timetable: one bus every 20 seconds, the same for everybody. All fifty places run once in about 17 minutes, in a fresh order each round
+export const STEP=20000;const mulb=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const decks=new Map();function deck(d){let L=decks.get(d);if(!L){L=Array.from({length:N},(_,i)=>i+1);const r=mulb(d*7919+50);for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}decks.set(d,L);if(decks.size>6)decks.delete(decks.keys().next().value)}return L}
+export const busAt=i=>deck(Math.floor(i/N))[i%N];
+export const slot=ms=>Math.ceil(ms/STEP);
+export function nextBus(p,ms){for(let i=slot(ms),k=0;k<N*2+1;k++,i++)if(busAt(i)===p)return i*STEP;return null}
 // paste: only the right spot takes it, only once
 export function paste(s,i,p){const c=s.hand[i];if(!c||c.p!==p||s.wall[p])return false;s.wall[p]=c;s.hand[i]=null;return true}
 export function store(s,i){const c=s.hand[i];if(!c)return false;s.box.push(c);s.hand[i]=null;return true}
