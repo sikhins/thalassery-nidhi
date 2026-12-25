@@ -1,0 +1,26 @@
+// THALASSERY 50, the rules only: no screen, no 3D. Every copy a player owns is in exactly one place: hand, box or wall.
+// A copy: {p place number, u its own id, f who found it first (their name then), d day found}
+export const HAND=3,N=50;
+export const two=n=>String(n).padStart(2,'0');
+const uid=()=>{const a=new Uint8Array(9);globalThis.crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_')};
+export const fresh=()=>({v:1,id:uid(),hand:[null,null,null],box:[],wall:{},run:0,got:0,out:null});
+const okCard=c=>c&&Number.isInteger(c.p)&&c.p>=1&&c.p<=N&&typeof c.u==='string'&&c.u.length>5&&typeof c.f==='string'&&typeof c.d==='string';
+// read a save: anything broken is left out, a copy seen twice is kept once
+export function load(s){const o=fresh();if(!s||typeof s!=='object'||s.v!==1)return o;const seen=new Set(),take=c=>{if(!okCard(c)||seen.has(c.u))return null;seen.add(c.u);return{p:c.p,u:c.u,f:c.f.slice(0,14),d:c.d.slice(0,10)}};
+ if(typeof s.id==='string'&&s.id.length>5)o.id=s.id;for(const k in s.wall||{}){const c=take(s.wall[k]);if(c&&c.p===+k)o.wall[k]=c}
+ for(let i=0;i<HAND;i++)o.hand[i]=take(s.hand?.[i]);for(const c of s.box||[]){const q=take(c);if(q)o.box.push(q)}
+ o.run=Math.max(0,s.run|0);o.got=Math.max(0,s.got|0);if(Array.isArray(s.out)&&s.out.length===3&&s.out.every(Number.isFinite))o.out=s.out;return o}
+export const free=s=>s.hand.indexOf(null);
+export const full=s=>free(s)<0;
+export const done=s=>Object.keys(s.wall).length;
+export const owned=s=>{const a=new Set(Object.keys(s.wall).map(Number));for(const c of s.hand)if(c)a.add(c.p);for(const c of s.box)a.add(c.p);return a};
+export const missing=(s,p)=>!s.wall[p];
+// which place is on the back of the next hidden card
+export function draw(s,pity,rng=Math.random){const have=owned(s),left=[];for(let p=1;p<=N;p++)if(!have.has(p))left.push(p);if(left.length&&s.run>=pity)return left[Math.floor(rng()*left.length)];return 1+Math.floor(rng()*N)}
+export function collect(s,name,day,pity,rng){const i=free(s);if(i<0)return null;const p=draw(s,pity,rng),dup=owned(s).has(p),c={p,u:uid(),f:String(name||'').slice(0,14),d:day};s.run=dup?s.run+1:0;s.got++;s.hand[i]=c;return{c,i,dup}}
+// paste: only the right spot takes it, only once
+export function paste(s,i,p){const c=s.hand[i];if(!c||c.p!==p||s.wall[p])return false;s.wall[p]=c;s.hand[i]=null;return true}
+export function store(s,i){const c=s.hand[i];if(!c)return false;s.box.push(c);s.hand[i]=null;return true}
+export function takeOut(s,u){const i=free(s),k=s.box.findIndex(c=>c.u===u);if(i<0||k<0)return false;s.hand[i]=s.box.splice(k,1)[0];return true}
+export const stacks=s=>{const m=new Map();for(const c of s.box){m.has(c.p)||m.set(c.p,[]);m.get(c.p).push(c)}return[...m].sort((a,b)=>a[0]-b[0])};
+export function check(s){const a=[...s.hand.filter(Boolean),...s.box,...Object.values(s.wall)],u=new Set(a.map(c=>c.u));return u.size===a.length&&s.hand.length===HAND&&Object.entries(s.wall).every(([k,c])=>c.p===+k)&&a.every(okCard)}

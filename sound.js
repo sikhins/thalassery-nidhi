@@ -20,13 +20,13 @@ export function Sound(c){
  return{start,shot,sfx,get on(){return on},get now(){return[cur,...Object.values(beds).map(v=>+v.toFixed(2))]},
   tick(dt){if(!on)return;t+=dt;const p=G.auto?au.p:pl.p,ms=c.ms(),talk=!!(ms?.line||ms?.ringing),play=G.mode==='play';
    // the piece belongs to the place: the pier, the bazaar and the gardens have their own, the road has the main theme
-   const near1=(x,z,r)=>Math.hypot(p.x-x,p.z-z)<r,place=G.auto||!play?'evening':near1(-55,95,26)||p.x<-58?'m_sea':near1(0,0,46)||near1(92,-170,40)||near1(110,-140,40)?'m_dusk':near1(196,218,36)||near1(-10,95,28)||near1(62,336,24)?'m_bazaar':'evening',want=play&&(ms?.stars||ms?.tail||ms?.racing)?'chase':place;
+   const near1=(x,z,r)=>Math.hypot(p.x-x,p.z-z)<r,place=c.wx?.().in?'m_dusk':G.auto||!play?'evening':near1(-55,95,26)||p.x<-58?'m_sea':near1(0,0,46)||near1(92,-170,40)||near1(110,-140,40)?'m_dusk':near1(196,218,36)||near1(-10,95,28)||near1(62,336,24)?'m_bazaar':'evening',want=play&&(ms?.stars||ms?.tail||ms?.racing)?'chase':place;
    if(want!==pend){pend=want;pT=want==='chase'||cur==='chase'?0:3.5}if((pT-=dt)<=0)put(pend);
    const T=A.currentTime;for(const m of music){const g=m.n===cur?(cur==='chase'?.42:G.auto?.24:.30)*(talk?.10:1):0,o=m.v;m.v+=(g-m.v)*Math.min(1,dt*(g>m.v?(talk?1.2:.9):talk?9:1.4));if(Math.abs(m.v-o)>.0004)m.g.gain.setTargetAtTime(m.v,T,.05);if(m.n!==cur&&m.v<.004&&!m.e.paused){m.e.pause();if(m.n==='chase')m.e.currentTime=0}}
    // the four beds
    const co=p.x-SEA,sea=co<0?1:Math.exp(-co/34),road=c.road?.(p.x,p.z)??40,cr=near(SPOT,p),pk=near(PARK,p),town=clamp(Math.exp(-road/16)*(1-sea*.7)*(1-pk*.75),0,1),q=(G.auto?.6:1)*(talk?.28:1);
    const x=c.wx?.()||{rain:0,night:0,hr:12},late=x.hr>22||x.hr<5?.4:1,dawn=x.hr>5.3&&x.hr<8.5?1.5:1; // rain hushes the birds, night gives the town to the crickets
    const g={sea:.62*sea*(1+.25*x.rain),town:(.10+.42*town)*late,crowd:.50*cr*(1-pk*.6)*late*(1-.5*x.rain),birds:(.16+.44*Math.max(pk,sea*.3)*(1-town*.6))*dawn*(1-x.night)*(1-.85*x.rain),rain:.46*x.rain,night:x.night*(1-.75*x.rain)*(.13+.20*Math.max(pk,1-town)*(1-sea*.6))};
-   for(const k in g){const o=beds[k];beds[k]+=(g[k]*q-o)*Math.min(1,dt*(talk?6:1.4));if(Math.abs(beds[k]-o)>.0003)N[k].gain.setTargetAtTime(beds[k],T,.08)}
+   if(x.in)for(const k in g)g[k]*=k==='birds'?.25:.12;for(const k in g){const o=beds[k];beds[k]+=(g[k]*q-o)*Math.min(1,dt*(talk?6:1.4));if(Math.abs(beds[k]-o)>.0003)N[k].gain.setTargetAtTime(beds[k],T,.08)}
    if(!play)return;if((next-=dt)<=0){next=9+Math.random()*13;const o=CALL.filter(k=>Math.hypot(k[1]-p.x,k[2]-p.z)<48);if(o.length&&!talk){const k=o[Math.random()*o.length|0];shot(k[0],k[1]+Math.random()*4-2,k[2],k[3],.96+Math.random()*.08);if(k[0]==='station')next+=14}}
    if((train-=dt)<=0){train=100+Math.random()*90;if(Math.hypot(p.x-262,p.z-120)<210)shot('train',285,100,3.2)}}}}
