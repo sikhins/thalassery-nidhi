@@ -4,8 +4,8 @@ import{paint,map}from './t50-title.js';
 import*as K from './t50-core.js';
 import{PLACES}from './t50-data.js';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};
-const TX={ml:{h:'ആദ്യത്തെ സ്ഥലം!',p:'ഇനി 49 കൂടി. വഴിയിലെ പെട്ടികൾ തപ്പി പൊട്ടിക്കൂ. കള്ളന്മാരെ സൂക്ഷിക്കൂ!',ok:'തുടരാം',far:'ദൂരെയാണല്ലോ. Auto-യിൽ കയറാം (₹10), അല്ലെങ്കിൽ ബസ് പിടിക്കാം (₹5).',pal:n=>`${n} വന്നിട്ടുണ്ട്! Card കൈമാറാം, വള്ളത്തിൽ ഒരുമിച്ച് പോയാൽ ₹150 വീതം.`,sq:'ചീറ്റി പെട്ടി പൊട്ടിക്കൂ!'},
- en:{h:'Your first place!',p:'49 to go. Look for the crates along the ways and break them. Watch out for thieves!',ok:'Continue',far:'That is far. Take the auto (₹10) or the bus (₹5).',pal:n=>`${n} is here! Swap cards, or go out in the boat together for ₹150 each.`,sq:'Squirt the crate open!'}};
+const TX={ml:{h:'ആദ്യത്തെ സ്ഥലം!',p:'ഇനി 49 കൂടി. വഴിയിലെ പെട്ടികൾ തപ്പി പൊട്ടിക്കൂ. കള്ളന്മാരെ സൂക്ഷിക്കൂ!',ok:'തുടരാം',far:'ദൂരെയാണല്ലോ. Auto-യിൽ കയറാം (₹10), അല്ലെങ്കിൽ ബസ് പിടിക്കാം (₹5).',pal:n=>`${n} വന്നിട്ടുണ്ട്! Card കൈമാറാം, വള്ളത്തിൽ പോകാം. പക്ഷേ സൂക്ഷിക്കൂ: 3 തവണ നനച്ചാൽ card അവരുടെ കയ്യിലാകും!`,sq:'ചീറ്റി പെട്ടി പൊട്ടിക്കൂ!'},
+ en:{h:'Your first place!',p:'49 to go. Look for the crates along the ways and break them. Watch out for thieves!',ok:'Continue',far:'That is far. Take the auto (₹10) or the bus (₹5).',pal:n=>`${n} is here! Swap cards, take the boat together. But watch out: three soakings and your card is theirs!`,sq:'Squirt the crate open!'}};
 const BOX=[-47.5,101.8],HERE=[-43.2,99.4];
 export function First(c,T,S){const X=()=>TX[c.lang()]||TX.en,{G,pl,$}=c;let hand=null,far=0;const W=()=>T.work;
  const put=n=>{S.tu=n;T.keep()},tip=k=>{if((S.tp??=[]).includes(k))return false;S.tp.push(k);T.keep();return true};
