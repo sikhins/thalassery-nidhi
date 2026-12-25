@@ -52,7 +52,7 @@ export function Drive(c){
   if(t.hs!=null){const g=t.hs-t.s;lim=Math.min(lim,g<=.12?0:Math.sqrt(2*3.2*g));if(t.v<.05&&g<1.2){if(!t.halt){t.halt=true;t.hw=t.byAuto?14:9;if(!t.byAuto)c.bell?.(1,t)}else if((t.hw-=dt)<=0){t.hs=null;t.halt=false;t.gone=true;t.given=true;c.bell?.(2,t)}}}
   return lim}
  // a raised hand at the stop. The driver must see it in time, and he does not stop for it on a limited-stop run
- function hail(t){const g=t.ks-t.s;if(t.lim)return'lim';if(g>36)return'far';if(g<11.5)return'late';t.hs=t.ks;t.byAuto=false;return'ok'}
+ function hail(t,easy,ask){const g=t.ks-t.s;if(t.lim)return'lim';if(g>(easy?58:36))return'far';if(g<(easy?8:11.5))return'late';if(ask)return'ok';t.hs=t.ks;t.byAuto=false;return'ok'}
  const door=t=>[t.x+Math.sin(t.y)*3.1+Math.cos(t.y)*2.0,t.z+Math.cos(t.y)*3.1-Math.sin(t.y)*2.0];
  // the auto is never far: it waits at the side of the road near you
  function bring(x,z){if(G.auto||G.ride)return false;for(const R of[16,23,30]){let b=null,m=1e9;N.forEach((n,i)=>{const d=Math.abs(Math.hypot(n.x-x,n.z-z)-R);if(d<m&&E[i].length===2){m=d;b=i}});if(b==null)continue;const S=stopAt(N[b].x,N[b].z),k=4.35,px=N[b].x+Math.cos(S.y)*k,pz=N[b].z-Math.sin(S.y)*k;if(c.clearSpot?.(px,pz)===false||Math.hypot(px-x,pz-z)<7)continue;au.p.set(px,hgt(px,pz),pz);au.yaw=S.y;au.v=0;return true}return false}
