@@ -66,7 +66,14 @@ export function Net(T,O){const{F,db,uid}=O,x=()=>TX[T.lang()]||TX.en,S=T.S,ref=p
  const guests=ref('t50/g/'+uid);F.onDisconnect(guests).remove().catch(()=>{});let gone=null;
  async function invite(id,name){try{await F.set(ref(`t50/g/${uid}/${id}`),true);tell(id,{t:'v',c:K.done(S)});T.say(x().asked(name))}catch{T.say(x().offl)}}
  function visit(id,name){let first=true;gone?.();const off=F.onValue(ref(`t50/u/${id}/w`),s=>{const w={};for(const[,[,c]]of unflat({w:s.val()}))w[c.p]=c;T.visit({name,wall:w,label:x().guest(name),leave(){off();gone=null}},first);first=false},()=>{T.say(x().nov);T.unvisit()});gone=off}
- return{ready:()=>live,label:()=>[x().trade,x().visit],
+ // ---- land: t50/l/{place}/{plot} says who, t50/o/{player} says where. Both are written together or not at all
+ const plotOf=s=>{const m=/^(\d+)\/(\d+)$/.exec(typeof s==='string'?s:'');return m?{p:+m[1],k:+m[2]}:null},tidyN=n=>String(n||'').replace(/[\p{C}]/gu,'').trim().slice(0,14)||'?';
+ const land={watch(p,f){return F.onValue(ref('t50/l/'+p),s=>f(s.val()),()=>f({}))},async mine(){return plotOf((await F.get(ref('t50/o/'+uid))).val())},async list(p){return(await F.get(ref('t50/l/'+p))).val()||{}},
+  async claim(p,k,n){if(navigator.onLine===false)throw'off';const s=await Promise.race([F.get(ref(`t50/l/${p}/${k}`)),new Promise((r,x)=>setTimeout(()=>x('off'),9000))]).catch(()=>{throw'off'});const v=s.val();if(v)return v.u===uid;await F.update(ref('/'),{[`t50/l/${p}/${k}`]:{u:uid,n:tidyN(n),l:0,t:F.serverTimestamp()},['t50/o/'+uid]:p+'/'+k});return true},
+  async counts(){const v=(await F.get(ref('t50/l'))).val()||{},C={};for(const p in v){const by=[0,0,0,0];let n=0,top=0;for(const k in v[p]||{}){if(!v[p][k])continue;const s=Math.floor(k/12);by[s]=(by[s]||0)+1;n++;top=Math.max(top,s)}let free=by.findIndex(q=>q<12);if(free<0)free=0;C[p]={n,by,top,free}}return C}};
+ // until the database knows about land (its rules may still be the older ones) plots stay on the phone; asked again every ten minutes
+ let landOk=false;const probe=()=>F.get(ref('t50/l/1')).then(()=>{landOk=true},()=>{setTimeout(probe,600000)});setTimeout(probe,1500);
+ return{ready:()=>live,get land(){return live&&landOk?land:null},label:()=>[x().trade,x().visit],
   trade(id,name){if(X||T.busy()){T.say(x().busy(T.name()));return}if(!S.hand.some(Boolean)){T.say(x().empty);return}hush();open(id,null,name)},invite,
   tell(id,m){O.send(id,{k:'c',...m})},drop,me:uid,
   on(from,v){if(!live)return;if(v.t==='l'){lands(from,v);return}if(v.t==='o'||v.t==='p'){T.work.hotel?.from(from,O.nameOf(from),v);return}if(v.t==='s'||v.t==='r'||v.t==='g'){T.work.raid?.from(from,O.nameOf(from),v);return}const n=O.nameOf(from);if(v.t==='x'&&typeof v.id==='string'&&/^[\w-]{6,40}$/.test(v.id)){const no=t=>{F.set(ref(`t50/x/${v.id}/st`),'no').catch(()=>{});if(t)tell(from,{t:'b'})};if(X||T.busy()||!ask.hidden){no(true);return}question(x().show(n),x().see,()=>{if(X||T.busy()){no(true);return}open(from,v.id,n)},()=>no(false))}
