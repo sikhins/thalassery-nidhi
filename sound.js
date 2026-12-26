@@ -18,7 +18,7 @@ export function Sound(c){
  const CALL=[['bus1',205,212,.9],['bus2',203,228,.9],['tea',188,195,.7],['fish',-19.5,99,.8],['tea',-9.8,91,.7],['station',240,140,.9]];let next=5,train=40;
  async function sfx(n,g=1){if(!on)return null;const b=await get(n);if(!b)return null;const s=A.createBufferSource(),v=A.createGain();s.buffer=b;v.gain.value=g;s.connect(v).connect(out);s.start();return s}
  return{start,shot,sfx,get on(){return on},get now(){return[cur,...Object.values(beds).map(v=>+v.toFixed(2))]},
-  tick(dt){if(!on)return;t+=dt;const p=G.auto?au.p:pl.p,ms=c.ms(),talk=!!(ms?.line||ms?.ringing),play=G.mode==='play';
+  tick(dt){if(!on)return;t+=dt;const p=G.auto?au.p:pl.p,ms=c.ms(),talk=!!(ms?.line||ms?.ringing||G.say),play=G.mode==='play';
    // the piece belongs to the place: the pier, the bazaar and the gardens have their own, the road has the main theme
    const near1=(x,z,r)=>Math.hypot(p.x-x,p.z-z)<r,place=c.wx?.().in?'m_dusk':G.auto||!play?'evening':near1(-55,95,26)||p.x<-58&&p.x>-165?'m_sea':near1(0,0,46)||near1(92,-170,40)||near1(110,-140,40)?'m_dusk':near1(196,218,36)||near1(-10,95,28)||near1(62,336,24)?'m_bazaar':'evening',want=play&&(ms?.stars||ms?.tail||ms?.racing)?'chase':place;
    if(want!==pend){pend=want;pT=want==='chase'||cur==='chase'?0:3.5}if((pT-=dt)<=0)put(pend);
