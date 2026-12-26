@@ -1,6 +1,6 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798283802';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798286268';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={
@@ -56,7 +56,7 @@ export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.Te
  const ang=(t,k)=>t.yaw-Math.PI/2-k*Math.PI/2,seat=(t,k)=>{const a=ang(t,k);return{x:t.x+Math.sin(a)*REACH,y:t.y,z:t.z+Math.cos(a)*REACH,yaw:a+Math.PI}},loc=(t,u,h,v,o=V(0,0,0))=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw);return o.set(t.x+u*q+v*s,t.y+h,t.z-u*s+v*q)},inv=(t,p)=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw),x=p.x-t.x,z=p.z-t.z;return[x*q-z*s,x*s+z*q]};
  const w1=V(0,0,0),w2=V(0,0,0),dn=V(0,-1,0);
  // somebody on stool k, the hands on the edge of the table; h: 0..1 the right hand on its way to a point on the board
- function sit(P,t,k,dt,h=0,to=null){const s=seat(t,k);c.pose(P,0,dt);w1.set(s.x,s.y+.445-.56+.03,s.z);c.body.sit(P,w1,s.yaw,'bench');P.g.updateMatrixWorld(true);const f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[Math.cos(s.yaw),-Math.sin(s.yaw)];for(const[n,q]of[['Left',1],['Right',-1]]){w1.set(s.x+f[0]*.30+r[0]*q*.27,t.y+TOP+.035,s.z+f[1]*.30+r[1]*q*.27);if(q<0&&h>0&&to)w1.lerp(to,h),w1.y+=Math.sin(h*Math.PI)*.05;c.body.reach(P,n+'Arm',n+'ForeArm',n+'Hand',w1,w2.set(r[0]*q*.8,-.75,r[1]*q*.8));c.body.hand(P,n,w2.set(f[0]-r[0]*q*.25,-.12,f[1]-r[1]*q*.25).clone(),dn.clone());c.body.curl(P,n,.35,.2)}}
+ function sit(P,t,k,dt,h=0,to=null){const s=seat(t,k);c.pose(P,0,dt);w1.set(s.x,s.y+.445-.56+.03,s.z);c.body.sit(P,w1,s.yaw,'bench');P.g.updateMatrixWorld(true);const f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[Math.cos(s.yaw),-Math.sin(s.yaw)];for(const[n,q]of[['Left',1],['Right',-1]]){w1.set(s.x+f[0]*.30+r[0]*q*.27,t.y+TOP+.035,s.z+f[1]*.30+r[1]*q*.27);if(q<0&&h>0&&to)w1.lerp(to,h),w1.y+=Math.sin(h*Math.PI)*.05;c.body.reach(P,n+'Arm',n+'ForeArm',n+'Hand',w1,w2.set(r[0]*q*.5-f[0]*.3,-1,r[1]*q*.5-f[1]*.3));c.body.hand(P,n,w2.set(f[0]-r[0]*q*.25,-.12,f[1]-r[1]*q*.25).clone(),dn.clone());c.body.curl(P,n,.35,.2)}}
  // ---- boards
  const cv=(w,h=w)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e},ctex=e=>{const t=new THREE.CanvasTexture(e);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
  // years of play: the grain of the board through the paint, worn squares, scratches, dirt in the edges, the ring of a glass

@@ -1,7 +1,7 @@
 // One thing at a time: every level asks for one thing, shows the way, pays, and brings the next. And three small jobs a day.
 // It counts what the player does (S.ct); S.lv is the level reached, S.dy the day's jobs and the days in a row.
-import*as K from './t50-core.js?v=1798283802';
-import{SPOT}from './fish.js?v=1798283802';
+import*as K from './t50-core.js?v=1798286268';
+import{SPOT}from './fish.js?v=1798286268';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 // key, how many, what it pays, picture
 export const LV=[['sell',1,20,'fish'],['eat',1,20,'food'],['buy',1,20,'shop'],['done',8,30,'room'],['fly',3,30,'fly'],['bus',1,30,''],['done',15,50,'room'],['plot',1,50,''],['clean',1,30,''],['done',25,100,'room'],['hotel',1,100,''],['perf',12,50,'crate'],['done',38,100,'room'],['done',50,200,'room']];

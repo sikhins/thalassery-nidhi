@@ -149,3 +149,5 @@ body:has(#wtu:not([hidden])) #wtr{display:none}
 @media (max-height:430px){#dash #db span,#dash #dt span{display:none}}
 .wgo{display:block;width:100%;margin:10px 0 0!important;text-align:center}
 .tw #act{z-index:6}
+
+.gnm{display:block;width:min(300px,100%);box-sizing:border-box;margin:0 auto 14px;min-height:48px;border:1.5px solid #ffffff55;border-radius:6px;background:#0d1012;color:#f6efe1;font:600 18px Anek,"Noto Sans Malayalam",sans-serif;padding:8px 12px 4px}.gnm.no{border-color:#ff7a66}

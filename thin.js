@@ -1,6 +1,6 @@
 // Fewer triangles for phones: the same shapes, simplified until a point would move by more than a few millimetres
 // (meshoptimizer, MIT). Only the lists of triangles change; every remaining corner is one of the model's own.
-import{MeshoptSimplifier as S}from'./meshopt_simplifier.js?v=1798283802';
+import{MeshoptSimplifier as S}from'./meshopt_simplifier.js?v=1798286268';
 export const stat={from:0,to:0,ms:0};
 // err: how far the surface may move, in metres; keep: never below this part of the triangles
 export async function thin(scene,err=.004,keep=.25,min=500){await S.ready;const t=performance.now(),seen=new Set();scene.updateMatrixWorld(true);scene.traverse(o=>{const g=o.isMesh&&o.geometry;if(!g||seen.has(g)||!g.index||g.groups.length)return;seen.add(g);const n=g.index.count;stat.from+=n/3;if(n/3<min){stat.to+=n/3;return}

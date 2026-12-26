@@ -1,14 +1,14 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798283802';
-import{Tut}from'./w-tut.js?v=1798283802';
-import{Fish}from'./w-fish.js?v=1798283802';
-import{Town}from'./w-town.js?v=1798283802';
-import{Dash}from'./w-dash.js?v=1798283802';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798283802';
-import{Matches}from'./w-match.js?v=1798283802';
-import{GAMES}from'./w-rules.js?v=1798283802';
-import{Buses}from'./t50-bus.js?v=1798283802';
+import{Voice}from'./w-voice.js?v=1798286268';
+import{Tut}from'./w-tut.js?v=1798286268';
+import{Fish}from'./w-fish.js?v=1798286268';
+import{Town}from'./w-town.js?v=1798286268';
+import{Dash}from'./w-dash.js?v=1798286268';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798286268';
+import{Matches}from'./w-match.js?v=1798286268';
+import{GAMES}from'./w-rules.js?v=1798286268';
+import{Buses}from'./t50-bus.js?v=1798286268';
 const LINK='https://sikhins.github.io/thalassery-nidhi/world/';
 const TX={ml:{title:'<span>Thalassery</span><br>World',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'നാട്ടിലേക്ക്',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
   goal:'ഏതെങ്കിലും മേശയിൽ ഇരുന്ന് കളിക്കൂ',nav:['കളിക്കാം','മീൻ പിടിക്കാം','ഭക്ഷണം','കൂട്ടുകാർ'],sit:'ഇരുന്ന് കളിക്കാം',join:n=>`${n}-നോട് കളിക്കാം`,busy:'ഇവിടെ കളി നടക്കുന്നു',h:'എന്ത് കളിക്കണം?',at:n=>`${n}`,who:'ആരോട് കളിക്കണം?',pc:n=>`${n} (computer)`,lv:['എളുപ്പം','ഇടത്തരം','കഠിനം'],fr:'കൂട്ടുകാരെ വിളിക്കൂ',frP:'Online ഉള്ളവരെ വിളിക്കാം, അല്ലെങ്കിൽ link അയക്കാം',any:'ആരോടും കളിക്കാം',anyP:'Online ഉള്ള ആരെങ്കിലും വരുന്നത് വരെ ഇരിക്കാം',g:{ludo:['Mini Ludo','രണ്ട് കരു നടുക്ക് എത്തിക്കൂ. 4 മിനിറ്റ്'],snake:['പാമ്പും കോണിയും','ആദ്യം 100-ൽ എത്തിയാൽ ജയം. 4 മിനിറ്റ്']},win:n=>`ജയിച്ചാൽ ₹${n}`,
@@ -78,7 +78,7 @@ export function World(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground}
  // ---- a table of your own that waits for others
  let lobby=null;const online=()=>!!net.room&&!!window.tlySend;
  // signing in without leaving the town; then go on with what was wanted
- function needSign(then,text){const x=X();lay('ask',el('div',{className:'t5r'},el('p',{textContent:text||x.signin}),el('div',{className:'t5o'},btn(x.doSign,async()=>{if(!window.tlySign){keep();location.reload();return}if(!await window.tlySign())return;for(let i=0;i<60&&!online();i++)await wait(100);lift();if(online())then?.()}),btn(x.close,lift,'lk'))))}
+ function needSign(then,text){const x=X();lay('ask',el('div',{className:'t5r'},el('p',{textContent:text||x.signin}),el('div',{className:'t5o'},btn(x.doSign,async()=>{if(!window.tlySign){keep();location.reload();return}if(!await window.tlySign())return;for(let i=0;i<60&&!online();i++)await wait(100);lift();if(online())then?.()}),window.tlyGuest?btn(ml()?'Guest ആയി':'As a guest',async()=>{const i=veil.querySelector('.gnm');if(!net.name){if(!i?.value.trim()){i?.focus();i?.classList.add('no');return}const n=$('nm');n.value=i.value;n.oninput?.()}if(!await window.tlyGuest()){c.say(ml()?'Guest ആയി കയറാൻ പറ്റിയില്ല. ഒന്നുകൂടി നോക്കൂ.':'Could not enter as a guest. Please try again.',null,3600);return}for(let i=0;i<60&&!online();i++)await wait(100);chips();lift();if(online())then?.()},'lk gst'):'',btn(x.close,lift,'lk'))));if(window.tlyGuest&&!net.name)veil.querySelector('.t5r p').after(el('input',{className:'gnm',maxLength:14,autocomplete:'off',placeholder:X().name,ariaLabel:X().name,onkeydown:e=>e.stopPropagation(),onkeyup:e=>e.stopPropagation()}))}
  const link=g=>LINK+'?t='+encodeURIComponent(window.tlyMe)+'&g='+g;
  async function share(g=lobby?.g||S.g){if(!online()){needSign(()=>share(g));return}const text=X().msg(net.name,X().g[g][0]),url=link(g);if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Thalassery World',text,url});return}catch(e){if(e?.name==='AbortError')return}}
   const s=text+'\n'+url;let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{}const n=el('p',{className:'nt',textContent:ok?X().copy:''}),u=el('input',{readOnly:true,value:url,ariaLabel:'Link',onfocus(){this.select()}}),bx=el('div',{id:'t5i',onclick(e){if(e.target===bx)bx.remove()}},el('div',{},el('button',{className:'t5x',textContent:'✕',ariaLabel:'Close',onclick:()=>bx.remove()}),el('h2',{textContent:X().fr}),u,el('div',{className:'t5o'},el('a',{className:'go',textContent:'WhatsApp',href:'https://wa.me/?text='+encodeURIComponent(s),target:'_blank',rel:'noopener'})),n));document.body.append(bx)}
