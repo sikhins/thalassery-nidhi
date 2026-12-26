@@ -66,7 +66,8 @@ export function Guide(c,T,S){const{G,pl,$,V,hgt,ground}=c,X=()=>TX[c.lang()]||TX
   if(k==='sell'){const s=W().built.find(s=>s.kind==='fish');return s?v(s.fx,s.fz,s.y,W().X().fst):null}if(k==='eat'){const q=W().town.near();return v(q[0],q[1],null,W().town.X().menu)}
   if(k==='paste'&&!T.inRoom){const q=T.door();return v(q[0],q[1],null,T.X().room)}if(k==='board'){const q=T.bs.target();return q?v(q.x,q.z,q.y,T.bs.X().on):null}if(k==='bus'){const s=T.bs.near;return s?v(s.wx,s.wz,s.gy,T.bs.X().stand):null}return null}
  // ---- the voice
- const bufs={};let src=null,vt=0;async function speak(k){hush();if(c.lang()!=='ml'||!VOICE[k])return;const A=c.ac();if(!A)return;const t=vt;const b=await(bufs[k]??=fetch(`./voice/g_${VOICE[k]}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>A.decodeAudioData(b,y,n))).catch(()=>{delete bufs[k];return null}));if(!b||t!==vt||document.hidden)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b;g.gain.value=1.25;s.connect(g).connect(c.out());G.say=true;s.onended=()=>{if(src===s){src=null;G.say=false}};src=s;s.start()}
+ const bufs={};let src=null,vt=0;const load=(k,A=c.ac())=>A&&c.lang()==='ml'?bufs[k]??=fetch(`./voice/g_${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>A.decodeAudioData(b,y,n))).catch(()=>{delete bufs[k];return null}):null;
+ async function speak(k){hush();const A=c.ac(),t=vt,b=await load(k);if(!b||t!==vt||document.hidden)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b;g.gain.value=1.25;s.connect(g).connect(c.out());G.say=true;s.onended=()=>{if(src===s){src=null;G.say=false}};src=s;s.start()}
  function hush(){vt++;try{src?.stop()}catch{}src=null;G.say=false}
  // ---- the card at the top left
  function draw(){box??=(()=>{const e=el('div',{id:'t5gd',role:'status'});c.hud.append(e);return e})();const x=X(),n=Math.min(STEPS,S.gs+1),t=x[key];if(!t)return;box.replaceChildren(el('div',{className:'n'},el('b',{textContent:x.at(n)}),el('i',{},...Array.from({length:STEPS},(_,i)=>el('u',{className:i<S.gs?'on':i===S.gs?'now':''}))),el('button',{type:'button',textContent:x.skip,onclick:skip})),el('h4',{textContent:t[0]}),el('p',{textContent:typeof t[1]==='function'?t[1](touch()):t[1]}),key==='walk'&&!touch()?el('div',{className:'wasd'},...'WASD'.split('').map(q=>el('kbd',{className:q,textContent:q}))):'');box.classList.remove('in','ok');void box.offsetWidth;box.classList.add('in')}
@@ -74,7 +75,7 @@ export function Guide(c,T,S){const{G,pl,$,V,hgt,ground}=c,X=()=>TX[c.lang()]||TX
  function skip(){c.stop?.();W().raid.clear();if(S.tu<9)T.first.put(9);stop();T.chips();c.say(X().skd,null,5200)}
  function finish(){stop();for(const k of['land','far'])T.first.tip(k);speak('end');[523,659,784,1047].forEach((f,i)=>c.pluck(f,i*.11,.09,.7));const x=X();T.lay('ask gend',el('div',{className:'t5r'},el('h2',{textContent:x.end}),el('div',{className:'ge'},...x.endL.map(([a,b])=>el('div',{},el('b',{textContent:a}),el('span',{textContent:b})))),el('div',{className:'t5o'},el('button',{className:'go',textContent:x.play,onclick:T.lift}),el('button',{className:'lk',textContent:x.inv,onclick:()=>T.tour().share()}))))}
  function next(){S.gs++;won=ate=false;if(S.gs===5&&S.en>45){S.en=45;W().town.bar()}T.keep();okT=1.1;c.chime();if(box){box.classList.add('ok');box.querySelector('h4').textContent='✓ '+X().ok;box.querySelector('p').textContent=''}if(S.gs>=STEPS)okT=2.6}
- return{X,get on(){return on()},get key(){return live?key:''},get walking(){return on()&&S.gs===0},
+ return{X,speak,hush,load,get on(){return on()},get key(){return live?key:''},get walking(){return on()&&S.gs===0},
   // while it teaches, nobody robs you: for the first cards only, so that it is no place to hide
   get calm(){return on()&&S.gs<7&&S.got<6},
   begin(){live=true;key='';document.body.classList.add('gd')},
@@ -88,7 +89,7 @@ export function Guide(c,T,S){const{G,pl,$,V,hgt,ground}=c,X=()=>TX[c.lang()]||TX
    if(okT>0){if((okT-=dt)<=0)key='';return}
    if(S.gs>=STEPS){if(open)finish();return}
    if((T.free()||T.land?.on&&T.closed()&&!T.land.busy)&&done()){next();return}
-   const k=cur();if(k!==key&&(open||k==='room'&&!T.home().on)){key=k;draw();speak(k)}
+   const k=cur();if(k!==key&&(open||k==='room'&&!T.home().on)){key=k;draw();VOICE[k]?speak(VOICE[k]):hush()}
    if(!T.free()||G.auto||(retry-=dt)>0)return;retry=.8;const R=W().raid;
    if((k==='card'||k==='box3')&&!R.Q.some(q=>q.guide&&!q.done&&d2(q.x,q.z)<70)){const p=place(11,22);if(p)R.crate(...p)}
    if(k==='thief'&&!won&&!R.L.some(t=>t.drill&&t.st!=='gone')){const p=place(15,26);if(p)R.drill(...p)}}}}
