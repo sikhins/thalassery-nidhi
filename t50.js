@@ -1,22 +1,22 @@
 // THALASSERY 50 | കയ്യിലുണ്ടോ?  Find place cards in town, paste them on the map in your room, swap the spares.
 // Takes the place of the old jobs and missions (life.js): the game asks it the same questions.
-import*as K from './t50-core.js?v=1798277311';
-import{PLACES,TUNE,MAPW,MAPH}from './t50-data.js?v=1798277311';
-import{Buses}from './t50-bus.js?v=1798277311';
-import{Work}from './t50-work.js?v=1798277311';
-import{Home}from './t50-home.js?v=1798277311';
-import{Tour}from './t50-tour.js?v=1798277311';
-import{First}from './t50-first.js?v=1798277311';
-import{Guide}from './t50-guide.js?v=1798277311';
-import{Story}from './t50-story.js?v=1798277311';
-import{CBox}from './t50-cbox.js?v=1798277311';
-import{Why}from './t50-why.js?v=1798277311';
-import{Shop}from './t50-shop.js?v=1798277311';
-import{Voice}from './t50-voice.js?v=1798277311';
-import{Level}from './t50-level.js?v=1798277311';
-import{Land}from './t50-land.js?v=1798277311';
-import{Title}from './t50-title.js?v=1798277311';
-import{Chart,cardEl,artOf}from './t50-map.js?v=1798277311';
+import*as K from './t50-core.js?v=1798279720';
+import{PLACES,TUNE,MAPW,MAPH}from './t50-data.js?v=1798279720';
+import{Buses}from './t50-bus.js?v=1798279720';
+import{Work}from './t50-work.js?v=1798279720';
+import{Home}from './t50-home.js?v=1798279720';
+import{Tour}from './t50-tour.js?v=1798279720';
+import{First}from './t50-first.js?v=1798279720';
+import{Guide}from './t50-guide.js?v=1798279720';
+import{Story}from './t50-story.js?v=1798279720';
+import{CBox}from './t50-cbox.js?v=1798279720';
+import{Why}from './t50-why.js?v=1798279720';
+import{Shop}from './t50-shop.js?v=1798279720';
+import{Voice}from './t50-voice.js?v=1798279720';
+import{Level}from './t50-level.js?v=1798279720';
+import{Land}from './t50-land.js?v=1798279720';
+import{Title}from './t50-title.js?v=1798279720';
+import{Chart,cardEl,artOf}from './t50-map.js?v=1798279720';
 const TX={
  ml:{line:'പെട്ടി തുറന്ന് card എടുക്കൂ. കാറ്റിൽ പറക്കുന്ന card ഓടി പിടിക്കൂ.',goal:n=>`Card <u>${n}/50</u>`,goalF:'My Room-ൽ പോയി card ഒട്ടിക്കൂ',goalD:'50/50 പൂർത്തിയായി!',take:'Card എടുക്കൂ',full:'കയ്യിൽ 3 Card ആയി.',fullS:'മുറിയിലെ മാപ്പിൽ ഒട്ടിക്കൂ. വേണ്ടാത്തത് തെരുവിലെ ചുവന്ന Card Box-ൽ ഇടാം.',toRoom:'മുറിയിലേക്ക്',walk:'നടക്കാം',room:'My Room',door:'എന്റെ മുറി',st:'എന്റെ മുറി',stMap:'Map-ൽ ഒട്ടിച്ചത്',stLeft:'ഇനി വേണ്ടത്',stBox:'Box-ൽ ഉള്ള Card',stHand:'കയ്യിൽ',stNew:n=>`${n} Card ഒട്ടിക്കാൻ ഉണ്ട്`,stSame:n=>`${n} Card കൈമാറാൻ ഉണ്ട്`,g:{T:'തലശ്ശേരി ഭാഗം',P:'പാനൂർ ഭാഗം',K:'കൂത്തുപറമ്പ് ഭാഗം',M:'മാഹി ഭാഗം',D:'ധർമ്മടം, പിണറായി ഭാഗം'},map:'Map',box:'Box',out:'പുറത്തേക്ക്',move:'മുറി മാറ്റാം',noHome:'3 card കിട്ടിയാൽ നിന്റെ മുറി പണിയാം.',pasteN:'കൊള്ളാം! 3 card കിട്ടിയാൽ മുറി പണിയാം.',isNew:'പുതിയ Card!',dup:'ഇത് നിന്റെ കയ്യിൽ ഉണ്ട്. കൈമാറാൻ വെക്കാം.',ok:'തുടരാം',pick:'Card തൊട്ട്, മാപ്പിലെ സ്ഥലം തൊടൂ',pick2:'ഇതിന്റെ സ്ഥലം മാപ്പിൽ തൊടൂ',stp:(n,m)=>['കയ്യിലെ card തൊടൂ',n?`മാപ്പിൽ ${n} ${m} തൊടൂ`:'മാപ്പിൽ അതിന്റെ സ്ഥലം തൊടൂ','ഒട്ടി!'],bye:n=>n?`പുറത്തിറങ്ങി ₹${n} വാങ്ങൂ`:'പുറത്തിറങ്ങൂ',none:'കയ്യിൽ card ഇല്ല. പെട്ടി തുറന്ന് എടുക്കൂ.',wrong:'അവിടെയല്ല. ഒന്നുകൂടി നോക്കൂ.',already:'ഈ സ്ഥലം ഒട്ടിച്ചുകഴിഞ്ഞു. ഇത് തെരുവിലെ Card Box-ൽ ഇടൂ.',done:'ഒട്ടിച്ചു!',store:'Box-ൽ വെക്കൂ',get:'കയ്യിലെടുക്കൂ',hand:'കയ്യിൽ',inbox:'Box-ൽ',empty:'Box ഒഴിഞ്ഞിരിക്കുന്നു.',copies:'ഏത് Copy വേണം?',back:'Back',all:'തലശ്ശേരി മുഴുവൻ നിന്റെ ചുമരിൽ!',drive:'Auto ഓടിക്കാം',flip:'മറിച്ച് നോക്കൂ',you:'നീ',signin:'കൂട്ടുകാരോട് സംസാരിക്കാൻ Sign in ചെയ്യൂ',alone:'ഇപ്പോൾ വേറെ ആരുമില്ല',send:'അയക്കൂ',chat:'എഴുതൂ',q:['ഹായ്!','ഏത് Card വേണം?','ഇത് എന്റെ കയ്യിലുണ്ട്','നന്ദി!'],keys:t=>t?'Joystick കൊണ്ട് നടക്കാം. വലതുവശത്ത് വിരൽ നീക്കിയാൽ ചുറ്റും കാണാം.':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: തുറക്കാം, പിടിക്കാം, എല്ലാ button-ഉം. R: My Room.',title:'തലശ്ശേരി 50',tag:'മുത്തശ്ശന്റെ മാപ്പിൽ നിന്ന് 50 card കാണാതായി. തലശ്ശേരി മുഴുവൻ തിരഞ്ഞ് കണ്ടെത്തൂ.',play:'കളിക്കാം',steps:['പെട്ടി തുറന്ന് card എടുക്കൂ','പറക്കുന്ന card പിടിക്കൂ','50-ഉം മാപ്പിൽ ഒട്ടിക്കൂ']},
  en:{line:'Open crates for cards. Run and catch the ones that fly on the wind.',goal:n=>`Cards <u>${n}/50</u>`,goalF:'Paste your cards in My Room',goalD:'50/50 complete!',take:'Take the card',full:'You are holding 3 cards.',fullS:'Paste them on the map in your room. Spare ones go in the red Card Box in the street.',toRoom:'Go to room',walk:'Keep walking',room:'My Room',door:'My room',st:'My room',stMap:'On the map',stLeft:'Still to find',stBox:'Cards in the box',stHand:'In hand',stNew:n=>`${n} ready to paste`,stSame:n=>`${n} spare to swap`,g:{T:'Around Thalassery',P:'Panoor side',K:'Koothuparamba side',M:'Mahe side',D:'Dharmadam and Pinarayi'},map:'Map',box:'Box',out:'Go out',move:'Move the room',noHome:'Get 3 cards and you can build your room.',pasteN:'Good! With 3 cards you can build your room.',isNew:'A new card!',dup:'You have this one. Keep it to swap.',ok:'Continue',pick:'Tap a card, then its place on the map',pick2:'Tap its place on the map',stp:(n,m)=>['Tap a card in your hand',n?`Tap ${n} ${m} on the map`:'Tap its place on the map','Pasted!'],bye:n=>n?`Go out and collect ₹${n}`:'Go out',none:'No cards in your hand. Open a crate to get one.',wrong:'Not there. Try again.',already:'This place is already on the map. Put this one in the red Card Box.',done:'Pasted!',store:'Put in box',get:'Take in hand',hand:'In hand',inbox:'In the box',empty:'The box is empty.',copies:'Which copy?',back:'Back',all:'All of Thalassery is on your wall!',drive:'Drive the auto',flip:'Turn it over',you:'You',signin:'Sign in to talk to friends',alone:'Nobody else is here now',send:'Send',chat:'Write',q:['Hi!','Which card do you need?','I have this one','Thank you!'],keys:t=>t?'Walk with the joystick. Slide a finger on the right to look round.':'WASD: walk. Mouse: look. E: open, catch, every button. R: My Room.',title:'Thalassery 50',tag:"50 cards are lost from Grandfather's map. Search Thalassery and find them.",play:'Play',steps:['Open crates for cards','Catch the flying cards','Paste all 50 on your map']}};
@@ -132,5 +132,5 @@ export function Town50(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground
   bind(k){key=k;ls('tly-50-who',k)},busy:()=>!veil.hidden||chart.on||busy||!!guest||G.auto||!!G.ride||!!G.bus||G.mode!=='play'||!!c.cine.list||!!home?.on||!!work?.on||!!land?.busy,
   lay(cls,k,f){lay(cls,k);shown=f},refresh(){chips();work?.chips();if(inRoom){chart.sync();paintWall();tray()}},
   async visit(g,first){if(first){if(inRoom)await leave();guest=g;await enter();if(!inRoom)guest=null}else if(guest){guest.wall=g.wall;chart.sync();paintWall()}},unvisit(){if(guest)leave()}});
- const near_=setInterval(()=>{const O=window.tlyFriends;if(!O||!begun)return;clearInterval(near_);if(NEW)return;import('./t50-net.js?v=1798277311').then(m=>{T.net=window.tlyT50=m.Net(T,O)}).catch(e=>console.warn('friends',e))},700);
+ const near_=setInterval(()=>{const O=window.tlyFriends;if(!O||!begun)return;clearInterval(near_);if(NEW)return;import('./t50-net.js?v=1798279720').then(m=>{T.net=window.tlyT50=m.Net(T,O)}).catch(e=>console.warn('friends',e))},700);
  let fxT=0;return T}

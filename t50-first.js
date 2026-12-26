@@ -1,8 +1,8 @@
 // THALASSERY 50: the first minute. Nothing to read: open the crate, see the card land on the map.
 // After that the town opens bit by bit, each thing with one line when it is first needed.
-import{paint,map}from './t50-title.js?v=1798277311';
-import*as K from './t50-core.js?v=1798277311';
-import{PLACES}from './t50-data.js?v=1798277311';
+import{paint,map}from './t50-title.js?v=1798279720';
+import*as K from './t50-core.js?v=1798279720';
+import{PLACES}from './t50-data.js?v=1798279720';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};
 const TX={ml:{h:'ആദ്യത്തെ സ്ഥലം!',p:'ഇനി 49 കൂടി. ഇതുപോലുള്ള ഓരോ പെട്ടിയിലും 1 card ഉണ്ട്.',ok:'തുടരാം',far:'ദൂരെയാണല്ലോ. Auto-യിൽ കയറാം (₹10).',pal:n=>`${n} വന്നിട്ടുണ്ട്! Card കൈമാറാം, ഒരുമിച്ച് വള്ളത്തിൽ പോകാം.`},
  en:{h:'Your first place!',p:'49 to go. Every crate like this one has a card inside.',ok:'Continue',far:'That is far. Take the auto (₹10).',pal:n=>`${n} is here! Swap cards, take the boat together.`}};

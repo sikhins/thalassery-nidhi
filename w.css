@@ -118,3 +118,13 @@
 #whp{background:linear-gradient(#ffffff26,#ffffff26) no-repeat 19px 3px/calc(100% - 52px) 7px}
 
 @media (max-width:620px){#wnav{gap:6px!important;width:calc(100vw - 20px);justify-content:center}#wnav button{padding-left:9px!important;padding-right:9px!important;font-size:15px!important}}
+
+/* the first minutes */
+#wtu{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:13;display:flex;align-items:center;gap:12px;background:#0d1012ee;border-radius:8px;padding:0 5px 0 15px;min-height:50px;color:#f6efe1;font-family:Anek,"Noto Sans Malayalam",sans-serif;box-shadow:0 0 0 2px #ffc845,0 8px 26px #0008;max-width:58vw;box-sizing:border-box}#wtu[hidden]{display:none}#wtu b{font:750 18px/1.15 Anek,"Noto Sans Malayalam",sans-serif;padding-top:4px}#wtu i{display:flex;gap:4px}#wtu u{width:8px;height:8px;border-radius:8px;background:#ffffff33}#wtu u.d{background:#3fbf6b}#wtu u.c{background:#ffc845}#wtu button{margin:0;min-height:40px;border-radius:5px;box-shadow:none;font:700 15px/1 Anek,"Noto Sans Malayalam",sans-serif;padding:12px 12px 9px;background:#ffffff1c;color:#f6efe1;white-space:nowrap}#wtu .n{background:#ffc845;color:#17120a}#wtu button[hidden]{display:none}
+body:has(#wtu:not([hidden])) #wtr{display:none}
+#wth{position:fixed;left:0;top:0;z-index:60;width:46px;height:58px;pointer-events:none}#wth[hidden]{display:none}#wth svg{width:46px;animation:wth 1s ease-in-out infinite}#wth i{position:absolute;left:-14px;top:-14px;width:46px;height:46px;border:3px solid #fff;border-radius:50%;animation:wtr 1s ease-out infinite}@keyframes wth{50%{transform:translate(5px,9px)}}@keyframes wtr{from{transform:scale(.3);opacity:1}to{transform:scale(1.2);opacity:0}}
+@media (orientation:portrait){#wtu{max-width:94vw;width:94vw;top:calc(max(12px,env(safe-area-inset-top)) + 58px)}#wtu b{flex:1;font-size:17px}}
+@media (orientation:landscape) and (max-width:760px){#wtu{left:auto;right:64px;transform:none;max-width:calc(100vw - 330px)}#wtu b{font-size:15px}#wtu i{display:none}}
+@media (orientation:landscape){#wtu{left:max(272px,calc(env(safe-area-inset-left) + 262px));right:auto;transform:none;max-width:calc(100vw - 350px)}#wtu b{font-size:17px}}
+
+.tw #act{bottom:max(88px,calc(env(safe-area-inset-bottom) + 84px))!important}.hl{height:14px;border-radius:7px;background:#ffffff24;overflow:hidden;margin:4px 0 2px}.hl i{display:block;height:100%;background:linear-gradient(90deg,#3fbf6b,#ffc845);transition:width .08s}

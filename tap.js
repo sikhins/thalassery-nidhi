@@ -1,6 +1,6 @@
 // One tap at a time: the game walks and drives by itself, and now and then the road asks a question.
 // Every question carries a clue. Read it, choose, and the road answers.
-import {BRAIN} from './brain.js?v=1798277311';
+import {BRAIN} from './brain.js?v=1798279720';
 const TX={
 ml:{ouch:'അയ്യോ! ഇടിച്ചു',chance:'Chance',good:['Brilliant!','Super!','കലക്കി!','Smart!'],bad:'അയ്യോ!',slow:'സമയം കഴിഞ്ഞു!',lost:'Chance തീർന്നു',lv:'Mission',pol:'POLICE',dir:['മുന്നിൽ','വലത്ത്','പിന്നിൽ','ഇടത്ത്'],come:'Police വരുന്നുണ്ട്!',sec:n=>`${n} s പോയി`,
  q:{

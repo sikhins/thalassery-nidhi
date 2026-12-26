@@ -1,10 +1,10 @@
 // THALASSERY 50: why the cards are out there. Grandfather was a bus conductor in Thalassery; his map lost its cards in the rain.
 // An opening of half a minute, a letter from him at 10, 25, 40 and 50 cards, and at the end the player's own card, number 51.
-import*as K from './t50-core.js?v=1798277311';
-import{okMine}from './t50-mine.js?v=1798277311';
-import{PLACES}from './t50-data.js?v=1798277311';
-import{paint,map,drawCard}from './t50-title.js?v=1798277311';
-import{HERE,BOX}from './t50-first.js?v=1798277311';
+import*as K from './t50-core.js?v=1798279720';
+import{okMine}from './t50-mine.js?v=1798279720';
+import{PLACES}from './t50-data.js?v=1798279720';
+import{paint,map,drawCard}from './t50-title.js?v=1798279720';
+import{HERE,BOX}from './t50-first.js?v=1798279720';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const AT=[10,25,40,50];
 const TX={ml:{who:'ലീലേച്ചി',skip:'ഒഴിവാക്കൂ',

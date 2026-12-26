@@ -1,7 +1,7 @@
 // Living in the town: health that walking uses up, food for cash, and every way from one table to another on foot, by bus or by auto.
-import{Eat}from'./t50-eat.js?v=1798277311';
-import{PLACE}from'./w-table.js?v=1798277311';
-import{SN}from'./t50-bus.js?v=1798277311';
+import{Eat}from'./t50-eat.js?v=1798279720';
+import{PLACE}from'./w-table.js?v=1798279720';
+import{SN}from'./t50-bus.js?v=1798279720';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const BUS=10,RENT=20,FARE=m=>Math.max(20,Math.round((15+m*.10)/5)*5),PER=.085;
 const FOOD=[['tea',10,10,'ചായ','Tea'],['sul',8,8,'സുലൈമാനി','Sulaimani'],['vada',12,14,'ഉഴുന്നുവട','Uzhunnu vada'],['cake',15,16,'പ്ലം കേക്ക്','Plum cake'],['egg',25,28,'ഓംലെറ്റ്','Omelette'],['kall',40,42,'കല്ലുമ്മക്കായ','Mussels fry'],['bir',90,85,'തലശ്ശേരി ബിരിയാണി','Thalassery biryani']];
@@ -13,12 +13,12 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  // ---- health
  const bar=el('u',{id:'whp'},el('s'),el('em'));H.chip.append(bar);let sh=-1,warned=0;
  function chips(){const v=Math.round(S.hp);if(v===sh)return;sh=v;bar.firstChild.style.width=v+'%';bar.lastChild.textContent=v;bar.className=v<12?'z':v<35?'l':'';bar.ariaLabel=X().hp+' '+v}
- const pay=(n,why)=>{if(S.cash<n){c.bad?.();c.say(X().poor(n),null,3600);return false}S.cash-=n;H.keep();H.minus(n);return true};
+ let sp_=()=>{};const pay=(n,why)=>{if(S.cash<n){sp_('poor');c.bad?.();c.say(X().poor(n),null,3600);return false}S.cash-=n;H.keep();H.minus(n);return true};
  const L={get food(){return S.hp},set food(v){S.hp=Math.max(0,Math.min(100,v))},cash:0},eat=Eat(c,L,{spend:n=>pay(n),chips,done(){H.keep();chips();after_?.('eat')}});
  let lx=null,lz=0,rest=0,kt=0;
  function health(dt){if(G.mode!=='play'||!H.begun())return;const x=pl.p.x,z=pl.p.z;if(lx==null){lx=x;lz=z}const d=Math.hypot(x-lx,z-lz);lx=x;lz=z;const foot=!G.auto&&!G.bus&&!G.ride&&!H.sat();
   if(foot&&d>0&&d<1.2){S.hp=Math.max(0,S.hp-d*PER);rest=0}else if((rest+=dt)>2&&S.hp<20)S.hp=Math.min(20,S.hp+dt*.35);
-  const w=S.hp<1?2:S.hp<20?1:0;if(w>warned){c.say(w===2?X().zero:X().low,null,4600);c.pluck(330,0,.15,.4)}if(w<warned&&S.hp<24&&w>0)return;warned=w;chips();if((kt+=dt)>4){kt=0;S.p=[+x.toFixed(1),+z.toFixed(1)];H.keep()}}
+  const w=S.hp<1?2:S.hp<20?1:0;if(w>warned){c.say(w===2?X().zero:X().low,null,4600);sp_('low');c.pluck(330,0,.15,.4)}if(w<warned&&S.hp<24&&w>0)return;warned=w;chips();if((kt+=dt)>4){kt=0;S.p=[+x.toFixed(1),+z.toFixed(1)];H.keep()}}
  // ---- stalls
  const stalls=[];const stallName=q=>ml()?q.nm:name(q.k)+' stall';
  function build(){for(const[k,x0,z0,a,av,nm]of STALL){let p=null;for(let r=0;r<14&&!p;r+=.8)for(let i=0;i<(r?Math.ceil(r*4):1);i++){const u=i/Math.ceil(r*4||1)*6.283,x=x0+Math.sin(u)*r,z=z0+Math.cos(u)*r;if(room(x,z,a)){p=[x,z];break}}if(!p){console.warn('no room for a stall',k);continue}const[x,z]=p,y=ground(x,z,hgt(x,z)+.8),C=Math.cos(a),N=Math.sin(a),px=x+.98*C-.05*N,pz=z-.98*N-.05*C,h=Math.abs(C)>.5,q={k,x,z,y,a,av,nm,px,pz,g:null,P:null};
@@ -27,7 +27,7 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  function stallTick(dt){const e=c.cam.position;for(const q of stalls){const d=Math.hypot(q.x-e.x,q.z-e.z),R=c.LOW?70:130;if(d<R&&!q.g){q.g='...';c.thattu(q.x,q.z,q.a).then(g=>{q.g=g||'x'}).catch(()=>{q.g=null})}if(q.g?.isObject3D)q.g.visible=d<R+15;if(d<(c.LOW?34:60)&&!q.P){q.P=c.person(c.lookOf(q.av));q.P.g.position.set(q.px,ground(q.px,q.pz,q.y+.4),q.pz);q.P.g.rotation.y=-Math.PI/2+q.a}else if(d>(c.LOW?46:75)&&q.P){c.dismiss(q.P);q.P=null}if(q.P)c.pose(q.P,0,dt)}}
  const stallNear=(r=3.4)=>{let b=null;for(const q of stalls){const d=D(q,pl.p);if(d<r){r=d;b=q}}return b};
  const PIC={tea:'☕',sul:'🍵',vada:'🍩',cake:'🍰',egg:'🍳',kall:'🐚',bir:'🍛'};
- function menu(){const x=X();H.lay('box wfd',el('div',{className:'t5p'},X_(),el('h2',{textContent:x.menu}),el('div',{className:'fdh'},el('span',{textContent:`${x.hp} ${Math.round(S.hp)}`}),el('span',{textContent:'₹'+S.cash})),el('div',{className:'fd'},...FOOD.map(([n,p,f,m,e])=>el('button',{type:'button',className:S.cash<p?'no':'',onclick(){if(S.cash<p){c.bad?.();c.say(x.poor(p),null,3000);return}H.lift();eat.eat(n,p,f)}},el('i',{textContent:PIC[n]}),el('b',{textContent:ml()?m:e}),el('small',{textContent:'+'+f}),el('em',{textContent:'₹'+p}))))))}
+ function menu(){const x=X();H.lay('box wfd',el('div',{className:'t5p'},X_(),el('h2',{textContent:x.menu}),el('div',{className:'fdh'},el('span',{textContent:`${x.hp} ${Math.round(S.hp)}`}),el('span',{textContent:'₹'+S.cash})),el('div',{className:'fd'},...FOOD.map(([n,p,f,m,e])=>el('button',{type:'button',className:S.cash<p?'no':'',onclick(){if(S.cash<p){sp_('poor');c.bad?.();c.say(x.poor(p),null,3000);return}H.lift();eat.eat(n,p,f)}},el('i',{textContent:PIC[n]}),el('b',{textContent:ml()?m:e}),el('small',{textContent:'+'+f}),el('em',{textContent:'₹'+p}))))))}
  function food(){const q=stallNear(4);if(q){menu();return}const L=[...stalls].sort((a,b)=>D(a,pl.p)-D(b,pl.p)).slice(0,4),x=X();H.lay('box wfd',el('div',{className:'t5p'},X_(),el('h2',{textContent:x.near}),el('div',{className:'on'},...L.map(q=>el('div',{className:'rw'},el('span',{},el('b',{textContent:stallName(q)}),el('small',{textContent:x.m(road(q))})),btn(x.how.split(' ')[0]==='എങ്ങനെ'?'പോകാം':'Go',()=>way({x:q.x+Math.cos(q.a)*-1.9,z:q.z+Math.sin(q.a)*1.9,n:stallName(q),k:q.k,then:()=>menu(),stall:1})))))))}
  // ---- tables that are taken: the same for everybody, changing every few minutes; at least a few places always have one free
  const BLK=9*60e3,shut_=new Map(),block=()=>Math.floor((c.sky?.now?.()??Date.now())/BLK);let bk=-1,crowd=new Set();
@@ -50,7 +50,7 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  function done(){const q=trip.q;trip=null;tb.hidden=true;c.nav0();c.pluck(784,0,.08,.4);c.pluck(1175,.1,.1,.4);after_?.('trip',q);if(q.then)q.then();else if(q.k){const f=Tb().L.filter(t=>t.k===q.k&&!H.taken(t));c.say(`<b>${name(q.k)}</b><br>${f.length?X().here:X().fullN}`,null,4200)}}
  function bar_(){const q=trip?.q;if(!q){tb.hidden=true;return}tb.hidden=false;const o=trip.mode==='bus'&&trip.st<2?trip.A&&{x:trip.A.wx,z:trip.A.wz}:q,d=Math.round(D(me(),o));tb.children[0].textContent=trip.mode==='bus'&&trip.st===0?X().busGo:trip.mode==='bus'&&trip.st===1?X().busW:X().to(q.n);tb.children[1].textContent=trip.mode==='bus'&&trip.st===1?'':X().m(d)}
  function tripTick(dt){document.body.classList.toggle('riding',!!G.ride);if(!trip)return;trip.t+=dt;const q=trip.q,p=pl.p;if((trip.b=(trip.b||0)-dt)<=0){trip.b=.4;bar_()}
-  if(trip.mode==='bus'){const A=trip.A;if(trip.st===0&&Math.hypot(A.wx-p.x,A.wz-p.z)<2){trip.st=1;c.nav0();c.stop()}
+  if(trip.mode==='bus'){const A=trip.A;if(trip.st===0&&Math.hypot(A.wx-p.x,A.wz-p.z)<2){trip.st=1;c.nav0();c.stop();sp_('bus')}
    else if(trip.st===1){const b=H.bs(),t=b.best();if(Math.hypot(A.wx-p.x,A.wz-p.z)>7&&!b.bus){trip.st=0;c.goTo(A.wx,A.wz,X().busGo)}else if(b.bus)trip.st=2;else if(t&&!t.halt&&!t.hailed&&t.hs==null&&!t.passed&&c.drive.hail(t,true,true)==='ok')b.hail(t);else if(t?.halt){const[x,z]=c.drive.door(t);if(Math.hypot(x-p.x,z-p.z)>2.3&&!G.nav)c.goTo(x,z,'');if(Math.hypot(x-p.x,z-p.z)<=2.9&&!trip.on){trip.on=1;c.nav0();setTimeout(()=>{if(trip)trip.on=0},1500);b.board(t)}}}
    else if(trip.st===2&&!H.bs().bus&&!G.bus){trip.st=3;trip.mode='walk';c.goTo(q.x,q.z,q.n)}return}
   if(trip.mode==='auto')return;if(!G.auto&&!G.bus&&D(p,q)<(q.stall?2.4:3.2)){done();return}if(G.auto&&!G.ride&&D(au.p,q)<14){c.exit();c.goTo(q.x,q.z,q.n)}}
@@ -63,11 +63,11 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  // ---- a ping: a knock on somebody's phone, with the place where you are
  const pt=new Map(),pk=el('div',{id:'wpg',hidden:true});document.body.append(pk);let pT=0;
  function ping(id){const n=Date.now();if(n-(pt.get(id)||0)<6000){c.say(X().pingD,null,1800);return false}pt.set(id,n);const p=me();H.send(id,{t:'gm',a:'ping',x:Math.round(p.x),z:Math.round(p.z)});try{if(Notification?.permission==='default')Notification.requestPermission()}catch{}c.pluck(988,0,.06,.4);return true}
- function pinged(from,n,v){const x=X(),q=[+v.x,+v.z];if(!q.every(Number.isFinite)||Math.abs(q[0])>400||Math.abs(q[1])>700)return;const d=Math.round(Math.hypot(q[0]-me().x,q[1]-me().z));let k='kadal',m=1e9;for(const t of Tb().L){const e=Math.hypot(t.x-q[0],t.z-q[1]);if(e<m){m=e;k=t.k}}const shut=()=>{pk.hidden=true;clearTimeout(pT)};
+ function pinged(from,n,v){const x=X(),q=[+v.x,+v.z];sp_('call');if(!q.every(Number.isFinite)||Math.abs(q[0])>400||Math.abs(q[1])>700)return;const d=Math.round(Math.hypot(q[0]-me().x,q[1]-me().z));let k='kadal',m=1e9;for(const t of Tb().L){const e=Math.hypot(t.x-q[0],t.z-q[1]);if(e<m){m=e;k=t.k}}const shut=()=>{pk.hidden=true;clearTimeout(pT)};
   pk.replaceChildren(H.face(n),el('div',{},el('b',{textContent:x.pingT(n)}),el('small',{textContent:x.pingS(name(k),x.m(d))})),H.busy()||d<14?'':btn(x.pingB,()=>{shut();H.lift();const s=spot(...q);way({x:s[0],z:s[1],n})}),btn(x.later,shut,'lk'));pk.hidden=false;clearTimeout(pT);pT=setTimeout(shut,15000);for(let i=0;i<3;i++){c.pluck(1319,i*.34,.07,.5);c.pluck(1760,i*.34+.1,.09,.5)}try{navigator.vibrate?.([120,80,120])}catch{}
   if(document.hidden){const t0=document.title;document.title='🔔 '+x.pingT(n);document.addEventListener('visibilitychange',()=>document.title=t0,{once:true});try{if(Notification?.permission==='granted')new Notification('Thalassery World',{body:x.pingT(n),icon:'./icon-192.png'})}catch{}}}
- return{X,pay,chips,food,menu,places,way,toTable,full,away,played,ping,pinged,cancel,build,stalls,eat,trip:()=>trip,set after(f){after_=f},name,road,target,spot,
+ return{X,pay,chips,food,menu,places,way,toTable,full,away,played,ping,pinged,cancel,build,stalls,eat,trip:()=>trip,set after(f){after_=f},set speak(f){sp_=f},name,road,target,spot,
   speed:()=>S.hp<1?.55:1,tired:()=>S.hp<6||eat.on,
-  find(){if(eat.on)return null;if(!G.auto){const q=stallNear();if(q)return{l:X().menuB(stallName(q)),f:()=>menu()}}return null},
+  find(){if(eat.on)return null;if(!G.auto){const q=stallNear();if(q)return{l:X().eatB,f:()=>menu()}}return null},
   rent(){return pay(RENT)},
   tick(dt){health(dt);stallTick(dt);tripTick(dt)},late(dt){eat.tick(dt)}}}

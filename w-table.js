@@ -1,6 +1,6 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798277311';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798279720';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={
@@ -51,7 +51,7 @@ export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.Te
   const g=new THREE.Group();for(const[a,m]of np.L)g.add(mesh(a,m,0,0,0));g.add(mesh(np.fold,np.in_,-np.bl[0]/2+.001,.0040,0));const s=blob(1,.55,1);s.position.y=.0006;s.children[0].scale.set(np.bl[0]*1.5,1,np.bl[1]*1.22);g.add(s);g.rotation.order='YXZ';return g}
  const ok=(x,z,r)=>{const h=hgt(x,z);if(h<.6||c.drive.roadAt(x,z)<4.2||L.some(t=>Math.hypot(t.x-x,t.z-z)<4))return false;for(let a=0;a<12;a++)for(const q of[.7,r])if(!c.clearSpot(x+Math.sin(a*.524)*q,z+Math.cos(a*.524)*q)||Math.abs(hgt(x+Math.sin(a*.524)*q,z+Math.cos(a*.524)*q)-h)>.13)return false;return true};
  function build(){let id=0;for(const k in PLACE)PLACE[k].at.forEach(([x0,z0,look],j)=>{const n=id++;let p=null;for(let r=0;r<16&&!p;r+=.8)for(let i=0;i<(r?Math.ceil(r*5):1);i++){const a=i/Math.ceil(r*5||1)*6.283,x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r;if(ok(x,z,1.55)){p=[x,z];break}}if(!p){console.warn('no room for a table at',k,j);return}
-   const[x,z]=p,y=ground(x,z,hgt(x,z)+.6),yaw=look-Math.PI/2,g=fuse(furniture());g.position.set(x,y,z);g.rotation.y=yaw;scene.add(g);const t={id:n,k,j,x,z,y,yaw,g,who:LOCALS[n%LOCALS.length]};L.push(t);c.addCol({x0:x-.62,x1:x+.62,z0:z-.62,z1:z+.62,lo:y-1,hi:y+.9});t.lamp=c.sky.addLamp(x,y+2.6,z,.30)});c.fresh?.();return L}
+   const[x,z]=p,y=ground(x,z,hgt(x,z)+.6),yaw=look-Math.PI/2,g=fuse(furniture());g.position.set(x,y,z);g.rotation.y=yaw;scene.add(g);const t={id:n,k,j,x,z,y,yaw,g,who:LOCALS[n%LOCALS.length]};L.push(t);c.addCol({x0:x-.62,x1:x+.62,z0:z-.62,z1:z+.62,lo:y-1,hi:y+.9});for(let q=0;q<4;q++){const e=seat(t,q),r=.23;c.addCol({x0:e.x-r,x1:e.x+r,z0:e.z-r,z1:e.z+r,cx:e.x,cz:e.z,r,lo:y-1,hi:y+.9})}t.lamp=c.sky.addLamp(x,y+2.6,z,.30)});c.fresh?.();return L}
  // seat k: where the hips go, which way it looks
  const ang=(t,k)=>t.yaw-Math.PI/2-k*Math.PI/2,seat=(t,k)=>{const a=ang(t,k);return{x:t.x+Math.sin(a)*REACH,y:t.y,z:t.z+Math.cos(a)*REACH,yaw:a+Math.PI}},loc=(t,u,h,v,o=V(0,0,0))=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw);return o.set(t.x+u*q+v*s,t.y+h,t.z-u*s+v*q)},inv=(t,p)=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw),x=p.x-t.x,z=p.z-t.z;return[x*q-z*s,x*s+z*q]};
  const w1=V(0,0,0),w2=V(0,0,0),dn=V(0,-1,0);
