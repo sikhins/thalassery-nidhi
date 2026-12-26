@@ -1,6 +1,6 @@
 // Fish for cash: cast the net from the end of the pier, carry the basket, sell it at the counter by the sea road.
-import{SPOT}from'./fish.js?v=1798297485';
-import{Hook}from'./w-hook.js?v=1798297485';
+import{SPOT}from'./fish.js?v=1798325338';
+import{Hook}from'./w-hook.js?v=1798325338';
 const MAX=10,X0=SPOT[0],ROW=k=>-98+k*3.1;
 const AT=[-47.4,88,.68],AV='fo2134';
 const TX={ml:{go:'മീൻ പിടിക്കാം',sub:'മീൻ പിടിച്ച് വിറ്റാൽ cash',cast:'ചൂണ്ട ഇടാം',sell:n=>`മീൻ വിൽക്കാം ₹${n}`,got:'മീൻ കിട്ടി! ഇനി മീൻ കടയിൽ വിൽക്കാം.',shop:'മീൻ കട',pier:'കടൽപ്പാലത്തിന്റെ അറ്റം',sold:n=>`മീൻ വിറ്റു: ₹${n} കിട്ടി!`,sell1:'കൊട്ടയിലെ മീൻ വിൽക്കൂ',sign:'മീൻ കട',full:'കടൽപ്പാലത്തിൽ ഇപ്പോൾ 10 പേർ മീൻ പിടിക്കുന്നുണ്ട്. ഒരാൾ മാറിയാൽ സ്ഥലം കിട്ടും.',none:'ഇത്തവണ മീൻ കിട്ടിയില്ല. ഒന്നുകൂടി നോക്കൂ!',n:n=>`${n}/10 പേർ`},
@@ -14,7 +14,7 @@ export function Fish(c,H){const{THREE,V,scene,G,pl,hgt,ground}=c,S=H.S,X=()=>TX[
  let bk=null;function hold(){if(bk){scene.remove(bk);bk=null}if(!S.fish.length)return;bk=basket();bk.userData.dyn=true;S.fish.slice(0,12).forEach((f,i)=>{const m=N().fish(f.k);heap(m,i,f.k);bk.add(m)});scene.add(bk)}
  // ten places in a row on the pier; the one nearest to me that nobody stands on
  const others=()=>H.anglers(),place=()=>{const O=others();if(O.length>=MAX)return null;let b=null,m=1e9;for(let k=0;k<MAX;k++){const x=ROW(k);if(O.some(o=>Math.abs(o.o.p.x-x)<1.4))continue;const d=Math.abs(pl.p.x-x);if(d<m){m=d;b=x}}return b};
- function begin(){H.off();const x=place();if(x==null){c.bad?.();c.say(X().full,null,4200);return}SPOT[0]=x;H.mark(true);N().begin(g=>{H.mark(false);if(!g){c.say(X().none,null,3600);return}S.fish.push(...g.map(f=>({k:f.k,rs:f.rs})));H.keep();hold();H.voice('got');c.say(X().got,null,4200);setTimeout(()=>{if(S.fish.length&&H.idle())toShop()},900)});S.fn=Math.min(99,(S.fn||0)+1);0}
+ function begin(){H.off();const x=place();if(x==null){c.bad?.();c.say(X().full,null,4200);return}SPOT[0]=x;H.mark(true);N().begin(g=>{H.mark(false);if(!g){c.say(X().none,null,3600);return}S.fish.push(...g.map(f=>({k:f.k,rs:f.rs})));H.keep();hold();H.voice('got');H.caught?.(g.length);c.say(X().got,null,4200);setTimeout(()=>{if(S.fish.length&&H.idle())toShop()},900)});S.fn=Math.min(99,(S.fn||0)+1);0}
  // the counter
  let sh=null;function build(){const[x,z,r]=AT,y=ground(x,z,hgt(x,z)+.5),C=Math.abs(Math.cos(r)),K=Math.abs(Math.sin(r)),a=1.2*C+.72*K,b=1.2*K+.72*C;c.addCol({x0:x-a,x1:x+a,z0:z-b,z1:z+b,lo:y-1,hi:y+2.7});sh={x,z,y,r,fx:x+Math.sin(r)*1.75,fz:z+Math.cos(r)*1.75,g:null,P:null};c.sky.addLamp(x+Math.sin(r)*.6,y+2,z+Math.cos(r)*.6,.22);if(S.fish.length)load()}
  const mats=[];async function model(){const g=new THREE.Group();g.position.set(sh.x,sh.y,sh.z);g.rotation.y=sh.r;const[j,t]=await Promise.all([fetch('./t50/k_fish.json').then(r=>r.json()),new THREE.TextureLoader().loadAsync(`./t50/k_fish${c.LOW?'_m':''}.jpg`)]);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const D=await c.unpack(j),m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0,roughness:.75,envMap:c.ENV,envMapIntensity:.55,side:THREE.DoubleSide});mats.push(m);D.scene.traverse(o=>{if(o.isMesh){o.material=m;o.castShadow=o.receiveShadow=true}});g.add(D.scene);

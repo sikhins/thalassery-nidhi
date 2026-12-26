@@ -26,4 +26,4 @@ export function Eat(c,L,o){const{G,pl,V,THREE,scene}=c;
   else if(E.dish){const k=[1,.72,.44,.12][ate]||.12,L_=mix(tip,lip,.0),ax=fg;E.dish.position.copy(tip).addScaledVector(ax,.020+.012*(1-k));E.dish.quaternion.setFromUnitVectors(V(1,0,0),ax);E.dish.scale.set(k,1,1);E.dish.visible=ate<E.bites}
   const chew=n>0||u>.6;B_.jaw(P,s>.72&&u<.56?.24:chew&&s<.6?.045+.045*Math.sin(t*10.5):0);c.turn(P,'Neck',AXX,.20*(1-s)*inn)}
  const AXX=V(1,0,0);
- return{eat,tick:eatTick,DISH,TEA,get on(){return EA}}}
+ return{eat,tick:eatTick,DISH,TEA,glassOf,get on(){return EA}}}
