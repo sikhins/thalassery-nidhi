@@ -96,6 +96,7 @@ export function Raid(c,T,W){const{THREE,V,scene,G,pl,au,hgt,ground,S,$}=c,X=()=>
   start1(x,z,p){first={first:true,x,z,p,a:R(0,6.3)};put(first)},
   // where to next, when nothing presses: the nearest crate, only roughly
   knows:id=>now()-(atk.get(id)||0)<90000||rev?.id===id,won:took,from,get rev(){return rev},get owed(){return owed},peers,
+  next(){let b=null,m=1e9;for(const q of Q){const d=d2(q.x,q.z);if(!q.done&&d<m){m=d;b=q}}return b},
   step(){const ro=rev&&c.net.others.get(rev.id);if(ro)return{x:ro.p.x,z:ro.p.z,y:ro.p.y,l:c.esc(rev.name)+'!',n:rev.name,self:true,now:true};const t=L.find(t=>t.st==='flee');if(t)return{x:t.x,z:t.z,y:t.y,l:X().thief+'!',n:X().thief,self:true,now:true};if(first)return{x:first.x,z:first.z,y:first.g.position.y,l:X().brk,n:X().box,self:true};if(gb&&!gb.done&&S.en>15&&!K.full(S))return{x:gb.x,z:gb.z,y:hgt(gb.x,gb.z),l:X().gold+': '+pn(gb.k),n:X().gold,self:true};let b=null,m=1e9;for(const q of Q){const d=d2(q.x,q.z);if(d<m){m=d;b=q}}return b?{x:b.x,z:b.z,y:hgt(b.x,b.z),l:m<14?X().brk:X().find,n:X().box,hid:m<38}:null},
   dots:()=>[...(rev&&c.net.others.get(rev.id)?[[c.net.others.get(rev.id).p.x,c.net.others.get(rev.id).p.z,'#ff2a1a']]:[]),...(gb&&!gb.done?[[gb.x,gb.z,'#ffd23c']]:[]),...L.filter(t=>t.st==='flee'||t.st==='hunt').map(t=>[t.x,t.z,'#ff2a1a'])],
   shieldOn(ms){shield=now()+ms},

@@ -354,7 +354,7 @@ window.claude?.hot?.snapshot?.(()=>G.mode==='title'?null:save());
 
 // ---------- sound (all synthesised)
 let AC,master,snd_=null,muted=false;
-function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch{return}master=AC.createGain();master.gain.value=muted?0:.8;master.connect(AC.destination);const b=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.97+(Math.random()*2-1)*.03;d[i]=l*6}audio.n=b;
+function audio(){if(AC)return;try{navigator.audioSession.type='playback'}catch{}try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch{return}master=AC.createGain();master.gain.value=muted?0:.8;master.connect(AC.destination);const b=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.97+(Math.random()*2-1)*.03;d[i]=l*6}audio.n=b;
  snd_=Sound({wx:()=>SKYO.st,G,pl,au,cam,W,look:()=>hd,ms:()=>life?.ms,road:(x,z)=>drive?.roadAt(x,z)});snd_.start(AC,master)}
 function pluck(f,at,g=.09,l=1.6,ty='triangle'){if(!AC||!(f>0))return;const o=AC.createOscillator(),a=AC.createGain(),T=AC.currentTime+at;o.type=ty;o.frequency.value=f;a.gain.setValueAtTime(0,T);a.gain.linearRampToValueAtTime(g,T+.012);a.gain.exponentialRampToValueAtTime(.0005,T+l);o.connect(a).connect(master);o.start(T);o.stop(T+l+.05)}
 const RAGA=[196,220,246.9,293.7,329.6,392,440,493.9]; // Mohanam

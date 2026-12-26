@@ -43,7 +43,7 @@ function around(){const q=here();if(!me||!q)return;const g=window.__g,near=[];fo
  const loud=[...V.values()].filter(c=>c.level>9).map(c=>peers[c.id]?.n||'?');const s=$('spk');if(s){s.hidden=!loud.length;const t='🎙 '+loud.join(', ');if(s.textContent!==t)s.textContent=t}}
 setInterval(()=>{try{around()}catch(e){console.warn(e)}},220);
 async function toggle(){if(mic.on){mic.on=false;mic.track?.stop();mic.track=null;for(const c of V.values())c.out?.replaceTrack(null);say(L().micOff)}
- else{if(!mem('tly-mic',false)&&!await confirmBox(L().ask,L().yes))return;keep('tly-mic',true);try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});mic.track=s.getAudioTracks()[0]}catch{say(L().noMic);return}mic.on=true;AC??=new(window.AudioContext||window.webkitAudioContext)();AC.resume?.();for(const c of V.values())c.out?.replaceTrack(mic.track);say(L().micOn)}
+ else{if(!mem('tly-mic',false)&&!await confirmBox(L().ask,L().yes))return;keep('tly-mic',true);try{try{navigator.audioSession.type='play-and-record'}catch{}const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});mic.track=s.getAudioTracks()[0]}catch{say(L().noMic);return}mic.on=true;AC??=new(window.AudioContext||window.webkitAudioContext)();AC.resume?.();for(const c of V.values())c.out?.replaceTrack(mic.track);say(L().micOn)}
  $('mic').classList.toggle('on',mic.on);$('mic').setAttribute('aria-pressed',mic.on);if(last)write()}
 
 // ---- small pages: who is here, block, report

@@ -1,0 +1,20 @@
+// Leela helps along the way: she sees what is going on and says in one sentence what to do about it.
+// Every line is spoken a few times and then only now and then; it can be switched off in My Room.
+import*as K from './t50-core.js';
+const TX={ml:{who:'ലീലേച്ചി',on:'Voice സഹായം: On',off:'Voice സഹായം: Off',v_bus:'ബസ് ഇപ്പോൾ വരും. വരുമ്പോൾ കൈ കാണിക്കൂ. Board-ൽ എഴുതിയ നാട്ടിലേക്കാണ് പോകുന്നത്.',v_halt:'ബസ് നിർത്തി! വേഗം വാതിലിലേക്ക് ചെന്ന് കയറൂ.',v_got:'Ticket കിട്ടി! മുറിയിൽ കൊണ്ടുപോയി മാപ്പിൽ ഒട്ടിക്കണം. ഇല്ലെങ്കിൽ കള്ളൻ എടുക്കും.',v_full:'കയ്യിൽ 3 ticket ആയി. ഇനി മുറിയിൽ പോയി മാപ്പിൽ ഒട്ടിക്കൂ.',v_low:'ക്ഷീണമായല്ലോ! തട്ടുകടയിൽ ചെന്ന് എന്തെങ്കിലും കഴിക്കൂ.',v_zero:'Health തീർന്നു! ഇനി ഓടാൻ പറ്റില്ല. ആദ്യം ഭക്ഷണം കഴിക്കൂ.',v_poor:'പൈസ കുറവാണ്. കടൽപ്പാലത്തിൽ ചെന്ന് മീൻ പിടിച്ച് വിൽക്കൂ.',v_thief:'സൂക്ഷിക്കൂ, കള്ളൻ വരുന്നു! വെള്ളം ചീറ്റി ഓടിക്കൂ.',v_lost:'അയ്യോ, കള്ളൻ ticket എടുത്തു! വേഗം ഓടി പിടിക്കൂ.',v_shop:'ഇത് ticket കടയാണ്. മാപ്പിൽ ഇല്ലാത്ത നാടിന്റെ ticket ചോദിച്ചു വാങ്ങാം.',v_go:'പൈസ ഉണ്ടല്ലോ. Ticket കടയിൽ ചെന്ന് ഒരു ticket വാങ്ങൂ.',v_gold:'പൊൻപെട്ടി വന്നു! ആദ്യം എത്തുന്നയാൾക്കാണ് കിട്ടുക. ഓടിക്കോ!',v_plot:'₹110 ആയി! ബസിൽ കയറി നാട്ടിൽ പോയാൽ സ്വന്തം സ്ഥലം വാങ്ങാം.',sell:'നല്ല മീൻ! ഇനി മീൻ കടയിൽ കൊണ്ടുപോയി വിൽക്കൂ.'},
+ en:{who:'Leela',on:'Voice help: On',off:'Voice help: Off',v_bus:'The bus is due. Wave when it comes. It goes to the place on its board.',v_halt:'The bus stopped! Get to the door and climb in.',v_got:'You got a ticket! Take it to your room and paste it on the map before a thief gets it.',v_full:'You hold 3 tickets. Go to your room and paste them on the map.',v_low:'You are getting tired. Eat something at the tea stall.',v_zero:'No health left! You cannot run. Eat something first.',v_poor:'You are short of money. Catch fish at Kadalpalam and sell them.',v_thief:'Careful, a thief is coming! Squirt him.',v_lost:'Oh no, the thief took a ticket! Run and catch him.',v_shop:'This is the ticket shop. Ask for a place that is not on your map yet.',v_go:'You have money. Go to the ticket shop and buy a ticket.',v_gold:'The golden chest is here! The first one there gets it. Run!',v_plot:'You have ₹110! Take the bus to a village and buy a plot.',sell:'Good fish! Now sell them at the fish counter.'}};
+export function Voice(c,T,S){const X=()=>TX[c.lang()]||TX.en,{G,pl}=c,last={},n={};let gap=4,t=0,still=0,mark='',hand=0,fish=0,first=true;
+ const d2=q=>Math.hypot(pl.p.x-q.x,pl.p.z-q.z);
+ function say(k,hold){const now=performance.now()/1000,w=(n[k]||0)<3?hold:Math.max(hold,240);if(last[k]&&now-last[k]<w)return false;last[k]=now;n[k]=(n[k]||0)+1;gap=7;T.guide.speak(k);c.say(X()[k],X().who,5600);return true}
+ // what to say now, the most urgent first
+ function look(){const W=T.work,R=W.raid,B=T.bs,h=S.hand.filter(Boolean).length,f=S.fish.length,got=h>hand,net=f>fish;hand=h;fish=f;if(first){first=false;return}
+  if(R.L.some(q=>q.st==='hunt'&&!q.drill&&d2(q)<15)&&say('v_thief',50))return;if(R.L.some(q=>q.st==='flee')&&say('v_lost',30))return;
+  if(!G.auto&&B.best()?.halt&&d2(B.best())<17&&say('v_halt',25))return;if(net&&say('sell',60))return;
+  if(got&&!K.full(S)&&say('v_got',45))return;if(K.full(S)&&K.okHome(S.home)&&S.hand.some(q=>!S.wall[q.p])&&say('v_full',75))return;
+  if(S.en<=0&&say('v_zero',60))return;if(S.en<25&&S.en>0&&say('v_low',80))return;if(!G.auto&&B.atRing()&&say('v_bus',60))return;
+  if(R.gold&&!R.gold.done&&!K.full(S)&&say('v_gold',200))return;const s=T.shop.near();if(s&&s.d<9&&S.cash>=30&&!K.full(S)&&say('v_shop',120))return;
+  if(!S.pl&&S.cash>=110&&S.got>4&&say('v_plot',200))return;
+  // nothing has happened for a while: say what brings you on
+  if(still>14&&!K.full(S)){if(f)say('sell',60);else if(S.cash>=30)say('v_go',60);else say('v_poor',60)}}
+ return{X,get on(){return!S.vq},flip(){S.vq=S.vq?0:1;T.keep();if(S.vq)T.guide.hush()},
+  tick(dt){const m=[S.got,S.cash,K.done(S)].join();if(m!==mark||pl.v>.4||G.auto||G.bus){mark=m;still=0}else still+=dt;gap-=dt;if((t-=dt)>0)return;t=.4;if(S.vq||T.guide.on||T.story.on||!T.free()||G.bus||G.say||gap>0||c.cine.list)return;look()}}}

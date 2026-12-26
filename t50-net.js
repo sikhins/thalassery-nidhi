@@ -73,7 +73,9 @@ export function Net(T,O){const{F,db,uid}=O,x=()=>TX[T.lang()]||TX.en,S=T.S,ref=p
   async counts(){const v=(await F.get(ref('t50/l'))).val()||{},C={};for(const p in v){const by=[0,0,0,0];let n=0,top=0;for(const k in v[p]||{}){if(!v[p][k])continue;const s=Math.floor(k/12);by[s]=(by[s]||0)+1;n++;top=Math.max(top,s)}let free=by.findIndex(q=>q<12);if(free<0)free=0;C[p]={n,by,top,free}}return C}};
  // until the database knows about land (its rules may still be the older ones) plots stay on the phone; asked again every ten minutes
  let landOk=false;const probe=()=>F.get(ref('t50/l/1')).then(()=>{landOk=true},()=>{setTimeout(probe,600000)});setTimeout(probe,1500);
- return{ready:()=>live,get land(){return live&&landOk?land:null},label:()=>[x().trade,x().visit],
+ let boxOk=false;const probeB=()=>F.get(ref('t50/b')).then(()=>{boxOk=true},()=>{setTimeout(probeB,600000)});setTimeout(probeB,1700);
+ const cbox={async list(){const v=(await F.get(ref('t50/b'))).val()||{};return Object.values(v).map(dec).filter(Boolean)},put(q){extra.push([`t50/b/${q.u}`,enc(q)]);cache();clearTimeout(pt);push()},async take(u){if(navigator.onLine===false)return false;await F.update(ref('/'),{[`t50/b/${u}`]:null});return true}};
+ return{idle,get cbox(){return live&&boxOk?cbox:null},ready:()=>live,get land(){return live&&landOk?land:null},label:()=>[x().trade,x().visit],
   trade(id,name){if(X||T.busy()){T.say(x().busy(T.name()));return}if(!S.hand.some(Boolean)){T.say(x().empty);return}hush();open(id,null,name)},invite,
   tell(id,m){O.send(id,{k:'c',...m})},drop,me:uid,
   on(from,v){if(!live)return;if(v.t==='l'){lands(from,v);return}if(v.t==='o'||v.t==='p'){T.work.hotel?.from(from,O.nameOf(from),v);return}if(v.t==='s'||v.t==='r'||v.t==='g'){T.work.raid?.from(from,O.nameOf(from),v);return}const n=O.nameOf(from);if(v.t==='x'&&typeof v.id==='string'&&/^[\w-]{6,40}$/.test(v.id)){const no=t=>{F.set(ref(`t50/x/${v.id}/st`),'no').catch(()=>{});if(t)tell(from,{t:'b'})};if(X||T.busy()||!ask.hidden){no(true);return}question(x().show(n),x().see,()=>{if(X||T.busy()){no(true);return}open(from,v.id,n)},()=>no(false))}
