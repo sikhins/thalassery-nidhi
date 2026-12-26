@@ -2,7 +2,7 @@
 
 A 3D open world browser game set in Thalassery, Kerala. Answer the phone, drive an auto-rickshaw through five voiced and subtitled missions, shake off the police, buy shops with the cash and climb the weekly leaderboard.
 
-Play: https://sikhins.github.io/thalassery-nidhi/
+Play: https://thalasserivaa.in/
 
 Designed by Sikhin S Panoor.
 
