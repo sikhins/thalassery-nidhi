@@ -1,7 +1,7 @@
 // Living in the town: health that walking uses up, food for cash, and every way from one table to another on foot, by bus or by auto.
-import{Eat}from'./t50-eat.js?v=1798286268';
-import{PLACE}from'./w-table.js?v=1798286268';
-import{SN}from'./t50-bus.js?v=1798286268';
+import{Eat}from'./t50-eat.js?v=1798296450';
+import{PLACE}from'./w-table.js?v=1798296450';
+import{SN}from'./t50-bus.js?v=1798296450';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const BUS=10,RENT=20,FARE=m=>Math.max(20,Math.round((15+m*.10)/5)*5),PER=.085;
 const FOOD=[['tea',10,10,'ചായ','Tea'],['sul',8,8,'സുലൈമാനി','Sulaimani'],['vada',12,14,'ഉഴുന്നുവട','Uzhunnu vada'],['cake',15,16,'പ്ലം കേക്ക്','Plum cake'],['egg',25,28,'ഓംലെറ്റ്','Omelette'],['kall',40,42,'കല്ലുമ്മക്കായ','Mussels fry'],['bir',90,85,'തലശ്ശേരി ബിരിയാണി','Thalassery biryani']];
@@ -31,7 +31,7 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  function food(){const q=stallNear(4);if(q){menu();return}const L=[...stalls].sort((a,b)=>D(a,pl.p)-D(b,pl.p)).slice(0,4),x=X();H.lay('box wfd',el('div',{className:'t5p'},X_(),el('h2',{textContent:x.near}),el('div',{className:'on'},...L.map(q=>el('div',{className:'rw'},el('span',{},el('b',{textContent:stallName(q)}),el('small',{textContent:x.m(road(q))})),btn(x.how.split(' ')[0]==='എങ്ങനെ'?'പോകാം':'Go',()=>way({x:q.x+Math.cos(q.a)*-1.9,z:q.z+Math.sin(q.a)*1.9,n:stallName(q),k:q.k,then:()=>menu(),stall:1})))))))}
  // ---- tables that are taken: the same for everybody, changing every few minutes; at least a few places always have one free
  const BLK=9*60e3,shut_=new Map(),block=()=>Math.floor((c.sky?.now?.()??Date.now())/BLK);let bk=-1,crowd=new Set();
- function plan(){const b=block();if(b===bk)return;bk=b;crowd=new Set();const L=[...Tb().L],h=t=>hash(b,t.id*7+3),n=Math.round(L.length*.58),free=new Set();L.sort((a,b)=>h(b)-h(a));for(const t of L){if(free.size<5&&!free.has(t.k)){free.add(t.k);continue}if(crowd.size<n)crowd.add(t.id)}}
+ function plan(){const b=block();if(b===bk)return;bk=b;crowd=new Set();const L=[...Tb().L],h=t=>hash(b,t.id*7+3),n=Math.round(L.length*.58),free=new Set();L.sort((a,b)=>h(b)-h(a));for(const t of L){if(free.size<3&&!free.has(t.k)){free.add(t.k);continue}if(crowd.size<n)crowd.add(t.id)}}
  const full=t=>{plan();if(S.tu<9&&t.k==='kadal')return false;return crowd.has(t.id)},away=t=>(shut_.get(t.id)||0)>Date.now();
  const played=(t,n)=>{const a=(played.m[t.id]=(played.m[t.id]||0)+1);if(a>=2&&S.tu>=9){played.m[t.id]=0;shut_.set(t.id,Date.now()+8*60e3);setTimeout(()=>c.say(X().gone(n),null,4200),900)}};played.m={};
  // ---- the way there
@@ -43,7 +43,7 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  function cancel(){if(trip){trip=null;c.nav0();c.stop();tb.hidden=true}}
  // a place to stand by the target, off the road and out of the walls
  const spot=(x,z)=>{for(let r=0;r<9;r+=.7)for(let i=0;i<10;i++){const u=x+Math.sin(i*.628)*r,w=z+Math.cos(i*.628)*r;if(c.clearSpot(u,w)&&!Tb().L.some(t=>Math.hypot(u-t.x,w-t.z)<1.5))return[u,w]}return[x,z]};
- function way(q){const x=X(),m=road(q),p=me(),A=stopFor(p.x,p.z),B=stopFor(q.x,q.z),foot=Math.round(m*PER),fare=FARE(m),bus=A&&B&&m>130&&A.d<m*.5,opt=(cl,a,b,e,f,no,g)=>el('button',{type:'button',className:cl+(no?' no':''),onclick:f},el('b',{textContent:a}),el('small',{textContent:b}),el('em',{textContent:e}),g?el('i',{textContent:g}):'');
+ function way(q){if(G.auto&&au.two){H.lift();trip={q,mode:'self',st:1,t:0};c.goTo(q.x,q.z,q.n);bar_();return}const x=X(),m=road(q),p=me(),A=stopFor(p.x,p.z),B=stopFor(q.x,q.z),foot=Math.round(m*PER),fare=FARE(m),bus=A&&B&&m>130&&A.d<m*.5,opt=(cl,a,b,e,f,no,g)=>el('button',{type:'button',className:cl+(no?' no':''),onclick:f},el('b',{textContent:a}),el('small',{textContent:b}),el('em',{textContent:e}),g?el('i',{textContent:g}):'');
   if(m<34||D(p,q)<32){H.lift();go(q,'walk');return}
   H.lay('box wwy',el('div',{className:'t5p'},X_(),el('h2',{textContent:x.to(q.n)}),el('h3',{textContent:x.m(m)}),el('div',{className:'wy'},opt('w1',x.walk,x.mins(Math.round(m/2.1/60)),`Health -${foot}`,()=>{H.lift();go(q,'walk')}),bus?opt('w2',x.bus,ml()?SN[A.i][0]+' സ്റ്റോപ്പ്, '+x.m(Math.round(A.d)):SN[A.i][1]+' stop, '+x.m(Math.round(A.d)),'₹'+BUS,()=>{if(S.cash<BUS){pay(BUS);return}H.lift();go(q,'bus')},S.cash<BUS,x.rest):'',opt('w3',x.auto,x.mins(Math.round(m/8/60)),'₹'+fare,()=>{if(!pay(fare))return;H.lift();go(q,'auto')},S.cash<fare))))}
  function go(q,mode){c.nav0();trip={q,mode,st:0,t:0};if(G.auto)c.exit();if(mode==='walk'){c.goTo(q.x,q.z,q.n);trip.st=1}
@@ -68,9 +68,9 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  // ---- a ping: a knock on somebody's phone, with the place where you are
  const pt=new Map(),pk=el('div',{id:'wpg',hidden:true});document.body.append(pk);let pT=0;
  function ping(id){const n=Date.now();if(n-(pt.get(id)||0)<6000){c.say(X().pingD,null,1800);return false}pt.set(id,n);const p=me();H.send(id,{t:'gm',a:'ping',x:Math.round(p.x),z:Math.round(p.z)});try{if(Notification?.permission==='default')Notification.requestPermission()}catch{}c.pluck(988,0,.06,.4);return true}
- function pinged(from,n,v){const x=X(),q=[+v.x,+v.z];sp_('call');if(!q.every(Number.isFinite)||Math.abs(q[0])>400||Math.abs(q[1])>700)return;const d=Math.round(Math.hypot(q[0]-me().x,q[1]-me().z));let k='kadal',m=1e9;for(const t of Tb().L){const e=Math.hypot(t.x-q[0],t.z-q[1]);if(e<m){m=e;k=t.k}}const shut=()=>{pk.hidden=true;clearTimeout(pT)};
+ function pinged(from,n,v){const x=X(),q=[+v.x,+v.z];sp_('call');if(!q.every(Number.isFinite)||Math.abs(q[0])>400||Math.abs(q[1])>700)return;const d=Math.round(Math.hypot(q[0]-me().x,q[1]-me().z));let k='kadal',m=1e9;for(const n in PLACE){const e=Math.hypot(PLACE[n].stand[0]-q[0],PLACE[n].stand[1]-q[1]);if(e<m){m=e;k=n}}const shut=()=>{pk.hidden=true;clearTimeout(pT)};
   pk.replaceChildren(H.face(n),el('div',{},el('b',{textContent:x.pingT(n)}),el('small',{textContent:x.pingS(name(k),x.m(d))})),H.busy()||d<14?'':btn(x.pingB,()=>{shut();H.lift();const s=spot(...q);way({x:s[0],z:s[1],n})}),btn(x.later,shut,'lk'));pk.hidden=false;clearTimeout(pT);pT=setTimeout(shut,15000);for(let i=0;i<3;i++){c.pluck(1319,i*.34,.07,.5);c.pluck(1760,i*.34+.1,.09,.5)}try{navigator.vibrate?.([120,80,120])}catch{}
-  if(document.hidden){const t0=document.title;document.title='🔔 '+x.pingT(n);document.addEventListener('visibilitychange',()=>document.title=t0,{once:true});try{if(Notification?.permission==='granted')new Notification('Thalassery World',{body:x.pingT(n),icon:'./icon-192.png'})}catch{}}}
+  if(document.hidden){const t0=document.title;document.title='🔔 '+x.pingT(n);document.addEventListener('visibilitychange',()=>document.title=t0,{once:true});try{if(Notification?.permission==='granted')new Notification('തലശ്ശേരി വാ',{body:x.pingT(n),icon:'./brand/icon-192.png'})}catch{}}}
  return{X,pay,chips,food,menu,places,way,toTable,full,away,played,ping,pinged,cancel,build,stalls,eat,trip:()=>trip,set after(f){after_=f},set speak(f){sp_=f},name,road,target,spot,
   speed:()=>S.hp<1?.55:1,tired:()=>S.hp<6||eat.on,
   find(){if(eat.on)return null;if(!G.auto){const q=stallNear();if(q)return{l:X().eatB,f:()=>menu()};if(!G.bus&&!G.ride&&!trip){const b=byBus();if(b)return{l:X().busOn,f:()=>places(b)}}}return null},
