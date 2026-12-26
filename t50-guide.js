@@ -12,7 +12,7 @@ const TX={ml:{skip:'ഒഴിവാക്കൂ',ok:'ശരിയായി!',at:
   fish:['കടൽപ്പാലത്തിൽ മീൻ പിടിക്കൂ','പൈസ ഉണ്ടാക്കാനുള്ള എളുപ്പവഴി. പാലത്തിന്റെ അറ്റത്ത് ചെന്ന് വല വീശൂ.'],
   sell:['മീൻ കടയിൽ വിൽക്കൂ','കിട്ടുന്ന പൈസ ഭക്ഷണത്തിനും ബസിനും സ്ഥലം വാങ്ങാനും.'],
   eat:['തട്ടുകടയിൽ ചായ കുടിക്കൂ','ഓടിയാൽ health കുറയും. കഴിച്ചാൽ കൂടും.'],
-  shop:['Ticket കടയിൽ ഒരു ticket വാങ്ങൂ','ഇഷ്ടമുള്ള നാട് ചോദിക്കൂ. 3 card ആയാൽ സ്വന്തം മുറി പണിയാം.'],
+  shop:['Card കടയിൽ ഒരു card വാങ്ങൂ','ഇഷ്ടമുള്ള നാട് ചോദിക്കൂ. 3 card ആയാൽ സ്വന്തം മുറി പണിയാം.'],
   room:['നിന്റെ മുറി പണിയൂ','മാപ്പിൽ ഇഷ്ടമുള്ള സ്ഥലം തൊട്ടാൽ മതി. പൈസ വേണ്ട.'],
   paste:['മുറിയിൽ കയറി card ഒട്ടിക്കൂ','ഒട്ടിച്ച card കള്ളന് എടുക്കാൻ പറ്റില്ല. ഒട്ടിച്ചാൽ പൈസയും കിട്ടും.'],
   drop:['വേണ്ടാത്ത card Box-ൽ ഇടൂ','കയ്യിൽ ഇടം വേണം. ചുവന്ന Card Box-ൽ ഇട്ടത് ആർക്കും എടുക്കാം.'],
@@ -24,7 +24,7 @@ const TX={ml:{skip:'ഒഴിവാക്കൂ',ok:'ശരിയായി!',at:
   ride:['ബസിൽ ഇരിക്കൂ','Board-ൽ എഴുതിയ നാട്ടിലേക്കാണ് പോകുന്നത്. എത്തുമ്പോൾ തനിയെ ഇറങ്ങും.'],
   buy:['വിൽപ്പന board ഉള്ള സ്ഥലം വാങ്ങൂ','₹100. നിന്റെ പേര് board-ൽ വരും. പിന്നെ അത് എന്നും നിന്റേത്.'],
   poor:['പൈസ തികയില്ല','വഴിയുടെ അറ്റത്തെ ബസ് സ്റ്റോപ്പിൽ നിന്ന് മടങ്ങി മീൻ പിടിക്കൂ.'],
-  end:'ഇനി എല്ലാം നിനക്ക് അറിയാം!',endL:[['50','card തികയ്ക്കണം: ticket കടയിൽ വാങ്ങാം, വഴിയിലെ പെട്ടിയിലും കിട്ടും'],['10','card ഒട്ടിച്ചാൽ സ്വന്തം hotel തുടങ്ങാം'],['5','മിനിറ്റിൽ ഒരു പൊൻപെട്ടി വരും. ആദ്യം പൊട്ടിക്കുന്നയാൾക്ക് കിട്ടും']],play:'കളിക്കാം',inv:'കൂട്ടുകാരെ വിളിക്കൂ',skd:'ശരി. സഹായം വേണമെങ്കിൽ My Room-ൽ "എങ്ങനെ കളിക്കാം?" തൊടൂ.'},
+  end:'ഇനി എല്ലാം നിനക്ക് അറിയാം!',endL:[['50','card തികയ്ക്കണം. വഴിയിലെ പെട്ടി പൊട്ടിക്കാം, card കടയിൽ വാങ്ങാം. മുകളിലെ "Card വേണോ?" തൊട്ടാൽ വഴി കാണിക്കും'],['10','card ഒട്ടിച്ചാൽ സ്വന്തം hotel തുടങ്ങാം'],['5','മിനിറ്റിൽ ഒരു പൊൻപെട്ടി വരും. ആദ്യം പൊട്ടിക്കുന്നയാൾക്ക് കിട്ടും']],play:'കളിക്കാം',inv:'കൂട്ടുകാരെ വിളിക്കൂ',skd:'ശരി. സഹായം വേണമെങ്കിൽ My Room-ൽ "എങ്ങനെ കളിക്കാം?" തൊടൂ.'},
  en:{skip:'Skip',ok:'Well done!',at:n=>`${n}/${STEPS}`,
   walk:['Walk to the crate',t=>t?'Push the left circle up. Slide a finger on the right to look around.':'Press W. Move the mouse to look around.'],
   box:['Squirt it 3 times',t=>'The crate breaks. Inside is a card of one place.'+(t?'':' (F)')],
@@ -33,7 +33,7 @@ const TX={ml:{skip:'ഒഴിവാക്കൂ',ok:'ശരിയായി!',at:
   fish:['Catch fish at Kadalpalam','The easy way to money. Go to the end of the pier and cast the net.'],
   sell:['Sell at the fish counter','Money pays for food, the bus and your own plot.'],
   eat:['Drink tea at the stall','Running costs health. Food brings it back.'],
-  shop:['Buy a ticket at the ticket shop','Ask for any place. With 3 cards you can build your own room.'],
+  shop:['Buy a card at the card shop','Ask for any place. With 3 cards you can build your own room.'],
   room:['Build your room','Tap the place you like on the map. It costs nothing.'],
   paste:['Go in and paste your cards','A pasted card is safe from thieves, and it pays.'],
   drop:['Put a spare card in the box','You need room in your hand. Anybody may take what is in the red Card Box.'],
@@ -45,7 +45,7 @@ const TX={ml:{skip:'ഒഴിവാക്കൂ',ok:'ശരിയായി!',at:
   ride:['Sit back','The bus goes to the place on its board. You get off by yourself.'],
   buy:['Buy a plot with a sale board','₹100. Your name goes on the board and it stays yours.'],
   poor:['Not enough money','Go back from the bus stop at the end of the lane and catch fish.'],
-  end:'Now you know it all!',endL:[['50','cards to fill the map: buy them at the ticket shop or find them in the crates'],['10','pasted cards and you can open a hotel'],['5','minutes between golden chests. First to break it wins']],play:'Play',inv:'Invite friends',skd:'Fine. For help, tap "How to play?" in My Room.'}};
+  end:'Now you know it all!',endL:[['50','cards to fill the map. Break the crates or buy at the card shop. Tap "Need a card?" at the top and it shows you the way'],['10','pasted cards and you can open a hotel'],['5','minutes between golden chests. First to break it wins']],play:'Play',inv:'Invite friends',skd:'Fine. For help, tap "How to play?" in My Room.'}};
 const VOICE={walk:'walk',box:'box',card:'card',thief:'thief',fish:'fish',sell:'sell',eat:'eat',shop:'shop',wave:'v_bus',board:'v_halt',ride:'v_ride',out:'v_out',need:'v_poor',room:'room',paste:'paste',bus:'bus',buy:'buy',end:'end'};
 export function Guide(c,T,S){const{G,pl,$,V,hgt,ground}=c,X=()=>TX[c.lang()]||TX.en,W=()=>T.work,touch=()=>document.body.classList.contains('tc'),d2=(x,z)=>Math.hypot(pl.p.x-x,pl.p.z-z);
  let live=false,key='',won=false,ate=false,eating=false,okT=0,retry=0,box=null,q3=null;
