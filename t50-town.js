@@ -1,5 +1,5 @@
 // THALASSERY 50: what the town asks of you. Health that goes with running, food that brings it back, the auto fare.
-import{Eat}from './t50-eat.js?v=1798274782';
+import{Eat}from './t50-eat.js?v=1798275218';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};
 export const AUTO=10;
 const EATS=[{k:'st',at:[[-47.6,113.6],[183.6,232.5],[247.5,152.6]],r:3.2,m:'തട്ടുകട',e:'Tea stall',d:[['tea',10,12],['vada',15,20],['egg',25,32]]},{k:'ho',at:[[60.3,134]],r:4,m:'പാരിസ് ഹോട്ടൽ',e:'Paris Hotel',d:[['tea',12,12],['kall',50,55],['bir',120,100]]},{k:'bk',at:[[9.5,99.2]],r:3,m:'Bakery',e:'Bakery',d:[['lime',20,18],['puff',25,30],['cake',40,45]]},{k:'ts',at:[[-9.8,90.8]],r:3,m:'ചായക്കട',e:'Tea shop',d:[['tea',10,12],['vada',15,20],['kall',45,52]]}];

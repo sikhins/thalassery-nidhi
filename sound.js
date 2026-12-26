@@ -18,11 +18,11 @@ export function Sound(c){
  const CALL=[['bus1',205,212,.9],['bus2',203,228,.9],['tea',188,195,.7],['fish',-19.5,99,.8],['tea',-9.8,91,.7],['station',240,140,.9]];let next=5,train=40;
  async function sfx(n,g=1){if(!on)return null;const b=await get(n);if(!b)return null;const s=A.createBufferSource(),v=A.createGain();s.buffer=b;v.gain.value=g;s.connect(v).connect(out);s.start();return s}
  return{start,shot,sfx,get on(){return on},get now(){return[cur,...Object.values(beds).map(v=>+v.toFixed(2))]},
-  tick(dt){if(!on)return;t+=dt;const p=G.auto?au.p:pl.p,ms=c.ms(),talk=!!(ms?.line||ms?.ringing||G.say),play=G.mode==='play';
+  tick(dt){if(!on)return;t+=dt;const p=G.auto?au.p:pl.p,ms=c.ms(),chat=window.tlyLoud?.length>0||window.tlyMic?.on&&window.tlyParty?.().size>0,talk=!!(ms?.line||ms?.ringing||G.say||window.tlySay||chat),play=G.mode==='play';
    // the piece belongs to the place: the pier, the bazaar and the gardens have their own, the road has the main theme
    const near1=(x,z,r)=>Math.hypot(p.x-x,p.z-z)<r,place=c.wx?.().in?'m_dusk':G.auto||!play?'evening':near1(-55,95,26)||p.x<-58&&p.x>-165?'m_sea':near1(0,0,46)||near1(92,-170,40)||near1(110,-140,40)?'m_dusk':near1(196,218,36)||near1(-10,95,28)||near1(62,336,24)?'m_bazaar':'evening',want=play&&(ms?.stars||ms?.tail||ms?.racing)?'chase':place;
    if(want!==pend){pend=want;pT=want==='chase'||cur==='chase'?0:3.5}if((pT-=dt)<=0)put(pend);
-   const T=A.currentTime;for(const m of music){const g=m.n===cur?(cur==='chase'?.42:G.auto?.24:.30)*(talk?.10:1):0,o=m.v;m.v+=(g-m.v)*Math.min(1,dt*(g>m.v?(talk?1.2:.9):talk?9:1.4));if(Math.abs(m.v-o)>.0004)m.g.gain.setTargetAtTime(m.v,T,.05);if(m.n!==cur&&m.v<.004&&!m.e.paused){m.e.pause();if(m.n==='chase')m.e.currentTime=0}}
+   const T=A.currentTime;for(const m of music){const g=m.n===cur?(cur==='chase'?.42:G.auto?.24:.30)*(window.TLW?.38:1)*(talk?.10:1):0,o=m.v;m.v+=(g-m.v)*Math.min(1,dt*(g>m.v?(talk?1.2:.9):talk?9:1.4));if(Math.abs(m.v-o)>.0004)m.g.gain.setTargetAtTime(m.v,T,.05);if(m.n!==cur&&m.v<.004&&!m.e.paused){m.e.pause();if(m.n==='chase')m.e.currentTime=0}}
    // the four beds
    const co=p.x<-165?200:p.x-SEA,sea=co<0?1:Math.exp(-co/34),road=c.road?.(p.x,p.z)??40,cr=near(SPOT,p),pk=near(PARK,p),town=clamp(Math.exp(-road/16)*(1-sea*.7)*(1-pk*.75),0,1),q=(G.auto?.6:1)*(talk?.28:1);
    const x=c.wx?.()||{rain:0,night:0,hr:12},late=x.hr>22||x.hr<5?.4:1,dawn=x.hr>5.3&&x.hr<8.5?1.5:1; // rain hushes the birds, night gives the town to the crickets

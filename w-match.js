@@ -1,7 +1,7 @@
 // THALASSERY WORLD: one match at a table, from the first throw to the result. Against people of the town or against friends.
 // Everybody keeps the same list of moves; the first player still at the table moves the computer's pieces.
-import{GAMES,ROLL,replay,cell}from'./w-rules.js?v=1798274782';
-import{COL,TOP}from'./w-table.js?v=1798274782';
+import{GAMES,ROLL,replay,cell}from'./w-rules.js?v=1798275218';
+import{COL,TOP}from'./w-table.js?v=1798275218';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 const ne=n=>n==='നീ'?'നിന്നെ':n+'-നെ';
 const TX={ml:{you:'നീ',turn:'നിന്റെ ഊഴം',roll:'പകിട എറിയൂ',pick:'നീക്കേണ്ട കരു തൊടൂ',wait:n=>`${n} കളിക്കുന്നു`,no:'നീക്കാൻ പറ്റില്ല',six:'മൂന്ന് 6! ഊഴം പോയി',again6:'ഒന്നുകൂടി എറിയാം!',hit:(a,b)=>`${a} ${ne(b)} വെട്ടി!`,home:n=>`${n}: ഒരു കരു വീട്ടിലെത്തി!`,left:n=>`${n} പോയി. ഇനി computer കളിക്കും.`,leftX:n=>`${n} കളി നിർത്തി.`,quit:'കളി നിർത്തണോ?',quitP:'ഇപ്പോൾ നിർത്തിയാൽ പൈസ കിട്ടില്ല.',yes:'നിർത്താം',stay:'കളിക്കാം',slow:'സമയം കഴിഞ്ഞു',lost:(n,t)=>`${n}-ന്റെ net മുറിഞ്ഞു. കാത്തിരിക്കുന്നു ${t}`,cut:'Net മുറിഞ്ഞതിനാൽ കളി നിന്നു.',win:n=>`ജയിച്ചാൽ ₹${n}`,say:['ഹായ്!','നന്നായി!','അയ്യോ!','വേഗം!'],c:['ചുവപ്പ്','പച്ച','മഞ്ഞ','നീല'],cpu:'Computer',hl:'രണ്ട് കരുവും നടുക്ക് എത്തിക്കണം. 1 അല്ലെങ്കിൽ 6 കിട്ടിയാൽ പുതിയ കരു ഇറക്കാം.',hl1:'ആദ്യം ഒരു കരു നടുക്ക് എത്തിക്കുന്നയാൾ ജയിക്കും.',hs:'ആദ്യം 100-ൽ എത്തുന്നയാൾ ജയിക്കും. കോണി കയറ്റും, പാമ്പ് ഇറക്കും!',over:n=>`100-ൽ എത്താൻ കൃത്യം ${n} വേണം`,over1:n=>`100-ൽ എത്താൻ ${n} അല്ലെങ്കിൽ കുറവ് വേണം`,up:n=>`${n} കോണി കയറി!`,down:n=>`${ne(n)} പാമ്പ് കടിച്ചു!`,top:n=>`${n} 100-ൽ എത്തി!`},
