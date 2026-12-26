@@ -1,0 +1,72 @@
+// THALASSERY WORLD: one match at a table, from the first throw to the result. Against people of the town or against friends.
+// Everybody keeps the same list of moves; the first player still at the table moves the computer's pieces.
+import{GAMES,ROLL,replay,cell,at}from'./w-rules.js';
+import{COL,TOP}from'./w-table.js';
+const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
+const TX={ml:{you:'നീ',turn:'നിന്റെ ഊഴം',roll:'പകിട എറിയൂ',pick:'നീക്കേണ്ട കരു തൊടൂ',tap:'ഒരു കള്ളി തൊടൂ',wait:n=>`${n} കളിക്കുന്നു`,no:'നീക്കാൻ പറ്റില്ല',six:'മൂന്ന് 6! ഊഴം പോയി',again6:'ഒന്നുകൂടി എറിയാം!',hit:(a,b)=>`${a} ${b}-നെ വെട്ടി!`,home:n=>`${n}: ഒരു കരു വീട്ടിലെത്തി!`,left:n=>`${n} പോയി. ഇനി computer കളിക്കും.`,leftX:n=>`${n} കളി നിർത്തി.`,quit:'കളി നിർത്തണോ?',quitP:'ഇപ്പോൾ നിർത്തിയാൽ പൈസ കിട്ടില്ല.',yes:'നിർത്താം',stay:'കളിക്കാം',slow:'സമയം കഴിഞ്ഞു',say:['ഹായ്!','നന്നായി!','അയ്യോ!','വേഗം!'],c:['ചുവപ്പ്','പച്ച','മഞ്ഞ','നീല'],cpu:'Computer',hl:'രണ്ട് കരുവും നടുക്ക് എത്തിക്കണം. 1 അല്ലെങ്കിൽ 6 കിട്ടിയാൽ പുതിയ കരു ഇറക്കാം.',hl1:'ആദ്യം ഒരു കരു നടുക്ക് എത്തിക്കുന്നയാൾ ജയിക്കും.',hx:'മൂന്നെണ്ണം ഒരേ വരിയിൽ ആക്കണം.'},
+ en:{you:'You',turn:'Your turn',roll:'Throw',pick:'Tap the piece to move',tap:'Tap a square',wait:n=>`${n} is playing`,no:'No move possible',six:'Three sixes! Turn lost',again6:'Throw again!',hit:(a,b)=>`${a} captured ${b}!`,home:n=>`${n}: one piece is home!`,left:n=>`${n} left. The computer plays on.`,leftX:n=>`${n} left the game.`,quit:'Stop the game?',quitP:'You get no money if you stop now.',yes:'Stop',stay:'Keep playing',slow:'Out of time',say:['Hi!','Well done!','Oh no!','Hurry!'],c:['Red','Green','Yellow','Blue'],cpu:'Computer',hl:'Bring both pieces to the middle. A 1 or a 6 brings a new piece out.',hl1:'The first to bring one piece to the middle wins.',hx:'Get three in a row.'}};
+const LIMIT=30;
+export function Matches(c,T,Tb){const{G,pl,V,THREE}=c,X=()=>TX[c.lang()]||TX.en,ml=()=>c.lang()==='ml',esc=c.esc;let m=null;const w1=V(0,0,0),ray=new THREE.Raycaster();
+ // ---- on the screen: the players, one line of help, the button for the die
+ const hud=el('div',{id:'wm',hidden:true}),bar=el('div',{className:'ps'}),line=el('div',{className:'ln'}),btn=el('button',{type:'button',className:'rl',hidden:true,onclick:()=>act()}),out=el('button',{type:'button',className:'qx',textContent:'✕',ariaLabel:'Close',onclick:()=>ask()}),sayB=el('div',{className:'sy'});hud.append(bar,line,btn,sayB,out);c.$('hud').append(hud);
+ const name=k=>k===m.my?X().you:m.seats[k].name,gn=()=>GAMES[m.g];
+ function chips(){bar.replaceChildren(...m.seats.map((s,k)=>{const e=el('div',{className:'p'+(gn().turn(m.s)===k&&!m.end?' on':'')},el('i',{style:`background:${m.g==='ludo'?COL[m.cols[k]]:k?'#ffd44f':'#fbfaf4'}`,textContent:m.g==='xox'?(k?'O':'X'):''}),el('b',{textContent:name(k)}),m.g==='ludo'?el('small',{textContent:m.s.p[k].filter(q=>q===56).length+(m.s.n>2?'/1':'/2')}):'',s.k==='cpu'?el('em',{textContent:'PC'}):'');return e}));sayB.replaceChildren(...(m.seats.some((s,k)=>s.k==='peer')?X().say.map((t,i)=>el('button',{type:'button',textContent:t,onclick(){tell({a:'e',e:i});bubble(m.my,t)}})):[]))}
+ function msg(s,cl=''){if(line.t===s+cl)return;line.t=s+cl;line.className='ln '+cl;line.textContent=s;line.style.animation='none';void line.offsetWidth;line.style.animation=''}
+ const bub=new Map();function bubble(k,s){const P=who(k);if(!P)return;const o=bub.get(k);if(o)o.P.g.remove(o.b);const b=c.tag(s,0xffffff);b.position.y=1.72;P.g.add(b);bub.set(k,{P,b,t:3})}
+ // ---- who sits where. Mine is the hero, a friend is the friend's own figure, the rest are made for the match
+ const phys=k=>m.g==='ludo'?m.cols[k]:k*2;
+ function who(k){const s=m.seats[k];return s.k==='me'?c.hero():s.k==='peer'?c.net.others.get(s.id)?.P:s.P}
+ const host=()=>{const k=m.seats.findIndex(s=>s.k!=='cpu');return k===m.my};
+ function person(s,k){if(s.k!=='cpu'||s.P)return;if(s.local&&m.t.P){s.P=m.t.P;m.t.busy=true;return}s.P=c.person(c.lookOf(s.av));s.own=true}
+ // ---- start. q: {id,g,seed,first,t (table),seats:[{k,id,name,av,lv}],log}
+ function start(q){if(m)drop();const g=GAMES[q.g];m={...q,n:q.seats.length,my:q.seats.findIndex(s=>s.k==='me'),log:[],E:[],at:0,wait:.9,clock:0,end:null,cam:0,hand:{},gone:new Set()};m.s=g.init(m.n,m.seed,m.first);m.cols=q.g==='ludo'?g.cols(m.n):null;m.b=q.g==='ludo'?Tb.Ludo(m.t,m.cols):Tb.Xox(m.t);for(const v of q.log||[]){g.play(m.s,v);m.log.push(v)}m.seats.forEach(person);if(q.g==='ludo')m.b.place(m.s);else m.b.draw(m.s,-1,1);
+  const s=Tb.seat(m.t,phys(m.my));pl.p.set(s.x,s.y,s.z);pl.v=0;pl.yaw=s.yaw;c.stop?.();c.nav0?.();G.sit=true;hud.hidden=false;document.body.classList.add('match');chips();msg(m.g==='xox'?X().hx:m.n>2?X().hl1:X().hl,'hint');m.wait=1.9;return m}
+ function drop(){if(!m)return;for(const[,o]of bub)o.P.g.remove(o.b);bub.clear();m.b.gone();for(const s of m.seats)if(s.own&&s.P)c.dismiss(s.P);m.t.busy=false;m=null;G.sit=false;hud.hidden=true;btn.hidden=true;document.body.classList.remove('match');c.shotOff()}
+ // up from the stool, a step back from the table
+ function leave(){if(!m)return;const t=m.t,k=phys(m.my),a=Tb.ang(t,k);drop();for(const r of[1.55,1.9,2.3,1.3]){let done=false;for(const d of[0,.4,-.4,.8,-.8]){const x=t.x+Math.sin(a+d)*r,z=t.z+Math.cos(a+d)*r;if(c.clearSpot(x,z)){pl.p.set(x,c.ground(x,z,t.y+.7)+.03,z);pl.yaw=a+Math.PI+d;done=true;break}}if(done)break}c.cv.yaw=pl.yaw+Math.PI+.3;c.cv.pitch=.14;T.moved?.()}
+ function ask(){if(!m)return;if(m.end){T.after();return}const x=X();T.lay('ask',el('div',{className:'t5r'},el('h2',{textContent:x.quit}),el('p',{textContent:x.quitP}),el('div',{className:'t5o'},el('button',{className:'go',textContent:x.stay,onclick:T.lift}),el('button',{className:'lk',textContent:x.yes,onclick(){T.lift();quit()}}))))}
+ function quit(){if(!m)return;tell({a:'bye'});leave();T.idle()}
+ // ---- moves
+ const tell=v=>{if(m)for(const s of m.seats)if(s.k==='peer')T.send(s.id,{t:'gm',id:m.id,...v})};
+ const mine=()=>m&&!m.end&&gn().turn(m.s)===m.my&&!m.E.length&&m.wait<=0;
+ function apply(v){if(!gn().moves(m.s).includes(v))return false;const before=m.g==='ludo'?JSON.parse(JSON.stringify(m.s)):null;const E=gn().play(m.s,v);m.log.push(v);m.clock=0;m.think=0;btn.hidden=true;if(m.g==='ludo')m.b.mark([],0,false);for(const e of E)m.E.push({...e,t:0,before});return true}
+ function mv(v){if(!m||!apply(v))return;tell({a:'m',i:m.log.length-1,v})}
+ function act(){if(mine()&&m.g==='ludo'&&m.s.ph==='roll')mv(ROLL)}
+ function tap(e){if(!mine())return;ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),c.cam);const o=ray.ray.origin,d=ray.ray.direction,k=(m.t.y+TOP+(m.g==='ludo'?.04:.012)-o.y)/d.y;if(k<=0)return;w1.copy(o).addScaledVector(d,k);if(m.g==='xox'){const i=m.b.hit(w1);if(i>=0&&m.s.b[i]<0)mv(i);else if(i>=0)c.bad?.()}else if(m.s.ph==='roll')mv(ROLL);else{const i=m.b.hit(w1,gn().moves(m.s),m.my);if(i>=0)mv(i)}}
+ let dn=null;c.$('c').addEventListener('pointerdown',e=>{dn=m?[e.clientX,e.clientY]:null});c.$('c').addEventListener('pointerup',e=>{if(m&&dn&&T.closed()&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<14)tap(e)});
+ addEventListener('keydown',e=>{if(!m||!T.closed()||e.repeat||/INPUT|TEXTAREA/.test(e.target.tagName))return;if((e.code==='Space'||e.code==='Enter'||e.code==='KeyE')){if(btn.hidden)return;e.preventDefault();e.stopImmediatePropagation();act()}else if(e.code==='Escape')ask();else if(m.g==='xox'&&/^(Digit|Numpad)[1-9]$/.test(e.code)&&mine()){const i=+e.code.at(-1)-1;if(m.s.b[i]<0)mv(i)}},true);
+ // ---- what is said by the others at the table
+ function from(id,v){if(!m||v.id!==m.id)return;const k=m.seats.findIndex(s=>s.k==='peer'&&s.id===id);if(k<0)return;const s=m.seats[k];
+  if(v.a==='m'){if(v.i===m.log.length){const t=gn().turn(m.s);if(t===k||m.seats[t]?.k==='cpu')apply(v.v)}else if(v.i>m.log.length&&!(m.asked>performance.now()-1500)){m.asked=performance.now();T.send(id,{t:'gm',id:m.id,a:'q'})}}
+  else if(v.a==='q')T.send(id,{t:'gm',id:m.id,a:'log',l:m.log.join('')});
+  else if(v.a==='log'&&typeof v.l==='string'&&v.l.length<4000){const L=[...v.l].map(Number);if(L.length<=m.log.length||m.log.some((q,i)=>q!==L[i]))return;const st=replay(gn(),m.n,m.seed,m.first,L);if(!st)return;m.s=st;m.log=L;m.E=[];if(m.g==='ludo')m.b.place(m.s);else m.b.draw(m.s,-1,1);chips();check()}
+  else if(v.a==='e')bubble(k,String(X().say[v.e]||''));else if(v.a==='bye')away(k)}
+ // a friend has gone: at Ludo the computer takes the seat over, at XOX the match is yours
+ function away(k){const s=m.seats[k];if(s.k!=='peer'||m.end)return;const n=s.name;m.gone.add(k);if(m.n===2){msg(X().leftX(n));finish({w:m.my,left:true});return}s.k='cpu';s.lv=1;s.av||='mo0107';person(s,k);msg(X().left(n));chips()}
+ function check(){const o=gn().over(m.s);if(o&&!m.end)finish(o)}
+ function finish(o){m.end=o;btn.hidden=true;chips();m.res=1.5;const w=o.w===m.my;if(o.w>=0)[0,.1,.2,.36].forEach((t,i)=>c.pluck((w?[784,988,1175,1568]:[392,349,330,262])[i],t,.1,.6))}
+ // ---- the clockwork
+ const ease=u=>u*u*(3-2*u);
+ function anim(e,dt){e.t+=dt;const b=m.b;if(e.k==='mark'){const D=.62,u=Math.min(1,e.t/D);if(!e.s){e.s=1;c.thud?.(.10,2600)}b.draw(m.s,e.c,u);m.hand[e.p]=[Math.sin(Math.min(1,e.t/(D+.25))*Math.PI),b.pt(e.c,V(0,0,0))];if(e.t>D+.25){m.hand[e.p]=null;return true}return false}
+  if(e.k==='roll'){const D=.95,u=Math.min(1,e.t/D);if(!e.s){e.s=1;c.thud?.(.18,1500)}for(const q of[.30,.55,.76])if(u>q&&!(e.n>=q)){e.n=q;c.thud?.(.16*(1.2-q),2100)}b.roll(e.p,e.d,u);m.hand[e.p]=[Math.sin(Math.min(1,e.t/.55)*Math.PI)*.75,b.mid()];if(u>=1&&!e.f){e.f=1;msg((e.p===m.my?'':name(e.p)+': ')+e.d,'num')}return e.t>D+.42}
+  if(e.k==='pass'){if(!e.s){e.s=1;msg(e.why==='six'?X().six:X().no)}return e.t>.85}
+  if(e.k==='go'){const o=b.T[e.p][e.i],P=[];const cc=m.cols[e.p];if(e.from<0)P.push(cell(cc,e.i,-1),cell(cc,e.i,0));else for(let q=e.from;q<=e.to;q++)P.push(cell(cc,e.i,q));const D=.135,n=P.length-1,f=Math.min(n,e.t/D),k=Math.min(n-1,Math.floor(f)),u=f-k,A=b.xy(P[k]),B=b.xy(P[k+1]);o.position.lerpVectors(A,B,ease(u));o.position.y=b.H+Math.sin(u*Math.PI)*.022;if(k!==e.st){e.st=k;c.pluck?.(520+k*34,0,.03,.16)}m.hand[e.p]=[Math.min(1,e.t/.2,Math.max(0,(n*D+.2-e.t)/.2)),b.pt(e.p,e.i)];if(f>=n){const s=b.spot(m.s,e.p,e.i);if(m.s.p[e.p][e.i]===e.to)o.position.lerp(s,.4)}if(e.t>n*D+.22){m.hand[e.p]=null;const hit=m.E[1];if(!hit||hit.k!=='hit')b.place(m.s);else{const s=b.spot(m.s,e.p,e.i);o.position.copy(s)}return true}return false}
+  if(e.k==='hit'){const o=b.T[e.o][e.i];if(!e.s){e.s=1;e.a=o.position.clone();msg(X().hit(name(e.p),name(e.o)),e.o===m.my?'bad':'good');c.thud?.(.4,700);(e.o===m.my?c.bad:c.chime)?.()}const u=Math.min(1,e.t/.7);o.position.lerpVectors(e.a,b.xy(cell(m.cols[e.o],e.i,-1)),ease(u));o.position.y=b.H+Math.sin(u*Math.PI)*.16;o.rotation.z=u<1?u*12:0;if(u>=1){b.place(m.s);return true}return false}
+  if(e.k==='home'){if(!e.s){e.s=1;msg(X().home(name(e.p)),e.p===m.my?'good':'');[659,880,1319].forEach((f,i)=>c.pluck(f,i*.08,.07,.4))}return e.t>.5}return true}
+ function tick(dt){if(!m)return;const g=gn();for(const[k,o]of bub)if((o.t-=dt)<=0){o.P.g.remove(o.b);bub.delete(k)}
+  if(m.wait>0)m.wait-=dt;
+  if(m.E.length){const e=m.E[0];if(anim(e,dt)){m.E.shift();if(!m.E.length){chips();check();if(m.g==='ludo'&&!m.end&&g.turn(m.s)>=0&&e.k!=='pass'&&m.s.ph==='roll'&&e.k!=='roll'&&m.last===g.turn(m.s))msg(X().again6);m.wait=Math.max(m.wait,.12)}}return}
+  if(m.end){if(m.res>0){m.res-=dt;if(m.g==='xox'&&m.end.line)m.b.draw(m.s,-1,Math.min(1,(1.5-m.res)/.5),m.end.line);if(m.res<=0)T.result(m)}return}
+  if(m.wait>0)return;const t=g.turn(m.s);if(t<0){check();return}m.last=t;const s=m.seats[t];m.clock+=dt;
+  if(s.k==='me'){if(m.g==='xox')msg(X().turn+': '+X().tap,'me');else if(m.s.ph==='roll'){if(btn.hidden){btn.hidden=false;btn.textContent=X().roll}msg(X().turn,'me')}else{const M=g.moves(m.s),same=M.length===2&&m.s.p[t][0]===m.s.p[t][1];if(M.length===1||same){if(m.clock>.35)mv(M[0])}else{m.b.mark(M,t,true);msg(X().pick,'me');const k=1+.14*Math.sin(performance.now()/130);for(const i of M)m.b.T[t][i].scale.setScalar(1.18*k)}}
+   if(m.seats.some(q=>q.k==='peer')&&m.clock>LIMIT){msg(X().slow);mv(g.ai(m.s,1))}return}
+  btn.hidden=true;if(s.k==='cpu'){msg(X().wait(s.name));if(!host())return;m.think||=m.g==='ludo'?m.s.ph==='roll'?.45+Math.random()*.5:.4+Math.random()*.6:.8+Math.random()*1.1;if(m.clock>m.think)mv(g.ai(m.s,s.lv??1));return}
+  msg(X().wait(s.name));if(!c.net.others.has(s.id)){s.lost=(s.lost||0)+dt;if(s.lost>14)away(t)}else s.lost=0;if(m.clock>LIMIT+9){m.clock=LIMIT;tell({a:'q'});s.stuck=(s.stuck||0)+1;if(s.stuck>1)away(t)}}
+ // everybody on their stools, and the eye over the player's shoulder
+ function late(dt){if(!m)return;const t=m.t;m.seats.forEach((s,k)=>{const P=who(k);if(!P)return;P.g.visible=true;const h=m.hand[k];Tb.sit(P,t,phys(k),dt,h?h[0]:0,h?h[1]:null)});
+  const s=Tb.seat(t,phys(m.my)),f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[Math.cos(s.yaw),-Math.sin(s.yaw)],pr=innerWidth<innerHeight;pl.p.set(s.x,s.y,s.z);pl.yaw=s.yaw;pl.v=0;m.cam+=dt;
+  const P=(a,b,h)=>[t.x+f[0]*a+r[0]*b,t.y+h,t.z+f[1]*a+r[1]*b];const lud=m.g==='ludo';
+  m.side??=[[-1.55,-1.9],[-1.55,1.9],[-1.0,-2.1],[-1.0,2.1],[-1.1,-1.3],[-1.1,1.3]].find(([a,b])=>c.clear(w1.set(...P(0,0,1.25)).clone(),V(...P(a*1.12,b*1.12,1.8))))||[-.9,.9];
+  if(m.end&&m.res<=.4||m.cam<1.5)G.shot={at:P(m.side[0]*(pr?1.2:1),m.side[1]*(pr?.8:1),1.75),to:P(.05,.05,.86),fov:pr?56:44,k:m.cam<.1?60:3.2,ap:.00012};
+  else G.shot=lud?{at:P(pr?-.62:-.60,0,pr?2.42:1.80),to:P(pr?.0:-.015,0,.76),fov:pr?48:43,k:4,ap:.0011}:{at:P(pr?-.72:-.66,0,pr?2.02:1.56),to:P(pr?.04:.02,0,.76),fov:pr?46:41,k:4,ap:.0011}}
+ return{X,start,leave,quit,tick,late,from,tell,get m(){return m},get on(){return!!m},apply:v=>mv(v),act,ask,bubble,_:{away}}}
