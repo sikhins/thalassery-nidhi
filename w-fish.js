@@ -1,6 +1,6 @@
 // Fish for cash: cast the net from the end of the pier, carry the basket, sell it at the counter by the sea road.
-import{SPOT}from'./fish.js?v=1798281546';
-import{Hook}from'./w-hook.js?v=1798281546';
+import{SPOT}from'./fish.js?v=1798283802';
+import{Hook}from'./w-hook.js?v=1798283802';
 const MAX=10,X0=SPOT[0],ROW=k=>-98+k*3.1;
 const AT=[-47.4,88,.68],AV='fo2134';
 const TX={ml:{go:'മീൻ പിടിക്കാം',sub:'മീൻ പിടിച്ച് വിറ്റാൽ cash',cast:'ചൂണ്ട ഇടാം',sell:n=>`മീൻ വിൽക്കാം ₹${n}`,got:'മീൻ കിട്ടി! ഇനി മീൻ കടയിൽ വിൽക്കാം.',shop:'മീൻ കട',pier:'കടൽപ്പാലത്തിന്റെ അറ്റം',sold:n=>`മീൻ വിറ്റു: ₹${n} കിട്ടി!`,sell1:'കൊട്ടയിലെ മീൻ വിൽക്കൂ',sign:'മീൻ കട',full:'കടൽപ്പാലത്തിൽ ഇപ്പോൾ 10 പേർ മീൻ പിടിക്കുന്നുണ്ട്. ഒരാൾ മാറിയാൽ സ്ഥലം കിട്ടും.',none:'ഇത്തവണ മീൻ കിട്ടിയില്ല. ഒന്നുകൂടി നോക്കൂ!',n:n=>`${n}/10 പേർ`},

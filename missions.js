@@ -1,6 +1,6 @@
-import {WHO,LINES} from './lines.js?v=1798281546';
-import {Tap} from './tap.js?v=1798281546';
-import {Home} from './home.js?v=1798281546';
+import {WHO,LINES} from './lines.js?v=1798283802';
+import {Tap} from './tap.js?v=1798283802';
+import {Home} from './home.js?v=1798283802';
 // The story: phone calls, five missions behind the wheel, and a police force that does not like bad driving. Every line is spoken and written.
 const TX={ml:{ring:'Calling...',yes:'Answer',no:'Later',skip:'Next',title:'Missions',slow:'ഇവിടെ Stop ചെയ്യുക',no_:i=>`Mission ${i}`,keys:[['W A S D','നടക്കാൻ, ഓടിക്കാൻ'],['Shift','ഓടാൻ'],['E','കയറാൻ, എടുക്കാൻ, സംസാരിക്കാൻ'],['Enter','Phone എടുക്കാൻ'],['F','ഭക്ഷണം കഴിക്കാൻ'],['H','Horn'],['C','Auto-യുടെ ഉള്ളിൽ നിന്ന് കാണാൻ'],['Mouse','വലിച്ചാൽ ചുറ്റും നോക്കാം']],intro:'Phone വരും. പണി തീർത്താൽ കാശും Points-ഉം കിട്ടും. മോശമായി ഓടിച്ചാൽ Police പിന്നാലെ വരും!',idle:'Phone വരുന്നത് വരെ ടൗൺ ചുറ്റാം',next:'Next Mission',all:'ടൗൺ നിന്റേതാ! Missions വീണ്ടും കളിക്കാം.',lock:'മുമ്പത്തേത് ആദ്യം തീർക്കണം',start:'Start',redo:'Play again',stop:'Quit Mission',shops:'Shops & Vehicles',board:'Leaderboard',jobs:'Jobs',close:'Close',getin:'Auto-യിൽ കയറുക',take:'Take',give:'Give',board1:'Pick up',drop:'Drop',talk:'Talk',
  pass:'Mission Passed!',fail:'Mission Failed',bust:'Busted!',late:'Time over',seen:'സജി നിന്നെ കണ്ടു',lost:'Car കൈവിട്ടു പോയി',beat:'സജി ആദ്യം എത്തി',fine:'Fine',cash:'Cash',pts:'Points',retry:'Retry',safe:'Escaped!',esc:'Police-നെ വെട്ടിക്കുക! ഒളിത്താവളത്തിൽ എത്തുക',hide:'കാണുന്നില്ല, അങ്ങനെ തന്നെ പോ!',near:'Too close!',far:'Too far!',ok:'Good distance',auto:'രമേശേട്ടന്റെ Auto ഇനി നിന്റേതാ!',go:'GO!',hit:'വണ്ടിയിൽ ഇടിച്ചു! Police കണ്ടു',

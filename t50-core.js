@@ -1,7 +1,7 @@
 // THALASSERY 50, the rules only: no screen, no 3D. Every copy a player owns is in exactly one place: hand, box or wall.
 // A copy: {p place number, u its own id, f who found it first (their name then), d day found}
-import{tier}from './t50-price.js?v=1798281546';
-import{okMine}from './t50-mine.js?v=1798281546';
+import{tier}from './t50-price.js?v=1798283802';
+import{okMine}from './t50-mine.js?v=1798283802';
 export const HAND=3,N=50,PURSE=20;
 export const two=n=>String(n).padStart(2,'0');
 const uid=()=>{const a=new Uint8Array(9);globalThis.crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_')};

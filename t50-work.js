@@ -1,16 +1,16 @@
 // THALASSERY 50: work and money. Catch fish at Kadalpalam, sell them at the counter by the sea road. Cards are not for sale: they are in the crates (t50-raid.js).
-import*as K from './t50-core.js?v=1798281546';
-import{PLACES}from './t50-data.js?v=1798281546';
-import{tier}from './t50-price.js?v=1798281546';
-import{paperOf}from './t50-map.js?v=1798281546';
-import{Raid}from './t50-raid.js?v=1798281546';
-import{Clean}from './t50-clean.js?v=1798281546';
-import{Hotel}from './t50-hotel.js?v=1798281546';
-import{Fishing,SPOT}from './fish.js?v=1798281546';
-import{CastNet}from './net.js?v=1798281546';
-import{Town}from './t50-town.js?v=1798281546';
-import{Boat}from './boat.js?v=1798281546';
-import{SHOPS}from './t50-shop.js?v=1798281546';
+import*as K from './t50-core.js?v=1798283802';
+import{PLACES}from './t50-data.js?v=1798283802';
+import{tier}from './t50-price.js?v=1798283802';
+import{paperOf}from './t50-map.js?v=1798283802';
+import{Raid}from './t50-raid.js?v=1798283802';
+import{Clean}from './t50-clean.js?v=1798283802';
+import{Hotel}from './t50-hotel.js?v=1798283802';
+import{Fishing,SPOT}from './fish.js?v=1798283802';
+import{CastNet}from './net.js?v=1798283802';
+import{Town}from './t50-town.js?v=1798283802';
+import{Boat}from './boat.js?v=1798283802';
+import{SHOPS}from './t50-shop.js?v=1798283802';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};
 export const FSTALL={at:[-50,90,.68],av:'fo2134'};
 const TX={ml:{fish:'മീൻ പിടിച്ച് പൈസ ഉണ്ടാക്കൂ',fishB:'വല വീശാം',sell:'മീൻ കടയിൽ വിറ്റ് പൈസ വാങ്ങൂ',sellB:n=>`മീൻ കൊടുക്കൂ ₹${n}`,fst:'മീൻ കട',sold:n=>`₹${n} കിട്ടി! ഭക്ഷണം കഴിക്കാം, auto പിടിക്കാം.`,cash:'കയ്യിൽ',got:'മീൻ കിട്ടി! ഇനി മീൻ കടയിൽ വിൽക്കൂ.',here:'കടൽപ്പാലം',eat:'Health കുറവ്: ഭക്ഷണം കഴിക്കൂ',eatN:'ഭക്ഷണം',hungry:'പൈസയ്ക്ക് മീൻ പിടിക്കൂ'},

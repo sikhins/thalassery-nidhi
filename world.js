@@ -1,14 +1,14 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798281546';
-import{Tut}from'./w-tut.js?v=1798281546';
-import{Fish}from'./w-fish.js?v=1798281546';
-import{Town}from'./w-town.js?v=1798281546';
-import{Dash}from'./w-dash.js?v=1798281546';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798281546';
-import{Matches}from'./w-match.js?v=1798281546';
-import{GAMES}from'./w-rules.js?v=1798281546';
-import{Buses}from'./t50-bus.js?v=1798281546';
+import{Voice}from'./w-voice.js?v=1798283802';
+import{Tut}from'./w-tut.js?v=1798283802';
+import{Fish}from'./w-fish.js?v=1798283802';
+import{Town}from'./w-town.js?v=1798283802';
+import{Dash}from'./w-dash.js?v=1798283802';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798283802';
+import{Matches}from'./w-match.js?v=1798283802';
+import{GAMES}from'./w-rules.js?v=1798283802';
+import{Buses}from'./t50-bus.js?v=1798283802';
 const LINK='https://sikhins.github.io/thalassery-nidhi/world/';
 const TX={ml:{title:'<span>Thalassery</span><br>World',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'നാട്ടിലേക്ക്',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
   goal:'ഏതെങ്കിലും മേശയിൽ ഇരുന്ന് കളിക്കൂ',nav:['കളിക്കാം','മീൻ പിടിക്കാം','ഭക്ഷണം','കൂട്ടുകാർ'],sit:'ഇരുന്ന് കളിക്കാം',join:n=>`${n}-നോട് കളിക്കാം`,busy:'ഇവിടെ കളി നടക്കുന്നു',h:'എന്ത് കളിക്കണം?',at:n=>`${n}`,who:'ആരോട് കളിക്കണം?',pc:n=>`${n} (computer)`,lv:['എളുപ്പം','ഇടത്തരം','കഠിനം'],fr:'കൂട്ടുകാരെ വിളിക്കൂ',frP:'Online ഉള്ളവരെ വിളിക്കാം, അല്ലെങ്കിൽ link അയക്കാം',any:'ആരോടും കളിക്കാം',anyP:'Online ഉള്ള ആരെങ്കിലും വരുന്നത് വരെ ഇരിക്കാം',g:{ludo:['Mini Ludo','രണ്ട് കരു നടുക്ക് എത്തിക്കൂ. 4 മിനിറ്റ്'],snake:['പാമ്പും കോണിയും','ആദ്യം 100-ൽ എത്തിയാൽ ജയം. 4 മിനിറ്റ്']},win:n=>`ജയിച്ചാൽ ₹${n}`,

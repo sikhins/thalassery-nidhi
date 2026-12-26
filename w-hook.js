@@ -1,6 +1,6 @@
 // Fishing with a hand line from the pier, seen from under the water. The bait follows the finger. Small fish swim high, the big ones deep.
 // A fish takes a bait that hangs still before its mouth. A strong one runs: give it line then, or the line breaks. Keep clear of the jellyfish.
-import{SPOT,Fishing}from'./fish.js?v=1798281546';
+import{SPOT,Fishing}from'./fish.js?v=1798283802';
 const TX={ml:{go:'ചൂണ്ട മീനിന്റെ മുന്നിൽ അനക്കാതെ പിടിക്കൂ',big:'വലിയ മീൻ ആഴത്തിലാണ്!',bite:'കൊത്തി! മുകളിലേക്ക് വലിക്കൂ!',run:'മീൻ കുതിക്കുന്നു! വിരൽ വിടൂ!',calm:'ഇപ്പോൾ വലിക്കൂ!',snap:'നൂല് പൊട്ടി!',jel:'കടൽച്ചൊറി തൊട്ടു! മീൻ പോയി.',jel0:'കടൽച്ചൊറി തൊട്ടു!',fled:'പേടിച്ചു പോയി. പതുക്കെ നീക്കൂ.',end:'സമയം കഴിഞ്ഞു!',out:'ഇര തീർന്നു!',all:'കൊട്ട നിറഞ്ഞു!',quit:'മതി',ten:'നൂല്',f:{mathi:'മത്തി',ayala:'അയല',kili:'കിളിമീൻ',avoli:'ആവോലി',chem:'ചെമ്പല്ലി',king:'അയക്കൂറ'}},
  en:{go:'Hold the bait still in front of a fish',big:'The big ones are down deep!',bite:'A bite! Pull it up!',run:'It is running! Let go!',calm:'Now pull!',snap:'The line broke!',jel:'A jellyfish! The fish got away.',jel0:'A jellyfish!',fled:'You scared it. Move gently.',end:'Time is up!',out:'No bait left!',all:'The basket is full!',quit:'Done',ten:'Line',f:{mathi:'Sardine',ayala:'Mackerel',kili:'Threadfin',avoli:'Pomfret',chem:'Snapper',king:'King fish'}}};
 // price, depth, speed, pull, size in the picture, how willing
