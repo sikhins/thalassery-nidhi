@@ -127,5 +127,5 @@ export function Town50(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground
   bind(k){key=k;ls('tly-50-who',k)},busy:()=>!veil.hidden||chart.on||busy||!!guest||G.auto||!!G.ride||!!G.bus||G.mode!=='play'||!!c.cine.list||!!home?.on||!!work?.on||!!land?.busy,
   lay(cls,k,f){lay(cls,k);shown=f},refresh(){chips();work?.chips();if(inRoom){chart.sync();paintWall();tray()}},
   async visit(g,first){if(first){if(inRoom)await leave();guest=g;await enter();if(!inRoom)guest=null}else if(guest){guest.wall=g.wall;chart.sync();paintWall()}},unvisit(){if(guest)leave()}});
- const near_=setInterval(()=>{const O=window.tlyFriends;if(!O||!begun)return;clearInterval(near_);import('./t50-net.js').then(m=>{T.net=window.tlyT50=m.Net(T,O)}).catch(e=>console.warn('friends',e))},700);
+ const near_=setInterval(()=>{const O=window.tlyFriends;if(!O||!begun)return;clearInterval(near_);if(NEW)return;import('./t50-net.js').then(m=>{T.net=window.tlyT50=m.Net(T,O)}).catch(e=>console.warn('friends',e))},700);
  let fxT=0;return T}
