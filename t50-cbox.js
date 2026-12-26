@@ -1,8 +1,8 @@
 // The red card box in the street. A card you do not want goes in here and nowhere else, and anybody may take it out.
 // Online it is one box for everybody (t50/b); without that it holds only what was put in on this phone.
-import*as K from './t50-core.js?v=1798273709';
-import{PLACES}from './t50-data.js?v=1798273709';
-import{artOf}from './t50-map.js?v=1798273709';
+import*as K from './t50-core.js?v=1798274441';
+import{PLACES}from './t50-data.js?v=1798274441';
+import{artOf}from './t50-map.js?v=1798274441';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 const NEAR=[[-44,109],[5,62],[62,130],[180,229],[244,149]];
 const TX={ml:{n:'Card Box',f:'Card Box തുറക്കൂ',h:'Card Box',p:'വേണ്ടാത്ത card ഇവിടെ ഇടാം. ഇതിലുള്ളത് ആർക്കും എടുക്കാം.',me:'നിന്റെ കയ്യിൽ',in:'Box-ൽ ഉള്ളത്',put:'ഇടൂ',take:'എടുക്കൂ',need:'വേണ്ടത്',none:'ഇപ്പോൾ ഒന്നുമില്ല. ആരെങ്കിലും ഇട്ടാൽ ഇവിടെ കാണും.',hand:'കയ്യിൽ card ഇല്ല.',full:'കയ്യിൽ ഇടമില്ല. ആദ്യം ഒന്ന് ഇടൂ, അല്ലെങ്കിൽ മാപ്പിൽ ഒട്ടിക്കൂ.',gone:'അത് ഇപ്പോൾ വേറൊരാൾ എടുത്തു.',goal:'വേണ്ടാത്ത card Box-ൽ ഇടൂ',load:'നോക്കുന്നു...'},

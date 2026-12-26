@@ -1,6 +1,6 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798273709';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798274441';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={

@@ -1,9 +1,10 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798273709';
-import{Matches}from'./w-match.js?v=1798273709';
-import{GAMES}from'./w-rules.js?v=1798273709';
-import{Buses}from'./t50-bus.js?v=1798273709';
+import{Dash}from'./w-dash.js?v=1798274441';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798274441';
+import{Matches}from'./w-match.js?v=1798274441';
+import{GAMES}from'./w-rules.js?v=1798274441';
+import{Buses}from'./t50-bus.js?v=1798274441';
 const LINK='https://sikhins.github.io/thalassery-nidhi/world/';
 const TX={ml:{title:'<span>Thalassery</span><br>World',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'നാട്ടിലേക്ക്',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
   goal:'ഏതെങ്കിലും മേശയിൽ ഇരുന്ന് കളിക്കൂ',nav:['കളിക്കാം','സ്ഥലങ്ങൾ','കൂട്ടുകാർ'],sit:'ഇരുന്ന് കളിക്കാം',join:n=>`${n}-നോട് കളിക്കാം`,busy:'ഇവിടെ കളി നടക്കുന്നു',h:'എന്ത് കളിക്കണം?',at:n=>`${n}`,who:'ആരോട് കളിക്കണം?',pc:n=>`${n} (computer)`,lv:['എളുപ്പം','ഇടത്തരം','കഠിനം'],fr:'കൂട്ടുകാരെ വിളിക്കൂ',frP:'Online ഉള്ളവരെ വിളിക്കാം, അല്ലെങ്കിൽ link അയക്കാം',any:'ആരോടും കളിക്കാം',anyP:'Online ഉള്ള ആരെങ്കിലും വരുന്നത് വരെ ഇരിക്കാം',g:{ludo:['Mini Ludo','രണ്ട് കരു നടുക്ക് എത്തിക്കൂ. 4 മിനിറ്റ്'],snake:['പാമ്പും കോണിയും','ആദ്യം 100-ൽ എത്തിയാൽ ജയം. 4 മിനിറ്റ്']},win:n=>`ജയിച്ചാൽ ₹${n}`,
@@ -195,13 +196,14 @@ export function World(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground}
   find(){if(!T.closed()||busy||!Tb||Mt.on||lobby)return null;if(!G.auto){const t=Tb.near(pl.p,2.3);if(t){const w=at(t).find(p=>p.s===1);return w?{l:X().join(w.name),f:()=>touch(t)}:taken(t)?null:{l:X().sit,f:()=>touch(t)}}if(Math.hypot(au.p.x-pl.p.x,au.p.z-pl.p.z)<2.5&&Math.abs(pl.p.y-au.p.y)<1.5)return{l:X().auto,f(){G.auto=true;pl.v=0;c.cv.yaw=au.yaw+Math.PI}}}return null},
   late(dt=.016){if(!Tb?.L.length)return;if(G.mode==='title')demoTick(dt);else if(demo)demoEnd();folk(dt);others(dt);if(lobby||guest){const[t,k]=lobby?[lobby.t,0]:[guest.t,GAMES.ludo.cols(4)[guest.k]||2],s=Tb.seat(t,k);pl.p.set(s.x,s.y,s.z);pl.yaw=s.yaw;pl.v=0;Tb.sit(c.hero(),t,k,dt);const f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[Math.cos(s.yaw),-Math.sin(s.yaw)];const L=lobby||guest,at_=([a,b])=>[t.x-f[0]*a+r[0]*b,t.y+1.7,t.z-f[1]*a+r[1]*b];L.side??=[[1.7,2.1],[1.7,-2.1],[1.1,2.2],[1.1,-2.2],[1.2,1.4],[1.2,-1.4],[-1.5,1.8],[-1.5,-1.8]].find(s=>c.clear(V(...at_(s)),V(t.x,t.y+1.2,t.z)))||[1.2,1.2];G.shot={at:at_(L.side),to:[t.x,t.y+.8,t.z],fov:innerWidth<innerHeight?58:44,k:4,ap:.00012}}Mt.late(dt)},
   dots:()=>[...(bs?.live().map(t=>[t.x,t.z,'#f4efe6'])||[]),...(Tb?.L||[]).map(t=>[t.x,t.z,at(t).some(p=>p.s===1)?'#ffd23c':'#35b6c4'])],
-  lamp:()=>demo?[[demo.t.x,demo.t.y+2.1,demo.t.z,.5]]:Mt?.on?[[Mt.m.t.x,Mt.m.t.y+2.3,Mt.m.t.z,.25]]:null,
+  lamp:()=>G.auto&&dash?.light?[[au.p.x+Math.sin(au.yaw)*6,au.p.y+1.1,au.p.z+Math.cos(au.yaw)*6,1.1]]:demo?[[demo.t.x,demo.t.y+2.1,demo.t.z,.5]]:Mt?.on?[[Mt.m.t.x,Mt.m.t.y+2.3,Mt.m.t.z,.25]]:null,
   tick(dt){if(!begun)return;for(const o of stalls)if(Math.hypot(o.x-pl.p.x,o.z-pl.p.z)<60)c.pose(o.q,0,dt);bs.tick(dt);for(const[P,o]of heads){o.t-=dt;if(o.t<=0){P.g.remove(o.m);heads.delete(P)}}if(shownC!==S.cash&&!Mt.on||Mt.m?.paid&&shownC!==S.cash){const d=S.cash-shownC;shownC+=Math.sign(d)*Math.max(1,Math.ceil(Math.abs(d)*Math.min(1,dt*4)));if(Math.sign(S.cash-shownC)!==Math.sign(d))shownC=S.cash;chip.lastChild.textContent=money(shownC)}
-   micTick(dt);if(Mt.on)G.hold=true;Mt.tick(dt);signs();nav.hidden=!T.closed()||Mt.on||!!lobby||!!guest||G.mode!=='play'||!!c.cine.list;if(!Mt.on&&T.closed()&&!lobby&&!guest)G.hold=false;
+   dash??=Dash(c,{st:c.st,out:()=>c.exit(),free:()=>T.closed()&&!Mt.on&&!lobby&&!guest});dash.tick(dt);micTick(dt);if(Mt.on)G.hold=true;Mt.tick(dt);signs();nav.hidden=!T.closed()||Mt.on||!!lobby||!!guest||G.mode!=='play'||!!c.cine.list;if(!Mt.on&&T.closed()&&!lobby&&!guest)G.hold=false;
    if((sT-=dt)<=0){sT=.6;document.body.classList.toggle('alone',!net.others.size);if(link_.get('t'))hail();}}};
+ let dash=null;
  // ---- talking: one button that is there wherever you are, in the town, while waiting and at the table
  const mb=el('button',{id:'wmic',type:'button',hidden:true,ariaLabel:'Mic'});mb.innerHTML='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg><span></span>';document.body.append(mb);let mh=0,mT=0,met=null;
  const circle=()=>{const s=new Set(),me_=window.tlyMe;for(const q of Mt?.m?.seats||[])if(q.k==='peer'&&q.id)s.add(q.id);for(const q of lobby?.seats||[])if(q.k==='peer'&&q.id)s.add(q.id);if(asked&&guest)s.add(asked.id);s.delete(me_);return s};window.tlyParty=circle;
  window.tlyMicSet=()=>{mT=0};mb.onclick=()=>{mh=0;window.tlyMic?.toggle()};
  function micTick(dt){if((mT-=dt)>0)return;mT=.2;const M=window.tlyMic,C=circle(),show=!!M&&!!window.tlyMe&&G.mode==='play'&&!c.cine.list;mb.hidden=!show;if(!show)return;const k=[...C].join();if(C.size&&k!==met){met=k;if(!M.on)mh=9}else if(!C.size)met=null;mh-=.2;mb.classList.toggle('on',M.on);mb.classList.toggle('hi',mh>0&&!M.on);const t=M.on?'':mh>0?X().micH:'';if(mb.lastChild.textContent!==t)mb.lastChild.textContent=t;mb.style.setProperty('--l',M.on?Math.min(1,M.level*9).toFixed(2):0)}
- T_.tv=tv;T_.shots=()=>Tb?.L.length?demoShots():null;T_.closed=()=>veil.hidden;Object.assign(T_,{go,play,solo,host,join,places,friends,profile,lift,settle:o=>settle(S,day(),o),keep,today,peers,status,begin,_:{get shown(){return shownC}}});for(const[k,f]of[['match',()=>Mt],['tb',()=>Tb],['lobby',()=>lobby]])Object.defineProperty(T_,k,{get:f});return T_}
+ Object.defineProperty(T_,'dash',{get:()=>dash});T_.tv=tv;T_.shots=()=>Tb?.L.length?demoShots():null;T_.closed=()=>veil.hidden;Object.assign(T_,{go,play,solo,host,join,places,friends,profile,lift,settle:o=>settle(S,day(),o),keep,today,peers,status,begin,_:{get shown(){return shownC}}});for(const[k,f]of[['match',()=>Mt],['tb',()=>Tb],['lobby',()=>lobby]])Object.defineProperty(T_,k,{get:f});return T_}

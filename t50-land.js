@@ -1,7 +1,7 @@
 // THALASSERY 50: a street in each of the fifty places, twelve plots of land along it, one for every player.
 // The bus takes you there. Who owns which plot is kept online for good, so a board stands there whether its owner is playing or not.
-import*as K from './t50-core.js?v=1798273709';
-import{PLACES}from './t50-data.js?v=1798273709';
+import*as K from './t50-core.js?v=1798274441';
+import{PLACES}from './t50-data.js?v=1798274441';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const PLOT=100,FARE=10,PER=12,MAXS=4;
 const TX={ml:{to:'നാട്ടിലേക്ക്',toP:'50 നാട്, ഓരോന്നിലും 12 സ്ഥലം',where:'ഏത് നാട്ടിലേക്ക്?',mine:'എന്റെ സ്ഥലം',free:n=>n?`${n} സ്ഥലം ഒഴിവ്`:'നിറഞ്ഞു',buy:`സ്ഥലം വാങ്ങൂ ₹${PLOT}`,low:n=>`സ്ഥലത്തിന് ₹${PLOT}. ₹${n} കൂടി വേണം.`,sale:'സ്ഥലം വിൽപ്പനയ്ക്ക്',done:(p,n)=>`${p} ${n}: ഇനി ഇത് നിന്റെ സ്ഥലം!`,keep:'Sign in ചെയ്താൽ ഇത് എല്ലാവരും കാണും.',taken:'ഇത് ഇപ്പോൾ മറ്റൊരാൾ വാങ്ങി. അടുത്തത് നോക്കൂ.',moved:(p,n)=>`പഴയ സ്ഥലം മറ്റൊരാൾ വാങ്ങിയിരുന്നു. നിനക്ക് ${p} ${n} കിട്ടി.`,off:'Internet ഇല്ല. ഒന്നുകൂടി നോക്കൂ.',one:'ഒരാൾക്ക് ഒരു സ്ഥലം.',back:'തലശ്ശേരിക്ക് ബസ്',here:p=>p,look:'ഒഴിഞ്ഞ സ്ഥലം വാങ്ങൂ',see:'നാട് ചുറ്റിക്കാണൂ',stop:'ബസ് സ്റ്റോപ്പ്',tip:`₹${PLOT} ആയി! ബസിൽ കയറി നിന്റെ നാട്ടിൽ ഒരു സ്ഥലം വാങ്ങാം.`,row:'സ്വന്തം സ്ഥലം',rowB:`₹${PLOT}. ബസിൽ നാട്ടിലേക്ക് പോകൂ`,go:'ബസ് സ്റ്റോപ്പ്',how:'ഏതെങ്കിലും ബസിൽ കയറൂ. Board-ൽ എഴുതിയ നാട്ടിലേക്ക് പോകും.',shop:['ചായക്കട','പലചരക്ക്'],hall:{T:'പോസ്റ്റ് ഓഫീസ്',K:'വായനശാല',M:'പോസ്റ്റ് ഓഫീസ്',D:'എൽ.പി. സ്കൂൾ'}},

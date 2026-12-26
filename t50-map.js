@@ -1,5 +1,5 @@
 // The postcards and the wall map of THALASSERY 50.
-import{PLACES,MAPW,MAPH}from './t50-data.js?v=1798273709';import{LINES}from './t50-lines.js?v=1798273709';import{done as count}from './t50-core.js?v=1798273709';import{tier}from './t50-price.js?v=1798273709';
+import{PLACES,MAPW,MAPH}from './t50-data.js?v=1798274441';import{LINES}from './t50-lines.js?v=1798274441';import{done as count}from './t50-core.js?v=1798274441';import{tier}from './t50-price.js?v=1798274441';
 const two=n=>String(n).padStart(2,'0'),el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};
 // the paper of a ticket: one colour for every side of the country. The picture is printed on it in one ink
 export const PAPER={T:'#f1b9ba',P:'#f0d583',K:'#b5d59c',M:'#a9cfe6',D:'#f2bd8a'},paperOf=p=>PAPER[PLACES[p-1].g]||'#f0d583';
