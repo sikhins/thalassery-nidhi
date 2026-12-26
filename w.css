@@ -76,3 +76,5 @@
 .ss span span{min-width:0;padding:0;display:inline-grid;vertical-align:middle;text-align:left;box-shadow:none;background:none}.ss small{font:600 13px/1.1 Anek,"Noto Sans Malayalam",sans-serif;opacity:.9}.ss small:empty,#wq .tn:empty,#wm .p .tn:empty{display:none}
 #wm .p b .tn{display:block;font:600 12.5px/1.15 Anek,"Noto Sans Malayalam",sans-serif;color:#cfc8b8;overflow:hidden;text-overflow:ellipsis}#wq .tn{color:#8ef0a8!important}
 .tw .ss span span{color:inherit}
+.tw #t5v .two_ button{min-width:104px;padding-left:11px;padding-right:11px}@media (orientation:portrait){.tw #t5v.wf .rw:has(.two_){display:block}.tw #t5v .two_{margin-top:8px}.tw #t5v .two_ button{flex:1}}
+.gm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.gm button{min-width:0}.gm .pc{width:100%;box-sizing:border-box}

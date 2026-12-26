@@ -1,20 +1,8 @@
 // THALASSERY WORLD: the rules of the table games. Nothing here draws or talks to anybody.
 // A match is a seed and a list of moves; everybody who has both has the same game.
-// A game: init(players, seed), turn(s), moves(s), play(s, m) -> what happened, over(s) -> null or {w: seat, or -1 for a draw}, ai(s, level, rnd)
+// A game: init(players, seed), turn(s), moves(s), play(s, m) -> what happened, over(s) -> null or {w: seat}, ai(s, level, rnd)
 export const mul=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 export const hash=s=>[...String(s)].reduce((a,q)=>Math.imul(a^q.charCodeAt(0),16777619)>>>0,2166136261);
-// ---- XOX
-export const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-const lineOf=b=>LINES.find(([x,y,z])=>b[x]>=0&&b[x]===b[y]&&b[y]===b[z]);
-export const xox={id:'xox',min:2,max:2,
- init:(n,seed,first=0)=>({b:Array(9).fill(-1),t:first,first}),
- turn:s=>xox.over(s)?-1:s.t,moves:s=>xox.over(s)?[]:s.b.flatMap((v,i)=>v<0?[i]:[]),
- play(s,m){const p=s.t;s.b[m]=p;s.t=1-p;return[{k:'mark',p,c:m}]},
- over(s){const l=lineOf(s.b);if(l)return{w:s.b[l[0]],line:l};return s.b.every(v=>v>=0)?{w:-1}:null},
- ai(s,lv,rnd=Math.random){const me=s.t,M=xox.moves(s),any=L=>L[Math.floor(rnd()*L.length)];if(rnd()<[.55,.16,0][lv])return any(M);
-  const wins=(p)=>M.filter(m=>{const b=[...s.b];b[m]=p;return!!lineOf(b)}),a=wins(me);if(a.length)return any(a);const d=wins(1-me);if(d.length)return any(d);if(lv<2)return any(M);
-  const memo=new Map(),best=(b,p,dp)=>{const k=b.join()+p;if(!memo.has(k))memo.set(k,calc(b,p,dp));return memo.get(k)},calc=(b,p,dp)=>{const l=lineOf(b);if(l)return b[l[0]]===me?10-dp:dp-10;const F=b.flatMap((v,i)=>v<0?[i]:[]);if(!F.length)return 0;let r=p===me?-99:99;for(const m of F){b[m]=p;const v=best(b,1-p,dp+1);b[m]=-1;r=p===me?Math.max(r,v):Math.min(r,v)}return r};
-  let top=-99,L=[];for(const m of M){const b=[...s.b];b[m]=me;const v=best(b,1-me,1);if(v>top){top=v;L=[m]}else if(v===top)L.push(m)}return any(L)}};
 // ---- Mini Ludo: two pieces each, one already out. A one or a six brings the other out.
 // Two players: both home wins. Three or four: the first piece home wins, so that it stays a short game
 export const RING=(()=>{const L=[],go=(x,y,dx,dy,n)=>{for(let i=0;i<n;i++)L.push([x+dx*i,y+dy*i])};go(1,6,1,0,5);go(6,5,0,-1,6);L.push([7,0]);go(8,0,0,1,6);go(9,6,1,0,6);L.push([14,7]);go(14,8,-1,0,6);go(8,9,0,1,6);L.push([7,14]);go(6,14,0,-1,6);go(5,8,-1,0,6);L.push([0,7],[0,6]);return L})();
@@ -36,6 +24,19 @@ export const ludo={id:'ludo',min:2,max:4,cols:n=>n===2?[0,2]:n===3?[0,1,2]:[0,1,
  // how many opponents could reach this square with one throw
  risk(s,p,pos){if(pos<0||pos>50)return 0;const q=at(s.c[p],pos);if(SAFE.has(q)||s.p[p].filter(v=>v===pos).length>1)return 0;let n=0;for(let o=0;o<s.n;o++)if(o!==p)for(const v of s.p[o]){if(v<0||v>50)continue;const d=(q-at(s.c[o],v)+52)%52;if(d>0&&d<7&&v+d<=50)n++}return n},
  ai(s,lv,rnd=Math.random){const M=ludo.moves(s);if(M.length<2)return M[0];if(rnd()<[.6,.15,0][lv])return M[Math.floor(rnd()*M.length)];const p=s.t;let best=-1e9,b=M[0];for(const m of M){const c={...s,p:s.p.map(a=>[...a])},from=s.p[p][m],E=ludo.play(c,m),to=c.p[p][m];let v=to*.25+rnd()*.5;for(const e of E){if(e.k==='hit')v+=38+e.from*.6;if(e.k==='home')v+=34}if(from<0)v+=22;if(to>50&&from<=50)v+=18;if(to<=50&&SAFE.has(at(s.c[p],to)))v+=9;if(lv>1){v+=ludo.risk(s,p,from)*(6+from*.32);v-=ludo.risk(c,p,to)*(6+to*.32)}if(v>best){best=v;b=m}}return b}};
-export const GAMES={xox,ludo};
+// ---- Snakes and ladders: one piece each, from the edge of the board to square 100, which must be hit exactly. A six throws again (twice at most)
+export const LADDER={2:18,4:17,7:47,10:31,12:49,20:38,42:61,55:74},SNAKE={36:6,37:24,46:35,69:50,79:44,83:45,86:65,92:73},JUMP={...LADDER,...SNAKE},TOP100=100;
+// the middle of a square, counted in squares from the top left corner; it runs to and fro from the bottom left
+export const sq=n=>{const r=Math.floor((n-1)/10),c=(n-1)%10;return[(r%2?9-c:c)+.5,9.5-r]};
+// a snake lies in even curves from its head to its tail: the picture and the sliding piece use the same line. No two of them cross
+export const coil=(a,b,n=48)=>{const[x,y]=sq(a),[u,v]=sq(b),dx=u-x,dy=v-y,L=Math.hypot(dx,dy),w=Math.max(2,Math.round(L/1.05)),A=.17;return Array.from({length:n+1},(_,i)=>{const f=i/n,o=Math.sin(f*Math.PI*w)*A*Math.min(1,f*L*1.6,(1-f)*L*1.6);return[x+dx*f-dy/L*o,y+dy*f+dx/L*o]})};
+export const snake={id:'snake',min:2,max:4,cols:n=>ludo.cols(n),
+ init:(n,seed,first=0)=>({n,seed:seed>>>0,k:0,t:first,ph:'roll',d:0,six:0,p:Array(n).fill(0),w:-1}),
+ turn:s=>s.w>=0?-1:s.t,over:s=>s.w>=0?{w:s.w}:null,moves:s=>s.w>=0?[]:[ROLL],
+ play(s){const p=s.t,E=[],from=s.p[p],d=s.d=ludo.die(s.seed,++s.k),to=from+d;s.six=d===6?s.six+1:0;E.push({k:'roll',p,d});
+  if(to>100)E.push({k:'pass',p,why:'over',left:100-from});else{s.p[p]=to;E.push({k:'go',p,i:0,from,to});if(to===100){E.push({k:'home',p,i:0});s.w=p;return E}const j=JUMP[to];if(j){s.p[p]=j;E.push({k:j>to?'up':'down',p,from:to,to:j})}}
+  if(!(d===6&&s.six<3)){s.t=(p+1)%s.n;s.six=0}return E},
+ ai:()=>ROLL};
+export const GAMES={ludo,snake};
 // the same game again from its list of moves; null when a move is not allowed
 export function replay(g,n,seed,first,log){const s=g.init(n,seed,first);for(const m of log){if(!g.moves(s).includes(m))return null;g.play(s,m)}return s}
