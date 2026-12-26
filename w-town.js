@@ -1,7 +1,7 @@
 // Living in the town: health that walking uses up, food for cash, and every way from one table to another on foot, by bus or by auto.
-import{Eat}from'./t50-eat.js?v=1798325338';
-import{PLACE}from'./w-table.js?v=1798325338';
-import{SN}from'./t50-bus.js?v=1798325338';
+import{Eat}from'./t50-eat.js?v=1798329011';
+import{PLACE}from'./w-table.js?v=1798329011';
+import{SN}from'./t50-bus.js?v=1798329011';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const BUS=10,RENT=20,FARE=m=>Math.max(20,Math.round((15+m*.10)/5)*5),PER=.085;
 const FOOD=[['tea',10,10,'ചായ','Tea'],['sul',8,8,'സുലൈമാനി','Sulaimani'],['vada',12,14,'പഴംപൊരി','Banana fritter'],['cake',15,16,'പ്ലം കേക്ക്','Plum cake'],['egg',25,28,'ഓംലെറ്റ്','Omelette'],['kall',40,42,'കല്ലുമ്മക്കായ','Mussels fry'],['bir',90,85,'തലശ്ശേരി ബിരിയാണി','Thalassery biryani']];
@@ -30,8 +30,8 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  function food(){const q=stallNear(4);if(q){menu();return}const s=[...stalls].sort((a,b)=>D(a,pl.p)-D(b,pl.p))[0];if(s)way({x:s.x+Math.cos(s.a)*-1.9,z:s.z+Math.sin(s.a)*1.9,n:stallName(s),k:s.k,then:()=>menu(),stall:1})}
  // ---- tables that are taken: the same for everybody, changing every few minutes; at least a few places always have one free
  const BLK=9*60e3,shut_=new Map(),block=()=>Math.floor((c.sky?.now?.()??Date.now())/BLK);let bk=-1,crowd=new Set();
- function plan(){const b=block();if(b===bk)return;bk=b;crowd=new Set();const L=[...Tb().L],h=t=>hash(b,t.id*7+3),n=Math.round(L.length*.58),free=new Set();L.sort((a,b)=>h(b)-h(a));for(const t of L){if(free.size<3&&!free.has(t.k)){free.add(t.k);continue}if(crowd.size<n)crowd.add(t.id)}}
- const full=t=>{plan();if(S.tu<9&&t.k==='kadal')return false;return crowd.has(t.id)},away=t=>(shut_.get(t.id)||0)>Date.now();
+ function plan(){const b=block();if(b===bk)return;bk=b;crowd=new Set();const L=Tb().L.filter(t=>t.k!=='stadium'),h=t=>hash(b,t.id*7+3),n=Math.round(L.length*.58),free=new Set();L.sort((a,b)=>h(b)-h(a));for(const t of L){if(free.size<3&&!free.has(t.k)){free.add(t.k);continue}if(crowd.size<n)crowd.add(t.id)}}
+ const full=t=>{plan();if(t.k==='stadium')return false;if(S.tu<9&&t.k==='kadal')return false;return crowd.has(t.id)},away=t=>(shut_.get(t.id)||0)>Date.now();
  const played=(t,n)=>{const a=(played.m[t.id]=(played.m[t.id]||0)+1);if(a>=2&&S.tu>=9){played.m[t.id]=0;shut_.set(t.id,Date.now()+8*60e3);setTimeout(()=>c.say(X().gone(n),null,4200),900)}};played.m={};
  // ---- the way there
  const me=()=>G.auto?au.p:pl.p,road=q=>{const p=me(),d=Math.hypot(q.x-p.x,q.z-p.z);if(d<30)return Math.round(d);const P=c.drive.path(p.x,p.z,q.x,q.z);return Math.round(P?.length?Math.max(d,P[P.length-1].s+8):d*1.25)};

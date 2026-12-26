@@ -1,13 +1,13 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798325338';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798329011';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={
  kadal:{ml:'കടൽപ്പാലം',en:'Kadalpalam',p:'കടലിനരികെ',q:'By the sea',at:[[-44.5,99.4,-1.57],[-44,126,-1.57]],stand:[-41,104]},
  kotta:{ml:'തലശ്ശേരി കോട്ട',en:'Thalassery Fort',p:'കോട്ടയുടെ മുന്നിൽ',q:'In front of the fort',at:[],stand:[2,57]},
  paris:{ml:'പാരിസ് ഹോട്ടൽ',en:'Paris Hotel',p:'ബിരിയാണിയുടെ മണം',q:'Smell of biryani',at:[],stand:[58,124]},
- stadium:{ml:'സ്റ്റേഡിയം',en:'Stadium',p:'കളിക്കളത്തിനരികെ',q:'By the ground',at:[],stand:[35,-80]},
+ stadium:{ml:'സ്റ്റേഡിയം',en:'Stadium',p:'കളിക്കളത്തിനരികെ',q:'By the ground',at:[[62.6,-79.5,.6],[62.6,-108.5,-.6]],stand:[62,-84]},
  park:{ml:'സീ വ്യൂ പാർക്ക്',en:'Sea View Park',p:'മരത്തണലിൽ',q:'Under the trees',at:[[104,-166,0],[100.5,-177,0]],stand:[108,-170]},
  station:{ml:'റെയിൽവേ സ്റ്റേഷൻ',en:'Railway station',p:'വണ്ടി വരുന്നതുവരെ',q:'Until the train comes',at:[],stand:[243,165]},
  bus:{ml:'ബസ് സ്റ്റാൻഡ്',en:'Bus stand',p:'ബസ് കാത്തിരിക്കുമ്പോൾ',q:'While the buses come and go',at:[[181,226,.2],[175,218,.2]],stand:[180,221]},

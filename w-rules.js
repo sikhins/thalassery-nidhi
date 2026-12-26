@@ -37,6 +37,19 @@ export const snake={id:'snake',min:2,max:4,cols:n=>ludo.cols(n),
   if(to>100)E.push({k:'pass',p,why:'over',left:100-from});else{s.p[p]=to;E.push({k:'go',p,i:0,from,to});if(to===100){E.push({k:'home',p,i:0});s.w=p;return E}const j=JUMP[to];if(j){s.p[p]=j;E.push({k:j>to?'up':'down',p,from:to,to:j})}}
   if(!(d===6&&s.six<3)){s.t=(p+1)%s.n;s.six=0}return E},
  ai:()=>ROLL};
-export const GAMES={ludo,snake};
+// ---- Cricket: six balls each, two wickets. Who bowls says where the ball lands and how well it leaves the hand; who bats, what came of it and which way it went
+// a digit each: spot 0..8 (line + 3 x length), hand 0..2, result (0..4, 6 runs, 7 bowled, 8 caught, 9 missed), way 0..7
+export const BALLS=6,WKTS=2,RUNS={0:0,1:1,2:2,3:3,4:4,6:6,7:0,8:0,9:0};
+export const cricket={id:'cricket',min:2,max:2,cols:()=>[0,2],
+ init:(n,seed,first=0)=>({n:2,seed:seed>>>0,inn:0,bat:first,b:0,ph:'spot',r:[0,0],w:[0,0],d:[0,1],hist:[[],[]],w_:-1,done:false}),
+ bowler:s=>1-s.bat,turn:s=>s.done?-1:s.ph==='spot'||s.ph==='pow'?1-s.bat:s.bat,over:s=>s.done?{w:s.w_}:null,
+ moves:s=>s.done?[]:s.ph==='spot'?[0,1,2,3,4,5,6,7,8]:s.ph==='pow'?[0,1,2]:s.ph==='bat'?[0,1,2,3,4,6,7,8,9]:[0,1,2,3,4,5,6,7],
+ play(s,m){const E=[];if(s.ph==='spot'){s.d=[m,1];s.ph='pow'}else if(s.ph==='pow'){s.d=[s.d[0],m];s.ph='bat';E.push({k:'ball',p:1-s.bat,spot:s.d[0],pow:m})}else if(s.ph==='bat'){s.res=m;s.ph='dir'}
+  else{const p=s.bat,v=s.res;s.r[p]+=RUNS[v];if(v===7||v===8)s.w[p]++;s.b++;s.hist[p].push(v);E.push({k:'shot',p,v,way:m});const won=s.inn===1&&s.r[p]>s.r[1-p];
+   if(won||s.b>=BALLS||s.w[p]>=WKTS){if(s.inn===0){s.inn=1;s.bat=1-p;s.b=0;s.ph='spot';E.push({k:'inn',p:1-p,t:s.r[p]+1})}else{s.done=true;s.w_=s.r[0]===s.r[1]?-1:s.r[0]>s.r[1]?0:1;E.push({k:'end'})}}else s.ph='spot'}return E},
+ // what a player of the town does with a ball: the better he is, the more he gets out of a bad one
+ ai(s,lv,rnd=Math.random){if(s.ph==='spot')return[4,1,3,4,7,0,2,5,8][Math.floor(rnd()*[9,7,6][lv])];if(s.ph==='pow')return rnd()<[.25,.5,.75][lv]?2:rnd()<.75?1:0;if(s.ph==='dir')return Math.floor(rnd()*8);
+  const[sp,pw]=s.d,line=sp%3,len=Math.floor(sp/3),hard=(pw-1)*.55+(len===0&&line<2?.55:0)+(len===2&&line===2?-.25:0)-(pw===0?.25:0),k=lv*1.05-.55-hard,W=[[0,Math.max(.03,.20-.05*k)],[1,.24],[2,.11+.01*k],[3,.02],[4,.17+.09*k],[6,.08+.11*k],[7,line<2&&len<2?.09-.025*k:.01],[8,.07-.018*k],[9,.09-.02*k]].map(([v,w])=>[v,Math.max(.012,w)]);let r=rnd()*W.reduce((a,q)=>a+q[1],0);for(const[v,w]of W)if((r-=w)<=0)return v;return 0}};
+export const GAMES={ludo,snake,cricket};
 // the same game again from its list of moves; null when a move is not allowed
 export function replay(g,n,seed,first,log){const s=g.init(n,seed,first);for(const m of log){if(!g.moves(s).includes(m))return null;g.play(s,m)}return s}
