@@ -1,6 +1,6 @@
 // The first minutes: walk to a table, win a short game, drink a tea, and see where the rest is. It can be left at any time.
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
-const TX={ml:{s:['മേശയിലേക്ക് നടക്കൂ','ഇരുന്ന് കളിക്കൂ','കരു വീട്ടിലെത്തിക്കൂ','തട്ടുകടയിൽ ചായ കുടിക്കൂ','മീൻ പിടിച്ചാലും cash കിട്ടും','ദൂരെ പോകാൻ bus അല്ലെങ്കിൽ auto','കൂട്ടുകാരെ വിളിക്കാം'],skip:'ഒഴിവാക്കാം',way:'വഴി കാണിക്കൂ',next:'അടുത്തത്',done:n=>`എല്ലാം പഠിച്ചു! സമ്മാനം ₹${n}`,again:'Tutorial വീണ്ടും',vo:o=>`Leela-യുടെ ശബ്ദം: ${o?'On':'Off'}`},
+const TX={ml:{s:['മേശയിലേക്ക് നടക്കൂ','ഇരുന്ന് കളിക്കൂ','കരു വീട്ടിലെത്തിക്കൂ','തട്ടുകടയിൽ ചായ കുടിക്കൂ','മീൻ പിടിച്ചാലും cash','ദൂരെ പോകാൻ bus, auto','കൂട്ടുകാരെ വിളിക്കാം'],skip:'ഒഴിവാക്കാം',way:'വഴി കാണിക്കൂ',next:'അടുത്തത്',done:n=>`എല്ലാം പഠിച്ചു! സമ്മാനം ₹${n}`,again:'Tutorial വീണ്ടും',vo:o=>`Leela-യുടെ ശബ്ദം: ${o?'On':'Off'}`},
  en:{s:['Walk to the table','Sit down and play','Bring your piece home','Drink a tea at the stall','Fishing earns cash too','A bus or an auto takes you far','Call your friends'],skip:'Skip',way:'Show the way',next:'Next',done:n=>`You know it all! A gift of ₹${n}`,again:'Tutorial again',vo:o=>`Leela's voice: ${o?'On':'Off'}`}};
 export const GIFT=50;
 export function Tut(c,H){const S=H.S,{G,pl}=c,X=()=>TX[c.lang()==='en'?'en':'ml'],Vo=H.voice;let on=false,t=0,said=-1,tb=null,tbl=null,hold=0;
