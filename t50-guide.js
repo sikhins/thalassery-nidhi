@@ -1,7 +1,7 @@
 // THALASSERY 50: the first minutes, step by step. One thing at a time: what to do, why, where, and which button.
 // It looks only at what is so (a card in the hand, fish in the basket, a room, a plot), so nothing breaks when a player runs ahead.
-import*as K from './t50-core.js?v=1798274441';
-import{SPOT}from './fish.js?v=1798274441';
+import*as K from './t50-core.js?v=1798274782';
+import{SPOT}from './fish.js?v=1798274782';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const END=99,STEPS=5;
 const TX={ml:{skip:'ഒഴിവാക്കൂ',ok:'ശരിയായി!',at:n=>`${n}/${STEPS}`,

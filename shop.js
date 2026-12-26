@@ -1,5 +1,5 @@
 // The town for sale: from a cart of tender coconuts to the mall. Every business needs stock, sells to people, fills its till and can grow.
-import {Work,travel} from './work.js?v=1798274441';
+import {Work,travel} from './work.js?v=1798274782';
 const TX={ml:{it:['കരിക്ക് വണ്ടി','തട്ടുകട','Auto','മീൻ കട','Juice കട','ചായക്കട','Stationery കട','Taxi Car','Bakery','തുണിക്കട','Electronics കട','ബിരിയാണി Hotel','Bus','Cinema Theatre','Jewellery','Shopping Mall'],
  yours:'ഇനി ഇത് നിന്റേത്!',per:'/ min',take:'Collect',mine:'എന്റെ Business',car:'Car',aut:'Auto',close:'Close',buy:'വാങ്ങുക',ok:'OK',week:'This week',all:'All time',pts:'Points',board:'Leaderboard',load:'Loading...',nob:'ഇപ്പോൾ പട്ടിക കിട്ടുന്നില്ല.',sign:'Leaderboard-ൽ വരാൻ ആദ്യ പേജിൽ Google-ൽ Sign in ചെയ്യണം.',empty:'ഈ ആഴ്ച ആരും തുടങ്ങിയിട്ടില്ല. ആദ്യത്തെ ആൾ നീയാകൂ!',reset:'തിങ്കളാഴ്ച പുതുതായി തുടങ്ങും',lock:'ആദ്യത്തെ Mission തീർത്താൽ Auto ഓടിക്കാം.',
  stock:'Stock',fuel:'Petrol',fill:'നിറയ്ക്കുക',till:'പെട്ടിയിൽ',up:'Upgrade',work:v=>v?'ഓടിക്കുക':'കടയിൽ നിൽക്കുക',boss:'Manager ഉണ്ട്: എവിടെ നിന്നും Collect ചെയ്യാം',go:'പോയി Collect ചെയ്യുക',empty_:'Stock തീർന്നു! കച്ചവടം നിന്നു',sale:'വിൽപ്പനയ്ക്ക്',net:'ആകെ വരുമാനം',how:'Stock നിറച്ചാൽ ആളുകൾ വന്ന് വാങ്ങും. പെട്ടിയിലെ കാശ് പോയി Collect ചെയ്യണം. Level 3 ആയാൽ Manager വരും.',max:'Max',full:'Stock നിറഞ്ഞിട്ടുണ്ട്',lv:'Level',need:n=>`₹${n} കൂടി വേണം`,

@@ -1,10 +1,10 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Dash}from'./w-dash.js?v=1798274441';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798274441';
-import{Matches}from'./w-match.js?v=1798274441';
-import{GAMES}from'./w-rules.js?v=1798274441';
-import{Buses}from'./t50-bus.js?v=1798274441';
+import{Dash}from'./w-dash.js?v=1798274782';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798274782';
+import{Matches}from'./w-match.js?v=1798274782';
+import{GAMES}from'./w-rules.js?v=1798274782';
+import{Buses}from'./t50-bus.js?v=1798274782';
 const LINK='https://sikhins.github.io/thalassery-nidhi/world/';
 const TX={ml:{title:'<span>Thalassery</span><br>World',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'നാട്ടിലേക്ക്',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
   goal:'ഏതെങ്കിലും മേശയിൽ ഇരുന്ന് കളിക്കൂ',nav:['കളിക്കാം','സ്ഥലങ്ങൾ','കൂട്ടുകാർ'],sit:'ഇരുന്ന് കളിക്കാം',join:n=>`${n}-നോട് കളിക്കാം`,busy:'ഇവിടെ കളി നടക്കുന്നു',h:'എന്ത് കളിക്കണം?',at:n=>`${n}`,who:'ആരോട് കളിക്കണം?',pc:n=>`${n} (computer)`,lv:['എളുപ്പം','ഇടത്തരം','കഠിനം'],fr:'കൂട്ടുകാരെ വിളിക്കൂ',frP:'Online ഉള്ളവരെ വിളിക്കാം, അല്ലെങ്കിൽ link അയക്കാം',any:'ആരോടും കളിക്കാം',anyP:'Online ഉള്ള ആരെങ്കിലും വരുന്നത് വരെ ഇരിക്കാം',g:{ludo:['Mini Ludo','രണ്ട് കരു നടുക്ക് എത്തിക്കൂ. 4 മിനിറ്റ്'],snake:['പാമ്പും കോണിയും','ആദ്യം 100-ൽ എത്തിയാൽ ജയം. 4 മിനിറ്റ്']},win:n=>`ജയിച്ചാൽ ₹${n}`,
@@ -205,5 +205,5 @@ export function World(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground}
  const mb=el('button',{id:'wmic',type:'button',hidden:true,ariaLabel:'Mic'});mb.innerHTML='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg><span></span>';document.body.append(mb);let mh=0,mT=0,met=null;
  const circle=()=>{const s=new Set(),me_=window.tlyMe;for(const q of Mt?.m?.seats||[])if(q.k==='peer'&&q.id)s.add(q.id);for(const q of lobby?.seats||[])if(q.k==='peer'&&q.id)s.add(q.id);if(asked&&guest)s.add(asked.id);s.delete(me_);return s};window.tlyParty=circle;
  window.tlyMicSet=()=>{mT=0};mb.onclick=()=>{mh=0;window.tlyMic?.toggle()};
- function micTick(dt){if((mT-=dt)>0)return;mT=.2;const M=window.tlyMic,C=circle(),show=!!M&&!!window.tlyMe&&G.mode==='play'&&!c.cine.list;mb.hidden=!show;if(!show)return;const k=[...C].join();if(C.size&&k!==met){met=k;if(!M.on)mh=9}else if(!C.size)met=null;mh-=.2;mb.classList.toggle('on',M.on);mb.classList.toggle('hi',mh>0&&!M.on);const t=M.on?'':mh>0?X().micH:'';if(mb.lastChild.textContent!==t)mb.lastChild.textContent=t;mb.style.setProperty('--l',M.on?Math.min(1,M.level*9).toFixed(2):0)}
+ function micTick(dt){if((mT-=dt)>0)return;mT=.2;const M=window.tlyMic,C=circle(),show=!!M&&!!window.tlyMe&&G.mode==='play'&&!c.cine.list;mb.hidden=!show;if(!show)return;{const sub=$('sub'),town_=!Mt.on&&T.closed()&&!lobby&&!guest&&!document.body.classList.contains('drv');if(town_!==(mb.parentNode===sub)){if(town_)sub.append(mb);else document.body.append(mb)}mb.classList.toggle('in_',town_)}const k=[...C].join();if(C.size&&k!==met){met=k;if(!M.on)mh=9}else if(!C.size)met=null;mh-=.2;mb.classList.toggle('on',M.on);mb.classList.toggle('hi',mh>0&&!M.on);const t=M.on?'':mh>0?X().micH:'';if(mb.lastChild.textContent!==t)mb.lastChild.textContent=t;mb.style.setProperty('--l',M.on?Math.min(1,M.level*9).toFixed(2):0)}
  Object.defineProperty(T_,'dash',{get:()=>dash});T_.tv=tv;T_.shots=()=>Tb?.L.length?demoShots():null;T_.closed=()=>veil.hidden;Object.assign(T_,{go,play,solo,host,join,places,friends,profile,lift,settle:o=>settle(S,day(),o),keep,today,peers,status,begin,_:{get shown(){return shownC}}});for(const[k,f]of[['match',()=>Mt],['tb',()=>Tb],['lobby',()=>lobby]])Object.defineProperty(T_,k,{get:f});return T_}

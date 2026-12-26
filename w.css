@@ -80,7 +80,7 @@
 .gm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.gm button{min-width:0}.gm .pc{width:100%;box-sizing:border-box}
 
 /* talking */
-body:not(.match) #wmic{top:calc(max(12px,env(safe-area-inset-top)) + 108px)!important}
+
 .tw #mic{display:none!important}#wmic{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 56px);z-index:45;display:flex;flex-direction:row-reverse;align-items:center;gap:9px;min-width:48px;height:48px;box-sizing:border-box;padding:0 12px;margin:0;border-radius:5px;background:#0d1012e8;color:#f6efe1;box-shadow:none;font:700 16px/1 Anek,"Noto Sans Malayalam",sans-serif}#wmic[hidden]{display:none}#wmic span:empty{display:none}#wmic span{padding-top:4px;white-space:nowrap}#wmic svg{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 #wmic.on{background:#1f7d4a;color:#fff;box-shadow:0 0 0 calc(var(--l,0)*9px) #37c97a70}#wmic.on .sl{display:none}#wmic.hi{background:#ffc845;color:#17120a}
 .tw #spk{top:max(12px,env(safe-area-inset-top));left:auto;right:calc(max(12px,env(safe-area-inset-right)) + 60px);top:calc(max(12px,env(safe-area-inset-top)) + 62px);transform:none;z-index:45;border-radius:5px;padding:10px 13px 6px;font:700 15px/1 Anek,"Noto Sans Malayalam",sans-serif}
@@ -98,3 +98,5 @@ body:not(.match) #wmic{top:calc(max(12px,env(safe-area-inset-top)) + 108px)!impo
 .drv #wmic{top:max(12px,env(safe-area-inset-top))!important}
 @media (orientation:portrait){#dg{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 150px);left:max(16px,env(safe-area-inset-left));transform:none}.dA button{width:76px}.dA{gap:8px}.dB{gap:9px}#dash #db{width:74px;height:92px}#dash #dt{width:74px;height:128px}#dash #db i{width:42px}#dash #dt,#dash #dt i{gap:7px}}
 .drv #say{top:max(12px,env(safe-area-inset-top))!important;bottom:auto!important;max-width:44vw}@media (orientation:portrait){#dg{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 214px)}.drv #say{top:200px!important;max-width:88vw}}
+
+#wmic.in_{position:static;order:99}#wmic.in_ span{position:absolute;right:62px;background:inherit;border-radius:5px;padding:14px 12px 10px}#wmic.in_ span:empty{display:none}
