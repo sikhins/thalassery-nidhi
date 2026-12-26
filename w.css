@@ -78,3 +78,9 @@
 .tw .ss span span{color:inherit}
 .tw #t5v .two_ button{min-width:104px;padding-left:11px;padding-right:11px}@media (orientation:portrait){.tw #t5v.wf .rw:has(.two_){display:block}.tw #t5v .two_{margin-top:8px}.tw #t5v .two_ button{flex:1}}
 .gm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.gm button{min-width:0}.gm .pc{width:100%;box-sizing:border-box}
+
+/* talking */
+body:not(.match) #wmic{top:calc(max(12px,env(safe-area-inset-top)) + 108px)!important}
+.tw #mic{display:none!important}#wmic{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 56px);z-index:45;display:flex;flex-direction:row-reverse;align-items:center;gap:9px;min-width:48px;height:48px;box-sizing:border-box;padding:0 12px;margin:0;border-radius:5px;background:#0d1012e8;color:#f6efe1;box-shadow:none;font:700 16px/1 Anek,"Noto Sans Malayalam",sans-serif}#wmic[hidden]{display:none}#wmic span:empty{display:none}#wmic span{padding-top:4px;white-space:nowrap}#wmic svg{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+#wmic.on{background:#1f7d4a;color:#fff;box-shadow:0 0 0 calc(var(--l,0)*9px) #37c97a70}#wmic.on .sl{display:none}#wmic.hi{background:#ffc845;color:#17120a}
+.tw #spk{top:max(12px,env(safe-area-inset-top));left:auto;right:calc(max(12px,env(safe-area-inset-right)) + 60px);top:calc(max(12px,env(safe-area-inset-top)) + 62px);transform:none;z-index:45;border-radius:5px;padding:10px 13px 6px;font:700 15px/1 Anek,"Noto Sans Malayalam",sans-serif}
