@@ -1,5 +1,5 @@
 // The first thing you see: the empty map of the country round Thalassery, and the cards that fill it. No words needed.
-import{PLACES,MAPW,MAPH}from './t50-data.js?v=1798275218';import{paperOf}from './t50-map.js?v=1798275218';
+import{PLACES,MAPW,MAPH}from './t50-data.js?v=1798277311';import{paperOf}from './t50-map.js?v=1798277311';
 const im=s=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=x;i.src=s});let base=null;const map=()=>base??=im('./t50/map_s.jpg').catch(()=>{base=null});
 const W=168,H=122,ink='#2b2350',out=t=>1-Math.pow(1-t,3);
 export function drawCard(g,p,x,y,s,rot=0,lift=0){g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.shadowColor='#0009';g.shadowBlur=10+lift*40;g.shadowOffsetY=5+lift*30;g.fillStyle=paperOf(p);g.fillRect(-W/2,-H/2,W,H);g.shadowColor='#0000';g.fillStyle=ink;for(let i=0;i<6;i++){g.beginPath();g.arc(-W/2,-H/2+(i+.5)*H/6,4.5,0,7);g.arc(W/2,-H/2+(i+.5)*H/6,4.5,0,7);g.fill()}g.textAlign='center';g.textBaseline='middle';g.font='800 74px Anek,sans-serif';g.fillText(String(p).padStart(2,'0'),0,-8);let z=30;const m=PLACES[p-1].m;do g.font=`750 ${z}px Anek,"Noto Sans Malayalam",sans-serif`;while(g.measureText(m).width>W-22&&(z-=2)>12);g.fillText(m,0,40);g.restore()}

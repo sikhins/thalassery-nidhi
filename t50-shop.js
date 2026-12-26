@@ -1,8 +1,8 @@
 // The ticket shop: ask for the place whose ticket you want, pay, and take it home to the map. The further the place, the dearer.
-import*as K from './t50-core.js?v=1798275218';
-import{PLACES}from './t50-data.js?v=1798275218';
-import{tier}from './t50-price.js?v=1798275218';
-import{artOf}from './t50-map.js?v=1798275218';
+import*as K from './t50-core.js?v=1798277311';
+import{PLACES}from './t50-data.js?v=1798277311';
+import{tier}from './t50-price.js?v=1798277311';
+import{artOf}from './t50-map.js?v=1798277311';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const COST=[30,60,120],cost=p=>COST[tier(p)];
 export const SHOPS=[{k:'pier',at:[-47,123.5,Math.PI],av:'my1120'},{k:'fort',at:[28.4,66,1.404],av:'mo0127'},{k:'bus',at:[178,214,-3.142],av:'mo3245'}];

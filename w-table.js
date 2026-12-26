@@ -1,15 +1,22 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798275218';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798277311';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={
- kadal:{ml:'കടൽപ്പാലം',en:'Kadalpalam',p:'കടലിനരികെ',q:'By the sea',at:[[-44.5,97,-1.57],[-44.5,125,-1.57]],stand:[-41,101]},
- chaya:{ml:'ചായക്കട',en:'Tea shop',p:'ബസാറിലെ ചായക്കട',q:'In the bazaar',at:[[-13,91.5,0],[-6,91.5,0]],stand:[-9,95]},
- bus:{ml:'ബസ് സ്റ്റാൻഡ്',en:'Bus stand',p:'ബസ് കാത്തിരിക്കുമ്പോൾ',q:'While the buses come and go',at:[[181,226,.2],[176,218,.2]],stand:[180,221]},
- kotta:{ml:'തലശ്ശേരി കോട്ട',en:'Thalassery Fort',p:'കോട്ടയുടെ മുന്നിൽ',q:'In front of the fort',at:[[-8,54,3.14],[11,54,3.14]],stand:[2,57]}};
+ kadal:{ml:'കടൽപ്പാലം',en:'Kadalpalam',p:'കടലിനരികെ',q:'By the sea',at:[[-44.5,99.4,-1.57],[-44,126,-1.57]],stand:[-41,104]},
+ kotta:{ml:'തലശ്ശേരി കോട്ട',en:'Thalassery Fort',p:'കോട്ടയുടെ മുന്നിൽ',q:'In front of the fort',at:[[-8,54,3.14],[11,54,3.14]],stand:[2,57]},
+ paris:{ml:'പാരിസ് ഹോട്ടൽ',en:'Paris Hotel',p:'ബിരിയാണിയുടെ മണം',q:'Smell of biryani',at:[[46.8,133,0],[69,116.5,0]],stand:[58,124]},
+ stadium:{ml:'സ്റ്റേഡിയം',en:'Stadium',p:'കളിക്കളത്തിനരികെ',q:'By the ground',at:[[24,-84,0],[46,-82,0]],stand:[35,-80]},
+ park:{ml:'സീ വ്യൂ പാർക്ക്',en:'Sea View Park',p:'മരത്തണലിൽ',q:'Under the trees',at:[[104,-166,0],[100.5,-177,0]],stand:[108,-170]},
+ station:{ml:'റെയിൽവേ സ്റ്റേഷൻ',en:'Railway station',p:'വണ്ടി വരുന്നതുവരെ',q:'Until the train comes',at:[[236,168,0],[250,172,0]],stand:[243,165]},
+ bus:{ml:'ബസ് സ്റ്റാൻഡ്',en:'Bus stand',p:'ബസ് കാത്തിരിക്കുമ്പോൾ',q:'While the buses come and go',at:[[181,226,.2],[175,218,.2]],stand:[180,221]},
+ liberty:{ml:'ലിബർട്ടി',en:'Liberty',p:'സിനിമാ തിയേറ്ററിനരികെ',q:'Beside the cinema',at:[[91,312.5,0],[101,307,0]],stand:[96,305]},
+ theeram:{ml:'കടൽത്തീരം',en:'Seaside walk',p:'തിരമാല നോക്കി',q:'Watching the waves',at:[[-43,200,-1.57],[-43,212,-1.57]],stand:[-39,206]},
+ kulam:{ml:'തിരുവങ്ങാട് ചിറ',en:'Temple pond',p:'ചിറയ്ക്കരികെ',q:'By the pond',at:[[161.5,400,0],[176,391.5,0]],stand:[166,396]},
+ palli:{ml:'സൈദാർ പള്ളി തീരം',en:'Saidar Palli shore',p:'പള്ളിക്ക് താഴെ കടലോരം',q:'The shore below the mosque',at:[[-49,424,-1.57],[-50,436,-1.57]],stand:[-44,428]}};
 // who sits there: name, looks
-export const LOCALS=[['ബഷീർക്ക','Basheer','mo1120'],['രാഘവേട്ടൻ','Raghavan','mo0107'],['ജാനകിയമ്മ','Janaki','fo1213'],['നസീർ','Naseer','my2034'],['ദാസേട്ടൻ','Dasan','mo3245'],['സുമ','Suma','fy2131'],['കുഞ്ഞിരാമേട്ടൻ','Kunjiraman','mo0221'],['റിയാസ്','Riyas','my1236']];
+export const LOCALS=[['ബഷീർക്ക','Basheer','mo1120'],['രാഘവേട്ടൻ','Raghavan','mo0107'],['ജാനകിയമ്മ','Janaki','fo1213'],['നസീർ','Naseer','my2034'],['ദാസേട്ടൻ','Dasan','mo3245'],['സുമ','Suma','fy2131'],['കുഞ്ഞിരാമേട്ടൻ','Kunjiraman','mo0221'],['റിയാസ്','Riyas','my1236'],['അബ്ദുള്ളക്ക','Abdulla','mo2114'],['ഷാജി','Shaji','my4123'],['രമണി','Ramani','fo2101'],['സലീം','Salim','my5035'],['ഗോപാലേട്ടൻ','Gopalan','mo6102'],['ഫാത്തിമ','Fathima','fy0135'],['വിനോദ്','Vinod','my6247'],['കദീജുമ്മ','Khadeeja','fo1148'],['ശ്രീജ','Sreeja','fy1123'],['മൂസക്ക','Moosa','mo2213'],['ബിജു','Biju','my3044'],['അനിത','Anitha','fy0224'],['ഹംസക്ക','Hamza','mo5110'],['രാജേഷ്','Rajesh','my0148'],['ലക്ഷ്മി','Lakshmi','fy2106'],['ജോസ്','Jose','my5241']];
 export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.TextureLoader(),tex=(f,a,b,srgb=1)=>{const t=TL.load('./tex/'+f);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(a,b);t.anisotropy=8;return t};
  const std=o=>new THREE.MeshStandardMaterial({roughness:.6,envMap:c.ENV,envMapIntensity:.55,...o});let mt=null;const M=()=>mt??={top:std({map:tex('wood.jpg',1,.32),emissiveMap:tex('wood.jpg',1,.32),emissive:0x5c4c3a,normalMap:tex('wood_n.jpg',1,.32,0),color:0xe0b482,roughness:.46}),leg:std({map:tex('wood.jpg',.2,1),color:0xa87a50}),seat:std({map:tex('wood.jpg',.4,.4),color:0xc99a66,roughness:.5})};
  const mesh=(g,m,x,y,z,r=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.y=r;o.castShadow=o.receiveShadow=true;return o};

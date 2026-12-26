@@ -1,6 +1,6 @@
-import {Shop} from './shop.js?v=1798275218';
-import {Bag,k as short} from './bag.js?v=1798275218';
-import {Missions} from './missions.js?v=1798275218';
+import {Shop} from './shop.js?v=1798277311';
+import {Bag,k as short} from './bag.js?v=1798277311';
+import {Missions} from './missions.js?v=1798277311';
 // Everyday life in town: jobs, cash, hunger, food, auto rides, profile, leaderboard and chat.
 const TXT={
 ml:{thattu:'തട്ടുകട',walk:'കടൽപ്പാലം തട്ടുകട',buyP:'ticket എടുക്കുക ₹20',needP:'Park-ൽ കയറാൻ ₹20 ticket എടുക്കണം',inP:'ticket കിട്ടി. Park-ലേക്ക് സ്വാഗതം!',cin:'Cinema Tickets',cinW:'ഏത് പടം കാണണം?',films:[['കടലും കോട്ടയും','കോട്ടയും കടൽപ്പാലവും'],['ബസാറിലെ വൈകുന്നേരം','Liberty, Mall, Town']],pop:'Popcorn കൂടി',cinE:'പടം കഴിഞ്ഞു! എങ്ങനെയുണ്ട്?',the:'ശുഭം',cinL:'Theatre തുറക്കുന്നു...',jobs:'Jobs',fitT:'Fitness Stadium-ൽ ഓടിയാൽ മാത്രമേ കൂടൂ. 25-ൽ താഴെ ആയാൽ കാല് വേദനിക്കും, പതുക്കെ മാത്രമേ നടക്കാൻ പറ്റൂ. ഓടുമ്പോൾ Health കുറയും.',fitGo:'Stadium-ൽ പോയി ഓടുക',fitB:'ആദ്യം ഇപ്പോഴത്തെ Task തീർക്ക്',take:'Accept',quit:'Quit Job',close:'Close',profile:'Profile',board:'Leaderboard',diary:'ഡയറി തുറക്കുക',none:'ജോലിയൊന്നുമില്ല. മുകളിലെ ബാഗ് തൊട്ട് ഒരു ജോലി എടുക്കൂ.',lvl:'Level',earned:'Total Earned',did:'Jobs Done',cash:'Cash',food:'Health',eatT:'Food Menu',eatW:'ഒന്ന് തിരഞ്ഞെടുക്ക്. അവിടേക്ക് വഴി കാണിക്കാം. കഴിച്ചാൽ Health കൂടും.',eatB:n=>`Eat: ${n}`,eatG:(n,s)=>`${n} കഴിക്കാൻ ${s} വരെ`,eatOut:'വണ്ടിയിൽ നിന്ന് ഇറങ്ങി കഴിക്കാം',eatX:'Cancel',eatF:'Health full ആണ്',short:'Not enough cash',byW:'Walk',byA:'Auto-യിൽ പോകാം',back:'Back',m:'m',near:'Here',
@@ -26,8 +26,8 @@ const RIDE=[['pier',30,-46.5,95],['fort',30,2.5,58],['bakery',20,9.5,98],['house
 const PX={fish1:[-51.6,101],fishshop:[-19.5,99.6],teashop:[-9.8,90.8],bakery:[9.5,99.2],paris:[60.3,134],walk:[-50.6,116.4],gate:[114.9,-170.5],cinema:[99.4,307.6],sacks:[-36,103.6],rice:[26,91]};
 const WALK=[[-51.2,122],[-50.6,115],[-52.6,108.5],[-51,86],[-52.4,79],[-50.9,71]];
 const clampN=(a,b,v)=>Math.min(b,Math.max(a,v));
-import {Fishing,SPOT as FSPOT} from './fish.js?v=1798275218';
-import {Games,CRI,COOK,SORT} from './games.js?v=1798275218';
+import {Fishing,SPOT as FSPOT} from './fish.js?v=1798277311';
+import {Games,CRI,COOK,SORT} from './games.js?v=1798277311';
 export function Life(c){
  const{G,pl,au,net,V,THREE,scene,$,esc,hgt,ground}=c,X=()=>TXT[c.lang()],el=(t,o={})=>Object.assign(document.createElement(t),o);
  const L={cash:100,food:85,earned:0,jobs:0,n:{},met:false,at:0};let job=null,npc=null,item=null,litter=[],pet=0,petD=0,warn=0,dirty=false,ride=false,last=V(au.p.x,0,au.p.z);
@@ -141,7 +141,7 @@ export function Life(c){
   document.querySelectorAll('.jb').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,pc=$('pop').checked,cost=PIC[i][0]+(pc?30:0);c.shut();if(!spend(cost))return;if(pc){L.food=Math.min(100,L.food+15);mark()}c.say(x.cinL);await c.cinema(i,x.films[i][0],x.the);c.say(x.cinE)})}
  function autoPage(){const x=X();c.open(`<h2>${x.auto}</h2><p>${x.where}</p><div class="ls">${RIDE.map(([k,p],i)=>`<button class="jb" data-i="${i}"><span><b>${x.go[k]}</b></span><em>₹${p}</em></button>`).join('')}<button class="jb" id="dr"${mayDrive()?'':' hidden'}><span><b>${x.drive}</b><i>${x.driven}</i></span></button></div><button id="no">${x.close}</button>`);$('no').onclick=c.shut;$('dr').onclick=()=>{c.shut();wheel()};if(pz?.owns(3)){const e=document.createElement('button');e.className='alt';e.textContent=au.kind==='car'?pz.txt().aut:pz.txt().car;e.onclick=()=>{au.kind=au.kind==='car'?'auto':'car';c.shut();c.ride()};$('no').after(e)}
   document.querySelectorAll('.jb[data-i]').forEach(b=>b.onclick=()=>{const[,p,x0,z0]=RIDE[b.dataset.i];c.shut();if(L.cash<p){spend(p);return}if(c.drive.ride(x0,z0,mark))spend(p)})}
- let goT=0,fT=3;function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
+ let goT=0,fT=3;function wheel(){G.auto=true;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;pl.v=0;c.cv.yaw=au.yaw+Math.PI;last.copy(au.p);if(job?.k==='auto'&&job.i===0)step()}
  // ---- chat: the newest line travels with your position, so it reaches everyone in the room
  const log=$('log'),heads=new Map();let lastSay=0;
  function bubble(P,s){const o=heads.get(P);if(o)P.g.remove(o.m);const m=c.tag(s,0xffffff);m.position.y=2.42;P.g.add(m);heads.set(P,{m,t:6})}

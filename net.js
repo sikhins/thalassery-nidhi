@@ -1,6 +1,6 @@
 // Fishing with a cast net. Shoals swim below the pier; touch the water where they are, the net opens over them.
 // Nothing to lose: every fish under the net is yours.
-import{SPOT}from './fish.js?v=1798275218';
+import{SPOT}from './fish.js?v=1798277311';
 const TX={ml:{hint:'മീൻ കൂട്ടത്തിൽ തൊടൂ, വല വീശാം!',fly:'വീശി!',none:'വല കാലി! മീനിന്റെ മുന്നിൽ തൊട്ടുനോക്കൂ.',more:'ഒന്നുകൂടി വീശാം!',net:'വല',quit:'മതി',n:n=>`${n} മീൻ കിട്ടി!`,f:{mathi:'മത്തി',ayala:'അയല',kili:'കിളിമീൻ',avoli:'ആവോലി',chem:'ചെമ്പല്ലി',king:'അയക്കൂറ'}},
  en:{hint:'Touch a shoal to cast the net!',fly:'There it goes!',none:'Empty! Touch just ahead of the fish.',more:'One more throw!',net:'Net',quit:'Done',n:n=>`${n} fish caught!`,f:{mathi:'Sardine',ayala:'Mackerel',kili:'Threadfin',avoli:'Pomfret',chem:'Snapper',king:'King fish'}}};
 const SH={mathi:{n:[4,6],rs:[2,4],v:.42,s:2.8,l:.20},ayala:{n:[3,4],rs:[4,6],v:.50,s:2.55,l:.27},kili:{n:[2,3],rs:[6,9],v:.55,s:2.55,l:.25},chem:{n:[1,2],rs:[12,17],v:.66,s:2.1,l:.38},avoli:{n:[1,2],rs:[14,20],v:.60,s:2.45,l:.28},king:{n:[1,1],rs:[28,38],v:1.02,s:1.75,l:.66}};

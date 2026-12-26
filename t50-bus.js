@@ -1,14 +1,14 @@
 // THALASSERY 50: the buses, the quick way across town. Wait at the stop, raise a hand in time, get in,
 // tell the conductor where you want to get off.
-import*as K from './t50-core.js?v=1798275218';
-import{PLACES}from './t50-data.js?v=1798275218';
+import*as K from './t50-core.js?v=1798277311';
+import{PLACES}from './t50-data.js?v=1798277311';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e},P2=n=>String(n).padStart(2,'0');
 // places of the stops: the nearest road point to each is used
 export const STOPS=[[48,55.4],[35.5,144],[48,-35],[124.4,102.6],[-3.7,219.8],[114.5,192.5],[97.8,-105.1],[56.6,279.8],[-33.7,298.1],[148.9,274.3],[63.5,365.8],[165.3,361.4]];
 export const FARE=5,SN=[['കോട്ട','Fort'],['ബസാർ','Bazaar'],['പള്ളി, സ്റ്റേഡിയം','Church, Stadium'],['പാരിസ് ഹോട്ടൽ','Paris Hotel'],['കടൽത്തീരം','Seaside'],['ടൗൺ','Town centre'],['സീ വ്യൂ പാർക്ക്','Sea View Park'],['ഡൗൺ ടൗൺ മാൾ റോഡ്','Mall Road'],['തെക്കൻ തീരം','South shore'],['ലിബർട്ടി','Liberty'],['തെക്കേ ടൗൺ','South town'],['തിരുവങ്ങാട് ക്ഷേത്രം','Thiruvangad temple']];
 const limited=()=>false;
 export const ist=(ms,sec=true)=>{const d=new Date(ms+198e5),h=d.getUTCHours();return`${h%12||12}:${P2(d.getUTCMinutes())}${sec?':'+P2(d.getUTCSeconds()):''}`};
-import{FARE as FARE_}from './t50-land.js?v=1798275218';
+import{FARE as FARE_}from './t50-land.js?v=1798277311';
 const TX={ml:{chip:'അടുത്ത ബസ്',chN:'ബസ് വരുന്നു!',chH:'ബസ് നിർത്തി, കയറൂ',sec:n=>`${n} സെക്കൻഡ്`,bus:'ബസ്',next:'അടുത്ത ബസ്',tt:'ബസ് സമയം',lim:'Limited Stop',hail:'കൈ കാണിക്കൂ',far:'Driver കണ്ടില്ല. കുറച്ചുകൂടി അടുത്തെത്തട്ടെ.',late:'വൈകിപ്പോയി! ബസ് നിർത്തിയില്ല.',limN:'Limited Stop ബസ് ഇവിടെ നിർത്തില്ല. Auto-യിൽ overtake ചെയ്ത് മുന്നിൽ നിർത്തൂ.',missed:'ബസ് പോയി. അടുത്തത് 20 സെക്കൻഡിൽ വരും.',on:'ബസിൽ കയറൂ',halt:'ബസ് നിർത്തി! വേഗം കയറൂ.',tkt:n=>`${n} ബസ്. Ticket ₹${FARE_}.`,mine:n=>`എന്റെ സ്ഥലത്തേക്ക്: ${n}`,con:'Conductor',where:'എവിടെ ഇറങ്ങണം?',whereH:'എവിടെ ഇറങ്ങണം?',free:'Free',near:n=>`${n} സ്റ്റോപ്പ്`,to:n=>`${n}-ലേക്ക്`,off:'ബെൽ അടിക്കൂ, ഇറങ്ങാം',stop:'സ്റ്റോപ്പ് ആയി. ഇറങ്ങിക്കോ!',go:'ബസ് സ്റ്റോപ്പിലേക്ക്',stand:'ബസ് സ്റ്റോപ്പ്',ring:'നീല വട്ടത്തിൽ നിൽക്കൂ',comes:n=>'ബസ് വരും',here:n=>'ബസ് വരുന്നു! തയ്യാറാകൂ',now:'ഇപ്പോൾ കൈ കാണിക്കൂ!',limS:n=>`${n}: Limited Stop, ഇവിടെ നിർത്തില്ല`,stopping:'ബസ് നിർത്തുന്നു',wait:(n,s)=>`${n} ബസ് <u>${s}</u>`,in:n=>`${n} ബസിനുള്ളിൽ`,miss:'വേണ്ടത്',have:'കിട്ടിയത്',tip:'കൈ കാണിച്ച് കയറൂ. Board-ൽ എഴുതിയ നാട്ടിലേക്ക് പോകും. Ticket ₹10.',stp:'ബസ് സ്റ്റോപ്പ്',chase:n=>`${n} ബസ് overtake ചെയ്ത് മുന്നിൽ നിർത്തൂ`},
  en:{chip:'Next bus',chN:'Bus coming!',chH:'Bus is here, get in',sec:n=>`${n} sec`,bus:'bus',next:'Next bus',tt:'Bus times',lim:'Limited Stop',hail:'Raise your hand',far:'The driver has not seen you yet. Let it come closer.',late:'Too late! It did not stop.',limN:'A Limited Stop bus does not stop here. Overtake it in the auto and stop in front.',missed:'The bus has gone. The next one is 20 seconds away.',on:'Get in',halt:'The bus stopped! Get in quickly.',tkt:n=>`Bus to ${n}. Ticket ₹${FARE_}.`,mine:n=>`To my plot: ${n}`,con:'Conductor',where:'Where to?',whereH:'Where do you want to get off?',free:'Free',near:n=>`${n} stop`,to:n=>`To ${n}`,off:'Ring the bell, get off',stop:'Here is the stop. Off you get!',go:'To the bus stop',stand:'Bus stop',ring:'Stand in the blue ring',comes:n=>'Bus is due',here:n=>'Bus is coming! Get ready',now:'Raise your hand now!',limS:n=>`${n}: Limited Stop, will not stop here`,stopping:'The bus is stopping',wait:(n,s)=>`${n} bus <u>${s}</u>`,in:n=>`In the ${n} bus`,miss:'Needed',have:'Have',tip:'Raise your hand and get in. It goes to the place on its board. Ticket ₹10.',stp:'BUS STOP',chase:n=>`Overtake the ${n} bus and stop in front`}};
 const HF=4.9,FL=.95; // half length of the bus, height of its floor
@@ -90,7 +90,7 @@ export function Buses(c,T){const{THREE,V,scene,G,pl,au,hgt,ground,drive,S}=c,X=(
   // a bus always has road ahead while you ride
   if(t.hs==null&&!b.want&&L-t.s<70&&(b.ext=(b.ext||0)+1)<9)drive.extend(t);
   if(b.mood==='in'){step(.95,1,.55);step(1.45,2,.6);step(2.05,3,.35);step(2.7,4,.25);step(3.2,5,.22);if(!b.shown&&b.pt>.98){b.shown=true;enterIns(t)}if(!b.rung&&b.pt>2.3){b.rung=true;ring(2)}if(b.rung&&!b.gone1&&b.pt>3.0){b.gone1=true;t.hw=0;play('bus_air',.4)}if(b.pt>5.05){b.mood='sit';b.path=null;b.pt=0}}
-  else if(b.mood==='sit'){if(!b.sold&&!b.dealing){const g=2.12;if(b.z<g){b.z=Math.min(g,b.z+1.15*dt);b.walk=1.1;b.face=0}else{b.x=k_(b.x,-.06,Math.min(1,dt*4));b.face=k_(b.face??0,2.3,Math.min(1,dt*5));if(!b.asked){b.asked=true;b.at=0;if(c.lang()==='ml')T.guide.speak('cbus');c.say(X().tkt(nm(b.t.n)),X().con,4600)}else if((b.at+=dt)>(own()?6.5:1.6))go(b.t.n)}}
+  else if(b.mood==='sit'){if(!b.sold&&!b.dealing){const g=2.12;if(b.z<g){b.z=Math.min(g,b.z+1.15*dt);b.walk=1.1;b.face=0}else{b.x=k_(b.x,-.06,Math.min(1,dt*4));b.face=k_(b.face??0,2.3,Math.min(1,dt*5));if(!b.asked){b.asked=true;b.at=0;if(c.lang()==='ml')T.guide.speak('cbus');c.say(T.dest?(q=>c.lang()==='ml'?`${q[0]} സ്റ്റോപ്പ്. Ticket ₹10.`:`${q[1]} stop. Ticket ₹10.`)(SN[stops.indexOf(b.dest0??=T.dest())]||SN[0]):X().tkt(nm(b.t.n)),X().con,4600)}else if((b.at+=dt)>(own()?6.5:1.6))go(b.t.n)}}
    if(b.dealing){b.deal+=dt/2.7;b.give=b.deal<.42?sm(Math.min(1,b.deal/.3)):b.deal<.62?1-sm((b.deal-.42)/.12>1?1:(b.deal-.42)/.12):sm(Math.min(1,(b.deal-.60)/.2));b.tear=b.deal>.46&&b.deal<.58;if(b.tear&&!b.torn){b.torn=true;play('ticket',.9)}if(b.deal>=1){b.dealing=false;b.deal=0;b.give=0;b.sold=true;b.rt=0;play('c3',.9)}}
    if(b.sold&&b.dest&&!b.want&&!b.jump&&!veilOn()){b.rt+=dt;if(b.rt>(b.dest.land?4.5:6.5)||t.halt||t.s>L-46){b.jump=true;b.dest.land?away(b):arrive(b)}}
    const hold=b.sold&&b.dest&&!b.want;
@@ -104,7 +104,7 @@ export function Buses(c,T){const{THREE,V,scene,G,pl,au,hgt,ground,drive,S}=c,X=(
  async function away(b){ring(1);const{p,s}=b.dest.land,n=near;await T.dark(true);if(bus!==b){await T.dark(false);return}await out();await T.land.enter(p,s,n)}
  // the bus goes to the place on its board; an owner may ask to be taken to his own plot
  const own=()=>!!S.pl&&!!bus&&S.pl.p!==bus.t.n;
- function go(p){const b=bus;if(!b||b.sold||b.dealing||b.dest)return;b.dest={land:{p,s:S.pl?.p===p?T.land.streetOf(S.pl.k):0}};if(S.pl?.p!==p)T.land.street(p).then(s=>{if(b.dest?.land)b.dest.land.s=s}).catch(()=>{});if(S.cash>=FARE_)T.work.pay(-FARE_);buy()}
+ function go(p){const b=bus;if(!b||b.sold||b.dealing||b.dest)return;if(T.dest){b.dest=b.dest0??T.dest();T.pay(10);buy();return}b.dest={land:{p,s:S.pl?.p===p?T.land.streetOf(S.pl.k):0}};if(S.pl?.p!==p)T.land.street(p).then(s=>{if(b.dest?.land)b.dest.land.s=s}).catch(()=>{});if(S.cash>=FARE_)T.work.pay(-FARE_);buy()}
  const veilOn=()=>!T.closed();
  function buy(){const b=bus;if(!b||b.sold||b.dealing)return;b.dealing=true;b.deal=.001;b.torn=false}
  function askStop(){const b=bus;if(!b||b.want)return;b.want=true;ring(1)}
