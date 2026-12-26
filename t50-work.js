@@ -46,13 +46,13 @@ export function Work(c,T){const{THREE,V,scene,G,pl,au,hgt,ground,S,$}=c,X=()=>TX
  function chips(){town.bar();chip.ariaLabel=`${X().cash} ₹${S.cash}`}
  function float(n){const e=el('div',{className:'t5fl',textContent:(n>0?'+₹':'-₹')+Math.abs(n)});c.hud.append(e);setTimeout(()=>e.remove(),1700)}
  function pay(n){S.cash+=n;float(n);if(n>0)[0,.09,.18,.30].forEach((t,i)=>c.pluck([1568,2093,2637,3136][i],t,.05,.35));T.keep();chips()}
- function sell(){const n=worth();if(!n)return;S.fish=[];hold();pay(n);const s=built.find(s=>s.kind==='fish');s.give=1.6;c.say(X().sold(n),null,4600)}
+ function sell(){const n=worth();if(!n)return;S.fish=[];hold();pay(n);T.count('sell');const s=built.find(s=>s.kind==='fish');s.give=1.6;c.say(X().sold(n),null,4600)}
  // a touch on the money: the way to more of it
  function earn(){if(!T.free()||T.first.on)return;if(S.fish.length){c.goTo(fs().fx,fs().fz,X().fst);return}clean.sheet({x:SPOT[0],z:SPOT[1]})}
  // ---- what to do next: sell what you carry, eat when you are weak, otherwise the crates
  const fs=()=>built.find(s=>s.kind==='fish');
- let raid=null,clean=null,hotel=null;const jobs=()=>[{x:SPOT[0],z:SPOT[1],y:null,l:X().hungry,n:X().here},clean?.way(),S.en>=8?clean?.fort():null].filter(Boolean).sort((a,b)=>d2(a.x,a.z)-d2(b.x,b.z));
- function step(){if(!built.length)return null;{const q=T.guide.at();if(q!==undefined)return q}if(S.fish.length){const s=fs();return{x:s.fx,z:s.fz,y:s.y,l:X().sell,n:X().fst}}const r=raid?.step();if(S.en<22&&!T.first.on&&!r?.now){if(S.cash>=10||S.ho){const q=town.near();return{x:q[0],z:q[1],y:hgt(...q),l:X().eat,n:X().eatN}}return jobs()[0]}if(S.sk>=10&&!r?.now){const q=clean.way();if(d2(q.x,q.z)<90)return q}return r||{x:SPOT[0],z:SPOT[1],y:null,l:X().fish,n:X().here}}
+ let raid=null,clean=null,hotel=null;const jobs=()=>[{x:SPOT[0],z:SPOT[1],y:null,l:X().hungry,n:X().here},clean?.way()].filter(Boolean).sort((a,b)=>d2(a.x,a.z)-d2(b.x,b.z));
+ function step(){if(!built.length)return null;{const q=T.guide.at();if(q!==undefined)return q}if(S.fish.length){const s=fs();return{x:s.fx,z:s.fz,y:s.y,l:X().sell,n:X().fst}}const r=raid?.step();if(r?.now)return r;if(S.en<15&&T.level.key!=='eat'){if(S.cash>=10||S.ho){const q=town.near();return{x:q[0],z:q[1],y:hgt(...q),l:X().eat,n:X().eatN}}return jobs()[0]}return T.level.step()||r}
  const cardGeo=new THREE.PlaneGeometry(.34,.453);
  return{X,town,off(){},fishing,built,step,sell,begin,hold,late,chips,pay,paint,cardGeo,build,worth,get raid(){return raid},get clean(){return clean},get hotel(){return hotel},get on(){return fishing.on||town.on||!!boat?.on},get boat(){return boat},
   start(){build();hold();chips();boat=Boat(c,T,{basket,heap,fish:k=>fishing.fish(k),pay});boat.start();raid=Raid(c,T,this);clean=Clean(c,T,this);clean.build();hotel=Hotel(c,T,this);hotel.build();chip.after(clean.chip)},
