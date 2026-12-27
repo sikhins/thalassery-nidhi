@@ -1,23 +1,23 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798336562';
-import{Tut}from'./w-tut.js?v=1798336562';
-import{Fish}from'./w-fish.js?v=1798336562';
-import{Town}from'./w-town.js?v=1798336562';
-import{Dash}from'./w-dash.js?v=1798336562';
-import{Street}from'./w-street.js?v=1798336562';
-import{Ride}from'./w-ride.js?v=1798336562';
-import{Board}from'./w-board.js?v=1798336562';
-import{Cricket,Both}from'./w-cricket.js?v=1798336562';
-import{Run}from'./w-run.js?v=1798336562';
-import{Bench}from'./w-bench.js?v=1798336562';
-import{Reel}from'./w-reel.js?v=1798336562';
-import{Names}from'./w-names.js?v=1798336562';
-import{Goals}from'./w-goals.js?v=1798336562';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798336562';
-import{Matches}from'./w-match.js?v=1798336562';
-import{GAMES}from'./w-rules.js?v=1798336562';
-import{Buses}from'./t50-bus.js?v=1798336562';
+import{Voice}from'./w-voice.js?v=1798338937';
+import{Tut}from'./w-tut.js?v=1798338937';
+import{Fish}from'./w-fish.js?v=1798338937';
+import{Town}from'./w-town.js?v=1798338937';
+import{Dash}from'./w-dash.js?v=1798338937';
+import{Street}from'./w-street.js?v=1798338937';
+import{Ride}from'./w-ride.js?v=1798338937';
+import{Board}from'./w-board.js?v=1798338937';
+import{Cricket,Both}from'./w-cricket.js?v=1798338937';
+import{Run}from'./w-run.js?v=1798338937';
+import{Bench}from'./w-bench.js?v=1798338937';
+import{Reel}from'./w-reel.js?v=1798338937';
+import{Names}from'./w-names.js?v=1798338937';
+import{Goals}from'./w-goals.js?v=1798338937';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798338937';
+import{Matches}from'./w-match.js?v=1798338937';
+import{GAMES}from'./w-rules.js?v=1798338937';
+import{Buses}from'./t50-bus.js?v=1798338937';
 const LINK='https://thalasserivaa.in/';
 const TX={ml:{title:'',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'Start Game',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
   goal:'ഏതെങ്കിലും മേശയിൽ ഇരുന്ന് കളിക്കൂ',nav:['കളിക്കാം','മീൻ പിടിക്കാം','ഭക്ഷണം','കൂട്ടുകാർ'],rentN:'വാടക വണ്ടി',sit:'ഇരുന്ന് കളിക്കാം',join:n=>`${n}-നോട് കളിക്കാം`,busy:'ഇവിടെ കളി നടക്കുന്നു',h:'എന്ത് കളിക്കണം?',at:n=>`${n}`,who:'ആരോട് കളിക്കണം?',pc:n=>`${n} (computer)`,lv:['എളുപ്പം','ഇടത്തരം','കഠിനം'],winS:'ജയിച്ചാൽ കിട്ടുന്ന പൈസ',frB:'വിളിക്കൂ',anyB:'ഇരിക്കാം',fr:'കൂട്ടുകാരനോട്',frP:'Online ഉള്ളവരെ, അല്ലെങ്കിൽ link അയക്കാം',any:'പുതിയ ഒരാളോട്',anyP:'ആരെങ്കിലും വരുന്നത് വരെ കാത്തിരിക്കാം',g:{ludo:['Mini Ludo','രണ്ട് കരു നടുക്ക് എത്തിക്കൂ. 4 മിനിറ്റ്'],snake:['പാമ്പും കോണിയും','ആദ്യം 100-ൽ എത്തിയാൽ ജയം. 4 മിനിറ്റ്'],cricket:['Cricket','6 പന്ത് വീതം. കൂടുതൽ റൺസ് എടുത്താൽ ജയം']},win:n=>`ജയിച്ചാൽ ₹${n}`,
