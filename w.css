@@ -288,3 +288,18 @@ html body.match #wmic{top:calc(max(12px,env(safe-area-inset-top)) + 58px)!import
 @media (orientation:portrait){html body:has(#sub #wmic:not([hidden])) #wrl{top:calc(max(12px,env(safe-area-inset-top)) + 58px)}html body:has(#sub #wmic:not([hidden])) #wch{top:calc(max(12px,env(safe-area-inset-top)) + 112px)}html body:has(#sub #wmic:not([hidden])) #wct{top:calc(max(12px,env(safe-area-inset-top)) + 109px)}html body:has(#sub #wmic:not([hidden])) #wnr#wnr{top:calc(max(12px,env(safe-area-inset-top)) + 304px)}}
 body:has(#say:not([hidden])) #wnr{visibility:hidden}
 @media (orientation:landscape){.tw #wnav.lb{gap:48px!important}.tw #wnav.lb button{position:relative;padding:0!important}.tw #wnav.lb span{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;font-size:14.500px;color:#fff;background:var(--gl);border-radius:12px;padding:6px 9px 3px}}
+
+/* the same quiet look for the opening, the title, the games and the cards */
+#pv .br{position:absolute;z-index:4;left:max(18px,calc(env(safe-area-inset-left) + 10px));right:max(140px,calc(env(safe-area-inset-right) + 132px));top:max(32px,calc(env(safe-area-inset-top) + 20px));display:flex;gap:5px;max-width:520px}#pv .br span{flex:1;height:3px;border-radius:2px;background:#ffffff45;overflow:hidden}#pv .br i{display:block;height:100%;background:#fece03;transform:scaleX(0);transform-origin:0 0}.tw #title.lgo #pv .br,.tw #title.ot #pv .br{display:none}
+#pv .sk{border-radius:23px;min-height:46px;padding:14px 20px 9px;background:#0c1013a8;box-shadow:inset 0 0 0 1px #ffffff2b}
+.tw #title #lang{border-radius:23px;min-height:46px;padding:8px 19px 4px;background:#0c1013a8;box-shadow:inset 0 0 0 1px #ffffff2b}
+.tw #title #nm,.tw #title #nd{border-radius:28px;padding:7px 18px 0 21px;background:#0c1013b8;box-shadow:inset 0 0 0 1px #ffffff40}.tw #title #play{border-radius:32px;box-shadow:0 8px 30px #fece0338}.tw #title #avb{border-radius:32px;padding:8px 21px 4px;background:#0c1013b8;box-shadow:inset 0 0 0 1px #ffffff40}.tw :is(#gp,#gs,#gg){border-radius:26px!important}
+.tw #title #cr{opacity:.42;font-size:10.500px!important}
+@media (orientation:landscape) and (max-height:560px){.tw #title:not([hidden]){background:linear-gradient(90deg,#07090b8c,#07090b4d 45%,#07090bb8 72%)!important}}
+:is(#wck,#wm) .qx{width:46px!important;height:46px!important;border-radius:50%!important;background:#0c1013a8!important;box-shadow:inset 0 0 0 1px #ffffff26;color:#fff}
+#wck .tm{border-radius:20px;padding:6px 14px 5px 16px;background:#0c1013b8;box-shadow:inset 0 0 0 1px #ffffff1f}#wck .tm.on{box-shadow:0 0 0 2px #fece03}#wck .ln_{border-radius:22px!important}#wck .wb .go{border-radius:32px!important;box-shadow:0 8px 26px #0006}#wck .bb button{border-radius:22px!important}
+#wm .p{border-radius:20px;padding:8px 16px 6px 10px;background:#0c1013b8}#wm .ln{border-radius:22px;background:#0c1013c4}#wm .rl{border-radius:26px;box-shadow:0 8px 26px #0006}#wm .sy button{border-radius:22px;background:#0c1013a8}
+@media (orientation:portrait){#wck .ln_{max-width:calc(100vw - 88px)!important;left:12px!important;right:auto!important;transform:none!important;box-sizing:border-box}#wm .pz,#wm .pr_{right:70px}}
+.tw #say{border-radius:18px!important;background:#0c1013cc!important;box-shadow:inset 0 0 0 1px #ffffff1f}
+.tw #t5v .t5p{border-radius:22px!important}.tw #t5v .t5p :is(.t5o button,.go,.lk){border-radius:26px}.tw #t5v .t5x{border-radius:50%!important}.wpl .pc{border-radius:14px}.gm button{border-radius:16px}
+@media (orientation:portrait){#wck .ln_{white-space:normal;font-size:17px}#wck .tm{gap:9px}#wck .tm i{width:16px;height:16px;font:800 11px/18px Anek,sans-serif}#wck .tm span{gap:3px}}
