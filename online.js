@@ -18,6 +18,7 @@ const store={collection:c=>({orderBy:(k)=>({limit:n=>({get:async()=>{const s=awa
  doc:p=>({get:async()=>{const s=await F.get(F.ref(db,p));return{exists:s.exists(),data:()=>plain(s.val())}},set:v=>F.set(F.ref(db,p),v)})};
 let peers={},onP=null,raw='',sent=0,wait=null,last=null;
 const push=()=>{onP?.({peers:Object.keys(peers).filter(id=>!blocked.has(id)&&id!==me.uid).map(id=>({kind:'viewer',sameTab:false,peer:id,presence:{g:peers[id]}}))})};
+window.tlyPeers=()=>Object.keys(peers).filter(id=>id!==me?.uid&&!blocked.has(id)&&peers[id]?.w>=1e9).map(id=>({id,w:peers[id].w,n:peers[id].n}));
 const write=()=>{wait=null;sent=performance.now();if(last)F.set(F.ref(db,'rooms/main/'+me.uid),{...last,m:mic.on?1:0,t:F.serverTimestamp()}).catch(()=>{})};
 // the same account on a second phone: both write to one place and neither can see the other
 const trail=[];let odd=0,said=false;const tk=g=>`${g.x},${g.z},${g.r},${g.w}`;function twin(v){if(!v||!last||said||!trail.length)return;if(trail.includes(tk(v))){odd=Math.max(0,odd-1);return}if(++odd>5){said=true;window.tlyTwin?.()}}
