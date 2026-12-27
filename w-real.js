@@ -1,14 +1,14 @@
 // The town of Thalassery World made more real: tarred roads with their wear, painted walls, glass in the windows,
 // forest on the hills. Only shading: nothing here adds a single triangle.
 import*as THREE from'three';
-const HW=[3.7,3.5,3.2,3.2,3,3.3,3.2,3.2,3,3.2,3.7];
+const HW=[3.7,3.5,3.2,3.2,3,3.3,3.2,3.2,3,3.2,3.7,3.7,2.9,3.7,3.2,2.6,3.2,3,3.2];
 const one=new THREE.DataTexture(new Uint8Array([255,0,0,0]),1,1);one.needsUpdate=true;const uRd={value:one};
 // for every spot of the town: how far across the road (left or right of its middle), how far along, how near another road is, and its half width
 export function roads(W){const S=1,w=W.w*W.gs*S|0,h=W.h*W.gs*S|0,D=new Float32Array(w*h*4).fill(0),B=new Float32Array(w*h).fill(99),B2=new Float32Array(w*h).fill(99),wi=new Uint8Array(w*h).fill(255);
  const pass=second=>W.roads.forEach((L,ri)=>{let s0=ri*137;for(let k=1;k<L.length;k++){const[ax,ay]=L[k-1],[bx,by]=L[k],dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy),R=second?22:9,i0=Math.max(0,((Math.min(ax,bx)-R-W.gx0)*S)|0),i1=Math.min(w-1,((Math.max(ax,bx)+R-W.gx0)*S)|0),j0=Math.max(0,((Math.min(ay,by)-R-W.gy0)*S)|0),j1=Math.min(h-1,((Math.max(ay,by)+R-W.gy0)*S)|0);
    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=W.gx0+(i+.5)/S-ax,y=W.gy0+(j+.5)/S-ay,t0=(x*dx+y*dy)/(l*l),t=Math.min(1,Math.max(0,t0)),d=Math.hypot(x-t*dx,y-t*dy),o=j*w+i;if(!second){if(d<B[o]){B[o]=d;wi[o]=ri;const q=(x*dy-y*dx)/l,o4=o*4;D[o4]=Math.sign(q||1)*d;D[o4+1]=s0+t*l;D[o4+3]=HW[ri]??3.2}}else if(wi[o]!==ri&&d<B2[o]&&wi[o]<255)B2[o]=d}s0+=l}});pass(false);pass(true);
  // no paint where the railway runs
- {const[a,b]=W.rail,l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/l,v=(b[1]-a[1])/l;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const o=j*w+i;if(B[o]>9)continue;const d=(W.gx0+(i+.5)/S-a[0])*v-(W.gy0+(j+.5)/S-a[1])*u;if(Math.abs(d)<9)B2[o]=0}}
+ for(const[a,b]of[W.rail,...(W.rail2||[]).slice(1).map((q,i)=>[W.rail2[i],q])]){const l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/l,v=(b[1]-a[1])/l;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const o=j*w+i;if(B[o]>9)continue;const f_=(W.gx0+(i+.5)/S-a[0])*u+(W.gy0+(j+.5)/S-a[1])*v;if(f_<-9||f_>l+9)continue;const d=(W.gx0+(i+.5)/S-a[0])*v-(W.gy0+(j+.5)/S-a[1])*u;if(Math.abs(d)<9)B2[o]=0}}
  const H=new Uint16Array(w*h*4),f=THREE.DataUtils.toHalfFloat;for(let o=0;o<w*h;o++){const k=o*4;H[k]=f(B[o]>98?90:D[k]);H[k+1]=f(D[k+1]);H[k+2]=f(Math.min(30,B2[o]));H[k+3]=f(D[k+3])}
  const t=new THREE.DataTexture(H,w,h,THREE.RGBAFormat,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;uRd.value=t}
 const rp=(s,a,b)=>{if(!s.includes(a))console.warn('w-real: lost',a.slice(0,50));return s.replace(a,()=>b)};

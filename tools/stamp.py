@@ -21,7 +21,7 @@ for f in('index.html','world/index.html','50/index.html'):
     if not f.startswith('50'):
         t=re.sub(r'<!--fast-->.*?<!--/fast-->','',t,flags=re.S);t=re.sub(r'<script type="importmap">.*?</script>\n?','',t,flags=re.S)
         h=IM+'<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/anek-ml.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/anek-la.woff2">'
-        h+='<script>'+('window.TLV=1;' if os.path.exists('sound/vaa.mp3') else '')+"""(()=>{const L=matchMedia('(pointer:coarse)').matches||/lite/.test(location.hash),f=(u,a)=>{const l=document.createElement('link');l.rel='preload';l.as=a;if(a==='fetch')l.crossOrigin='anonymous';l.href=u;document.head.append(l)};if(typeof DecompressionStream!=='undefined')for(const n of['models','props','folk_men'])f('./slim/'+(L?'low_':'')+n+'.bin','fetch');f('./world.json','fetch');if(L)f('./wpacks/w_core.json','fetch')})()</script>"""
+        h+='<script>'+('window.TLV=1;' if os.path.exists('sound/vaa.mp3') else '')+"""(()=>{const L=matchMedia('(pointer:coarse)').matches||/lite/.test(location.hash),f=(u,a)=>{const l=document.createElement('link');l.rel='preload';l.as=a;if(a==='fetch')l.crossOrigin='anonymous';l.href=u;document.head.append(l)};if(typeof DecompressionStream!=='undefined')for(const n of['models','props','folk_men'])f('./slim/'+(L?'low_':'')+n+'.bin','fetch');f('./world2.json','fetch');if(L)f('./wpacks/w_core.json','fetch')})()</script>"""
         h+=''.join(f'<link rel="modulepreload" href="./{q}{"?v="+B if "/" not in q else ""}">' for q in D)+'<style>html,body{background:#060504!important}</style>'
         t=t.replace('</title>','</title><!--fast-->'+h+'<!--/fast-->',1)
         if 'serviceWorker' not in t:

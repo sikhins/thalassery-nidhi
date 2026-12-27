@@ -1,6 +1,6 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798364769';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798365218';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={
@@ -14,7 +14,11 @@ export const PLACE={
  liberty:{ml:'ചിറക്കര',en:'Chirakkara',p:'സിനിമാ തിയേറ്ററിനരികെ',q:'Beside the cinema',at:[[91,312.5,0],[101,307,0]],stand:[96,305]},
  theeram:{ml:'കടൽത്തീരം',en:'Seaside walk',p:'തിരമാല നോക്കി',q:'Watching the waves',at:[],stand:[-39,206]},
  kulam:{ml:'തിരുവങ്ങാട് ചിറ',en:'Temple pond',p:'ചിറയ്ക്കരികെ',q:'By the pond',at:[],stand:[166,396]},
- palli:{ml:'സൈദാർ പള്ളി',en:'Saidar Palli',p:'പള്ളിക്ക് താഴെ കടലോരം',q:'The shore below the mosque',at:[[-49,424,-1.57],[-50,436,-1.57]],stand:[-44,428]}};
+ palli:{ml:'സൈദാർ പള്ളി',en:'Saidar Palli',p:'പള്ളിക്ക് താഴെ കടലോരം',q:'The shore below the mosque',at:[[-49,424,-1.57],[-50,436,-1.57]],stand:[-44,428]},
+ // the newer parts of the town: keep them at the end, a table is known by its number
+ gund:{ml:'ഗുണ്ടർട്ട് ബംഗ്ലാവ്',en:'Gundert Bungalow',p:'പഴയ ബംഗ്ലാവിന്റെ മുറ്റത്ത്',q:'On the lawn of the old bungalow',at:[[118,-352,0]],stand:[112,-354]},
+ manj:{ml:'മഞ്ഞോടി',en:'Manjodi',p:'കവലയിലെ മരത്തണലിൽ',q:'By the junction',at:[[186,540,.4]],stand:[192,536]},
+ tgate:{ml:'ടെമ്പിൾ ഗേറ്റ്',en:'Temple Gate',p:'അമ്പലമുറ്റത്തിന് പുറത്ത്',q:'Outside the temple yard',at:[[15,606,0]],stand:[11,611]}};
 // who sits there: name, looks
 export const LOCALS=[['ബഷീർക്ക','Basheer','mo1120'],['രാഘവേട്ടൻ','Raghavan','mo0107'],['ജാനകിയമ്മ','Janaki','fo1213'],['നസീർ','Naseer','my2034'],['ദാസേട്ടൻ','Dasan','mo3245'],['സുമ','Suma','fy2131'],['കുഞ്ഞിരാമേട്ടൻ','Kunjiraman','mo0221'],['റിയാസ്','Riyas','my1236'],['അബ്ദുള്ളക്ക','Abdulla','mo2114'],['ഷാജി','Shaji','my4123'],['രമണി','Ramani','fo2101'],['സലീം','Salim','my5035'],['ഗോപാലേട്ടൻ','Gopalan','mo6102'],['ഫാത്തിമ','Fathima','fy0135'],['വിനോദ്','Vinod','my6247'],['കദീജുമ്മ','Khadeeja','fo1148'],['ശ്രീജ','Sreeja','fy1123'],['മൂസക്ക','Moosa','mo2213'],['ബിജു','Biju','my3044'],['അനിത','Anitha','fy0224'],['ഹംസക്ക','Hamza','mo5110'],['രാജേഷ്','Rajesh','my0148'],['ലക്ഷ്മി','Lakshmi','fy2106'],['ജോസ്','Jose','my5241']];
 export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.TextureLoader(),tex=(f,a,b,srgb=1)=>{const t=TL.load('./tex/'+f);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(a,b);t.anisotropy=8;return t};

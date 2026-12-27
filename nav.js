@@ -1,6 +1,6 @@
 // Finding the way on foot: a grid over the whole town that knows walls, gates, steps and the sea.
 export function Nav(c){
- const{hgt,ground,push}=c,X0=-166,Z0=-196,NX=496,NZ=676,N=NX*NZ,H=new Float32Array(N).fill(NaN),B=new Uint8Array(N),road=new Uint8Array(N),up=new Uint8Array(N),g=new Float32Array(N),from=new Int32Array(N),mark=new Uint32Array(N),shut=new Uint32Array(N);let run=0;
+ const{hgt,ground,push}=c,X0=-166,Z0=self.TLW?-396:-196,NX=496,NZ=self.TLW?1084:676,N=NX*NZ,H=new Float32Array(N).fill(NaN),B=new Uint8Array(N),road=new Uint8Array(N),up=new Uint8Array(N),g=new Float32Array(N),from=new Int32Array(N),mark=new Uint32Array(N),shut=new Uint32Array(N);let run=0;
  const id=(x,z)=>{const i=Math.floor(x-X0),j=Math.floor(z-Z0);return i<0||j<0||i>=NX||j>=NZ?-1:j*NX+i},px=k=>X0+k%NX+.5,pz=k=>Z0+(k/NX|0)+.5,q={x:0,y:0,z:0};
  function look(k){if(B[k])return;const x=px(k),z=pz(k),h=hgt(x,z),y=ground(x,z,x<-47?Math.max(3.5,h+.7):Math.abs(x)<9&&z>28.9&&z<31?8.6:Math.abs(x)<1.5&&z>25&&z<33?8.6:h+.7);H[k]=y;up[k]=y>h+.06&&!(Math.abs(x)<9&&z>24&&z<31)&&x>-58?1:0;q.x=x;q.z=z;q.y=y;const w=c.bad?.(q);push(q,.42);B[k]=w||y<-.3||Math.hypot(q.x-x,q.z-z)>.06?2:1}
  const free=k=>{look(k);return B[k]===1};

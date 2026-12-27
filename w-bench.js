@@ -1,11 +1,13 @@
 // Benches: on the sea walk by the pier and at eight more places. Sit down, drink a tea, call a friend to sit with you (w-sit.js).
-import{icon}from'./icons.js?v=1798364769';
+import{icon}from'./icons.js?v=1798365218';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(Boolean));return e};
 const TX={ml:{sit:'ഇവിടെ ഇരിക്കാം',up:'എഴുന്നേൽക്കാം',food:'ഭക്ഷണം, ചായ',come:'Bench-ൽ ഇരുന്ന് കടൽ നോക്കി കഴിക്കാം.',come2:'Bench-ൽ ഇരുന്ന് കഴിക്കാം.',n2:'Bench',call:'കൂട്ടുകാരെ വിളിക്കാം',nice2:'ആഹാ! ചൂടു ചായ.',cam:'Camera',n:'കടലിനരികെയുള്ള bench',full:'എല്ലാ bench-ലും ആളുണ്ട്. കുറച്ചു കഴിഞ്ഞ് നോക്കൂ.',nice:'ആഹാ! കടൽക്കാറ്റും ചൂടു ചായയും.'},en:{sit:'Sit here',up:'Stand up',food:'Food and tea',come:'Sit on a bench and eat looking at the sea.',come2:'Sit on a bench and eat.',n2:'A bench',call:'Call friends',nice2:'Hot tea!',cam:'Camera',n:'A bench by the sea',full:'Every bench is taken. Look again in a while.',nice:'Sea breeze and hot tea!'}};
 // each place has its benches: [x, z, which way it looks, height of the seat]. The first of the pier are the new wooden ones near the wall; the low stone ones by the lamps can be sat on too
 const W=-Math.PI/2,N=Math.PI,w_=(L,h=.455)=>L.map(([x,z,a])=>[x,z,a,h]);
 export const BENCH={kadal:[...w_([103.5,108.6,123.5,130.6,137.8,145,152.2,159.4].map(z=>[-52.75,z,W])),...w_([106.7,120.9,128.1,135.2,142.3].map(z=>[-49.55,z,W]),.50)],
- bus:w_([[179.2,214.2,1.02],[181.6,230.6,2.2]]),park:w_([[98,-174.1,0],[98.6,-167,N]]),kotta:w_([[-3.8,50.5,N-.25],[7.6,50.5,N+.25]]),stadium:w_([[65.4,-97,W],[65.4,-92.6,W]]),palli:w_([[-52.4,421.5,W],[-52.4,431,W]]),kulam:w_([[172.4,402.2,0],[176.4,402.2,0]]),theeram:w_([[-52.75,201.4,W],[-52.75,208.6,W]]),paris:w_([[92.4,87,N],[98.6,87,N]])};
+ bus:w_([[179.2,214.2,1.02],[181.6,230.6,2.2]]),park:w_([[116.53,-161.04,0.785],[98,-174.1,0],[98.6,-167,N]]),kotta:w_([[-3.8,50.5,N-.25],[7.6,50.5,N+.25]]),stadium:w_([[61.76,-74.43,0.785],[65.4,-97,W],[65.4,-92.6,W]]),palli:w_([[-52.4,421.5,W],[-52.4,431,W]]),kulam:w_([[158.93,407.15,4.712],[172.4,402.2,0],[176.4,402.2,0]]),theeram:w_([[-52.75,201.4,W],[-52.75,208.6,W]]),paris:w_([[92.4,87,N],[98.6,87,N]]),
+ // one beside each of the other tea stalls
+ station:w_([[244.64,164.33,3.142]]),liberty:w_([[108.64,302.67,3.927]]),bazaar:w_([[29.07,143.15,1.571]]),town:w_([[74.85,211.07,0]]),strd:w_([[152.85,157.07,0.785]]),south:w_([[-29.07,311.15,4.712]]),mall:w_([[57,380,1.571]]),manj:w_([[205.07,552.45,1.571]]),kodu:w_([[153.25,-264,1.571]]),tgate:w_([[16.34,589.51,3.142]]),gund:w_([[121.75,-356.79,3.142]]),logan:w_([[119.46,191.45,4.712]]),jubi:w_([[144.04,275.8,1.571]]),mg:w_([[41.64,-30.13,0.785]])};
 const SEA=new Set(['kadal','palli','theeram']);
 export function Bench(c,H){const{THREE,scene,G,pl,V,hgt,ground,LOW}=c,X=()=>TX[c.lang()==='en'?'en':'ml'],S=H.S,B=c.body,seats=[],made={};let on=null,geo=null,ate=false,tea=null,shot=0,sT=0,bT=0;
  for(const k in BENCH)BENCH[k].forEach(([x,z,a,h],b)=>{for(const d of[.37,-.37])seats.push({x:x-Math.cos(a)*d,z:z+Math.sin(a)*d,a,h,w:h<.48,k,b})});
@@ -31,7 +33,7 @@ export function Bench(c,H){const{THREE,scene,G,pl,V,hgt,ground,LOW}=c,X=()=>TX[c
  // what was bought at the stall: a glass is sipped slowly, a plate is eaten, both on the bench
  function serve([n,p,f_]){if(!on)return;if(H.eat.isTea(n)){order(n,p,f_);return}if(tea)endTea();H.eat.eat(n,p,f_,true);shot=1;sT=0;draw()}
  // from the stall by the pier: walk to the nearest free bench, sit down facing the sea, and there it is
- function take(it){if(on){serve(it);return true}const L=free().sort((a,b)=>D(a,pl.p)-D(b,pl.p)+(a.w?0:14)-(b.w?0:14))[0];if(!L||D(L,pl.p)>45)return false;const sea=SEA.has(L.k);c.say(sea?X().come:X().come2,null,3000);H.way({...front(L),n:sea?X().n:X().n2,then:()=>{const q=!taken(L)&&D(L,pl.p)<4.5?L:near()?.[1];if(q&&D(q,pl.p)<4.5){sit(q);setTimeout(()=>serve(it),650)}}});return true}
+ function take(it){if(on){serve(it);return true}const L=free().sort((a,b)=>D(a,pl.p)-D(b,pl.p)+(a.w?0:14)-(b.w?0:14))[0];if(!L||D(L,pl.p)>(SEA.has(L.k)?45:24))return false;const sea=SEA.has(L.k);c.say(sea?X().come:X().come2,null,3000);H.way({...front(L),n:sea?X().n:X().n2,then:()=>{const q=!taken(L)&&D(L,pl.p)<4.5?L:near()?.[1];if(q&&D(q,pl.p)<4.5){sit(q);setTimeout(()=>serve(it),650)}}});return true}
  const front=q=>({x:q.x+Math.sin(q.a)*.62,z:q.z+Math.cos(q.a)*.62});
  // a seat for two: the bench with the most room; then the walk to it. Whoever comes second takes the seat beside
  const room=k=>seats.filter(q=>q.k===k&&!taken(q)).length,pick=k=>BENCH[k].map((q,b)=>[seats.filter(s=>s.k===k&&s.b===b&&!taken(s)).length*2+(q[3]<.48?1:0),b]).sort((a,b)=>b[0]-a[0])[0][1];
@@ -43,7 +45,7 @@ export function Bench(c,H){const{THREE,scene,G,pl,V,hgt,ground,LOW}=c,X=()=>TX[c
  function pose(P,q,dt,sip,look=0){const YAW=q.a??W;f.set(Math.sin(YAW),0,Math.cos(YAW));r.set(-Math.cos(YAW),0,Math.sin(YAW));c.pose(P,0,dt);w1.set(q.x-.03,yOf(q)+(q.h||.455)-.53,q.z);B.sit(P,w1,YAW,'bench');P.g.updateMatrixWorld(true);
   if(sip!=null){const chest=B.at(P,'Spine2',V(0,0,0)),lip=B.at(P,'Bip01_MBottomLip',V(0,0,0)),C=5.4,n=Math.floor(sip/C),k=(sip%C)/C,s=ez((k-.42)/.19)*(1-ez((k-.76)/.20)),tl=s*(.42+.055*n),rest=off(chest,.29,.13,-.17+Math.sin(sip*1.6)*.003),c0=B.drink(P,f,r,rest,s,tl);return[c0,tl,Math.min(1,(n+ez((k-.6)/.2))/8)]}}
  const cups=new Map();
- return{seats,sit,up,order,take,serve,room,pick,goTo,has:(k,b)=>!!BENCH[k]?.[b],keys:Object.keys(BENCH),get on(){return on},
+ return{seats,sit,up,order,take,serve,room,pick,goTo,has:(k,b)=>!!BENCH[k]?.[b],keys:Object.keys(BENCH).filter(k=>H.known?.(k)??true),get on(){return on},
   go(){const L=free().filter(q=>q.w&&SEA.has(q.k)).sort((a,b)=>D(a,pl.p)-D(b,pl.p))[0];if(!L){c.say(X().full,null,3600);return}H.way({...front(L),n:X().n,then:()=>{const q=near();if(q&&q[0]<2.5)sit(q[1])}})},
   find(){if(on||G.auto||G.bus||G.ride)return null;const q=near();return q&&q[0]<1.6?{l:X().sit,f:()=>sit(q[1])}:null},
   tick(dt){if((bT-=dt)<0){bT=.5;for(const k in BENCH){const L=BENCH[k],q=L[L.length>4?4:0],d=Math.hypot(pl.p.x-q[0],pl.p.z-q[1]);if(!made[k]&&d<(LOW?90:160)){made[k]=build(k);break}if(made[k])made[k].visible=Math.hypot(c.cam.position.x-q[0],c.cam.position.z-q[1])<(LOW?120:230)}}if(!on)return;if(G.auto||G.bus||G.mode!=='play'){up();return}on.t+=dt;S.hp=Math.min(100,S.hp+dt*(S.hp<70?.30:.06));if((sT+=dt)>14){sT=0;shot=(shot+1)%3}

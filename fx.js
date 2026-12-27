@@ -99,13 +99,13 @@ export function Cinema(THREE,{R,scene,cam,sun,uS,uLp,uT,wave,sky,SKY,SKYT,NLP,Pa
  void main(){vec4 c=textureLod(tC,u,0.);float d=raw(u),z=-vpos(u,d).z;float a=0.,wa=0.;vec4 f=vec4(0.),x=vec4(0.);float wx=0.;for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++){vec2 q_=u+(vec2(float(i),float(j))-.5)*hx;float dz=abs(-vpos(q_,raw(q_)).z-z),w=exp(-dz*7./(.25+z*.10))+1e-4;a+=textureLod(tA,q_,0.).r*w;f+=textureLod(tF,q_,0.)*w;wa+=w;}
   for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){vec4 s=textureLod(tX,u+vec2(float(i),float(j))*hx*.8,0.);x+=vec4(s.rgb*s.a,s.a);wx+=1.;}a/=wa;f/=wa;x/=wx;if(x.a>.001)x.rgb/=x.a;
   vec3 w=(iV*vec4(vpos(u,d),1.)).xyz;a=mix(1.,a,ao*smoothstep(-.25,.10,w.y));float l=dot(c.rgb,vec3(.3,.59,.11));a=mix(a,1.,smoothstep(.5,2.4,l)*.55);
-  vec3 k=c.rgb*mix(vec3(a),vec3(1.),.0);k=mix(k,k*vec3(1.05,1.,.97),(1.-a)*.5);k=mix(k,x.rgb,clamp(x.a,0.,.9));k=k*f.a+f.rgb;gl_FragColor=vec4(k,1.);}`);
+  vec3 k=c.rgb*mix(vec3(a),vec3(1.),.0);k=mix(k,k*vec3(1.05,1.,.97),(1.-a)*.5);k=mix(k,x.rgb,clamp(x.a,0.,.9));k=k*f.a+f.rgb;if(any(isnan(k))||any(isinf(k)))k=vec3(.02);gl_FragColor=vec4(k,1.);}`);
  // ---- half a turn of the shutter: the world smears when the camera moves, whoever is followed stays sharp
  const mB=mat(`uniform sampler2D tC;uniform mat4 prev;uniform float shut,near;uniform vec4 body;
  vec2 vel(vec2 q_){float d=raw(q_);vec3 p=vpos(q_,d);if(-p.z<near)return vec2(0.);vec3 w=(iV*vec4(p,1.)).xyz;vec4 c=prev*vec4(w,1.);vec2 v=(q_-(c.xy/c.w*.5+.5))*shut;float m=length((w-body.xyz)*vec3(1.,.55,1.));return v*smoothstep(body.w,body.w*1.35,m);}
  void main(){vec2 v=vel(u);float l=length(v);if(l>.030)v*=.030/l;if(l<.0006){gl_FragColor=textureLod(tC,u,0.);return;}vec3 c=vec3(0.);float n=0.,j=fxI(gl_FragCoord.xy)-.5;for(int i=0;i<9;i++){vec2 q_=u+v*((float(i)+j)/8.-.5);vec2 k=vel(q_);float w=i==4?1.:smoothstep(.0,.6,length(k)/max(l,1e-5));c+=min(textureLod(tC,q_,0.).rgb,vec3(20.))*w;n+=w;}gl_FragColor=vec4(c/n,1.);}`);
  const quad=new Quad(null),pv=new M4,cv=new M4;let first=true,lt=0;const pass=(m,t)=>{quad.material=m;R.setRenderTarget(t);quad.render(R)};
- class P_ extends Pass{constructor(){super();this.needsSwap=false;this.on={ao:true,air:true,ssr:true,blur:true};this.body=u.body.value;this.u=u}
+ class P_ extends Pass{constructor(){super();this.needsSwap=false;this.on={ao:true,air:true,ssr:true,blur:true};this.body=u.body.value;this.u=u;this.RT={S,A,F,X}}
   setSize(w,h){S.setSize(w,h);const a=Math.max(1,w>>1),b=Math.max(1,h>>1);A.setSize(a,b);F.setSize(a,b);X.setSize(a,b);u.px.value.set(1/w,1/h);u.hx.value.set(1/a,1/b)}
   cut(){first=true}
   render(R,write,read){const ac=R.autoClear;R.autoClear=true;R.setRenderTarget(S);R.clear();R.render(scene,cam);R.autoClear=false;
