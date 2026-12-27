@@ -5,7 +5,7 @@ import{PLACES}from './t50-data.js?v=1798329011';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e},P2=n=>String(n).padStart(2,'0');
 // places of the stops: the nearest road point to each is used
 export const STOPS=[[48,55.4],[35.5,144],[48,-35],[124.4,102.6],[-3.7,219.8],[114.5,192.5],[97.8,-105.1],[56.6,279.8],[-33.7,298.1],[148.9,274.3],[63.5,365.8],[165.3,361.4]];
-export const FARE=5,SN=[['കോട്ട','Fort'],['ബസാർ','Bazaar'],['പള്ളി, സ്റ്റേഡിയം','Church, Stadium'],['പാരിസ് ഹോട്ടൽ','Paris Hotel'],['കടൽത്തീരം','Seaside'],['ടൗൺ','Town centre'],['സീ വ്യൂ പാർക്ക്','Sea View Park'],['ഡൗൺ ടൗൺ മാൾ റോഡ്','Mall Road'],['തെക്കൻ തീരം','South shore'],['ലിബർട്ടി','Liberty'],['തെക്കേ ടൗൺ','South town'],['തിരുവങ്ങാട് ക്ഷേത്രം','Thiruvangad temple']];
+export const FARE=5,SN=[['കോട്ട','Fort'],['ബസാർ','Bazaar'],['പള്ളി, സ്റ്റേഡിയം','Church, Stadium'],['പഴയ ബസ് സ്റ്റാൻഡ്','Old Bus Stand'],['കടൽത്തീരം','Seaside'],['ടൗൺ','Town centre'],['സീ വ്യൂ പാർക്ക്','Sea View Park'],['ഡൗൺ ടൗൺ മാൾ റോഡ്','Mall Road'],['തെക്കൻ തീരം','South shore'],['ചിറക്കര','Chirakkara'],['തെക്കേ ടൗൺ','South town'],['തിരുവങ്ങാട് ക്ഷേത്രം','Thiruvangad temple']];
 const limited=()=>false;
 export const ist=(ms,sec=true)=>{const d=new Date(ms+198e5),h=d.getUTCHours();return`${h%12||12}:${P2(d.getUTCMinutes())}${sec?':'+P2(d.getUTCSeconds()):''}`};
 import{FARE as FARE_}from './t50-land.js?v=1798329011';

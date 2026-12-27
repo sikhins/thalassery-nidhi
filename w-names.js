@@ -17,7 +17,7 @@ export const ROADS=[
  R('പാണ്ടികശാല തെരുവ്','Pandikasala Street',[-40,-95],[44,-95])];
 export function roadAt(x,z,max=1e9){let b=null,m=max;for(const r of ROADS)for(let i=1;i<r.P.length;i++){const[a,c]=r.P[i-1],[e,f]=r.P[i],ux=e-a,uz=f-c,t=Math.max(0,Math.min(1,((x-a)*ux+(z-c)*uz)/(ux*ux+uz*uz))),d=Math.hypot(x-a-ux*t,z-c-uz*t);if(d<m){m=d;b=r}}return b&&{r:b,d:m}}
 // places that are not shops keep their board as it is
-const NOT=/^(.|തലശ്ശേരി.*|THALASSERY|DOWN TOWN MALL|SEA VIEW PARK|സീ വ്യൂ പാർക്ക്|ഓവർബറീസ് ഫോളി|പഴയ ബസ് സ്റ്റാൻഡ്|ലോഗൻസ് റോഡ്|ഇന്ന് മുതൽ|സിനിമ|ഫുഡ് കോർട്ട്|ഫാഷൻ|സൂപ്പർമാർക്കറ്റ്|ഡൗൺ ടൗൺ മാൾ|സൈദാർ പള്ളി|തിരുവങ്ങാട് ക്ഷേത്രം)$/u,OWN=/^(പാരിസ്|ലിബർട്ടി|കയർ|പാണ്ടികശാല)/u,
+const NOT=/^(.|തലശ്ശേരി.*|THALASSERY|DOWN TOWN MALL|SEA VIEW PARK|സീ വ്യൂ പാർക്ക്|ഓവർബറീസ് ഫോളി|പഴയ ബസ് സ്റ്റാൻഡ്|പുതിയ ബസ് സ്റ്റാൻഡ്|ലോഗൻസ് റോഡ്|ഇന്ന് മുതൽ|സിനിമ|ഫുഡ് കോർട്ട്|ഫാഷൻ|സൂപ്പർമാർക്കറ്റ്|ഡൗൺ ടൗൺ മാൾ|സൈദാർ പള്ളി|തിരുവങ്ങാട് ക്ഷേത്രം)$/u,OWN=/^(ബിരിയാണി മുക്ക്|ടൗൺ ലോഡ്ജ്|കയർ|പാണ്ടികശാല)/u,
  PRE=['മലബാർ','തലശ്ശേരി','കടലോരം','നാരങ്ങാപ്പുറം','പിലാക്കൂൽ','ചാലിൽ','ധർമ്മടം','കോട്ട','തിരുവങ്ങാട്','കൊടുവള്ളി','മഞ്ഞോടി','പാലിശ്ശേരി'];
 // a shop: its name with something of the town in it, and below it the street and the town
 export function shop(s,x,z){if(NOT.test(s))return null;const q=roadAt(x,z);return[OWN.test(s)?s:PRE[Math.abs(Math.round(x*3.1+z*7.7))%PRE.length]+' '+s,(q.d<60?q.r.ml+', ':'')+'തലശ്ശേരി']}
