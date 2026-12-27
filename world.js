@@ -1,26 +1,26 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798352583';
-import{Tut}from'./w-tut.js?v=1798352583';
-import{Fish}from'./w-fish.js?v=1798352583';
-import{Town}from'./w-town.js?v=1798352583';
-import{Dash}from'./w-dash.js?v=1798352583';
-import{Street}from'./w-street.js?v=1798352583';
-import{Ride}from'./w-ride.js?v=1798352583';
-import{Board}from'./w-board.js?v=1798352583';
-import{Cricket,Both}from'./w-cricket.js?v=1798352583';
-import{Intro}from'./w-intro.js?v=1798352583';
-import{Run}from'./w-run.js?v=1798352583';
-import{Bench}from'./w-bench.js?v=1798352583';
-import{Reel}from'./w-reel.js?v=1798352583';
-import{Chat}from'./w-chat.js?v=1798352583';
-import{icon}from'./icons.js?v=1798352583';
-import{Names}from'./w-names.js?v=1798352583';
-import{Goals}from'./w-goals.js?v=1798352583';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798352583';
-import{Matches}from'./w-match.js?v=1798352583';
-import{GAMES}from'./w-rules.js?v=1798352583';
-import{Buses}from'./t50-bus.js?v=1798352583';
+import{Voice}from'./w-voice.js?v=1798352791';
+import{Tut}from'./w-tut.js?v=1798352791';
+import{Fish}from'./w-fish.js?v=1798352791';
+import{Town}from'./w-town.js?v=1798352791';
+import{Dash}from'./w-dash.js?v=1798352791';
+import{Street}from'./w-street.js?v=1798352791';
+import{Ride}from'./w-ride.js?v=1798352791';
+import{Board}from'./w-board.js?v=1798352791';
+import{Cricket,Both}from'./w-cricket.js?v=1798352791';
+import{Intro}from'./w-intro.js?v=1798352791';
+import{Run}from'./w-run.js?v=1798352791';
+import{Bench}from'./w-bench.js?v=1798352791';
+import{Reel}from'./w-reel.js?v=1798352791';
+import{Chat}from'./w-chat.js?v=1798352791';
+import{icon}from'./icons.js?v=1798352791';
+import{Names}from'./w-names.js?v=1798352791';
+import{Goals}from'./w-goals.js?v=1798352791';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798352791';
+import{Matches}from'./w-match.js?v=1798352791';
+import{GAMES}from'./w-rules.js?v=1798352791';
+import{Buses}from'./t50-bus.js?v=1798352791';
 const LINK='https://thalasserivaa.in/';
 const TX={ml:{title:'',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'Start Game',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
   goal:'ഏതെങ്കിലും മേശയിൽ ഇരുന്ന് കളിക്കൂ',nav:['കളിക്കാം','മീൻ പിടിക്കാം','ഭക്ഷണം','കൂട്ടുകാർ'],rentN:'വാടക വണ്ടി',sit:'ഇരുന്ന് കളിക്കാം',join:n=>`${n}-നോട് കളിക്കാം`,busy:'ഇവിടെ കളി നടക്കുന്നു',h:'എന്ത് കളിക്കണം?',at:n=>`${n}`,who:'ആരോട് കളിക്കണം?',pc:n=>`${n} (computer)`,lv:['എളുപ്പം','ഇടത്തരം','കഠിനം'],winS:'ജയിച്ചാൽ കിട്ടുന്ന പൈസ',frB:'വിളിക്കൂ',anyB:'ഇരിക്കാം',fr:'കൂട്ടുകാരനോട്',frP:'Online ഉള്ളവരെ, അല്ലെങ്കിൽ link അയക്കാം',any:'പുതിയ ഒരാളോട്',anyP:'ആരെങ്കിലും വരുന്നത് വരെ കാത്തിരിക്കാം',g:{ludo:['Mini Ludo','രണ്ട് കരു നടുക്ക് എത്തിക്കൂ. 4 മിനിറ്റ്'],snake:['പാമ്പും കോണിയും','ആദ്യം 100-ൽ എത്തിയാൽ ജയം. 4 മിനിറ്റ്'],cricket:['Cricket','6 പന്ത് വീതം. കൂടുതൽ റൺസ് എടുത്താൽ ജയം']},win:n=>`ജയിച്ചാൽ ₹${n}`,
@@ -59,7 +59,12 @@ export function World(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground}
  const X_=()=>el('button',{className:'t5x',textContent:'✕',ariaLabel:'Close',onclick:lift}),btn=(t,f,cl='go')=>el('button',{type:'button',className:cl,textContent:t,onclick:f});
  let chat_=null,reel_=null,bench_=null,run_=null,intro_=null,names_=null,goals_=null,board_=null,town_=null,fish_=null,vo_=null,tut_=null;const voice=(k,n)=>{if(tut_?.on&&k!=='win')return;vo_?.say(k,n)};const start_=()=>{const t=Tb.near(pl.p,9);if(t&&!taken(t))play(t);else if(T.closed()&&!Mt.on&&!lobby){if(!(S.tu<9&&town_.nearest()))places()}};let Tb=null,Mt=null,bs=null,begun=false,busy=false,cur='kadal';
  // ---- top left: who you are and what you have. Below: the three things to do
- const chip=el('button',{id:'wme',type:'button',onclick:()=>profile()},el('b'),el('i')),nav=el('div',{id:'wnav'}),fl=el('div',{id:'wfl'});hud.append(chip,nav,fl);{let n=0;try{n=+localStorage.getItem('tlw-ic')||0;localStorage.setItem('tlw-ic',n+1)}catch{}if(n<3){nav.classList.add('lb');let t=0;const i=setInterval(()=>{if(!nav.hidden&&(t+=1)>14){nav.classList.remove('lb');clearInterval(i)}},1000)}}let shownC=S.cash;
+ const chip=el('button',{id:'wme',type:'button',onclick:()=>profile()},el('b'),el('i')),nav=el('div',{id:'wnav'}),fl=el('div',{id:'wfl'});hud.append(chip,nav,fl);
+// how many are online: beside the money in the town, and on the title for a player who is signed in already
+const won=el('button',{id:'won',type:'button',hidden:true,onclick:()=>chat_?.show('list')}),wot=el('div',{id:'wot',hidden:true});hud.append(won);
+setInterval(()=>{if(document.hidden)return;const o=!!net.room&&!!window.tlySend,n=o?(window.tlyPeers?.().length||0):0,m=ml();won.hidden=!o;if(o){won.textContent=`${n+1} online`;won.ariaLabel=won.title=m?`ഇപ്പോൾ ${n+1} പേർ online. ആരൊക്കെയെന്ന് കാണാം`:`${n+1} online now. See who`;hud.style.setProperty('--wl',chip.offsetLeft+chip.offsetWidth+8+'px')}
+ if(!$('title').hidden){if(!wot.isConnected)$('tp').append(wot);wot.hidden=!n;wot.textContent=m?`ഇപ്പോൾ ${n} പേർ കളിക്കുന്നു`:`${n} playing now`}},1000);
+{let n=0;try{n=+localStorage.getItem('tlw-ic')||0;localStorage.setItem('tlw-ic',n+1)}catch{}if(n<3){nav.classList.add('lb');let t=0;const i=setInterval(()=>{if(!nav.hidden&&(t+=1)>14){nav.classList.remove('lb');clearInterval(i)}},1000)}}let shownC=S.cash;
  function chips(){nd.placeholder=nd.ariaLabel=X().nd;queueMicrotask(()=>{const n=$('nm');if(n)n.placeholder=X().name});chip.firstChild.textContent=me();chip.children[1].textContent=money(shownC);nav.replaceChildren(...[['play',()=>start_()],['fish',()=>fish_?.start()],['food',()=>town_?.food()],['friends',()=>friends()]].map(([k,f],i)=>{const b=btn('',f,i?'':'go');b.innerHTML=icon(k);b.append(el('span',{textContent:X().nav[i]}));b.ariaLabel=b.title=X().nav[i];return b}));document.body.classList.toggle('alone',!net.others.size)}
  function float(n){const e=el('b',{textContent:'+'+money(n)});fl.replaceChildren(e);setTimeout(()=>e.remove(),2000)}
  // ---- where everybody is. The number that also carries the waving hand says: in this world, state, game, table, seats taken
