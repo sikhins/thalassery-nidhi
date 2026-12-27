@@ -1,16 +1,16 @@
-import{shop as shopText}from'./w-names.js?v=1798334000';import*as FX_ from './fx.js?v=1798334000';
+import{shop as shopText}from'./w-names.js?v=1798341000';import*as FX_ from './fx.js?v=1798341000';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import*as LK_ from './look.js?v=1798334000';
-import {Town50,words} from './t50.js?v=1798334000';
-const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798334000'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
-import {Heaven,Sky} from './sky.js?v=1798334000';
-import {Pace} from './pace.js?v=1798334000';
-import {Shade} from './shade.js?v=1798334000';
-import {Folk} from './folk.js?v=1798334000';
-import*as Re_ from './w-real.js?v=1798334000';
-import {steps} from './bag.js?v=1798334000';
-import {Body} from './body.js?v=1798334000';
-import {Sound} from './sound.js?v=1798334000';
+import*as LK_ from './look.js?v=1798341000';
+import {Town50,words} from './t50.js?v=1798341000';
+const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798341000'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
+import {Heaven,Sky} from './sky.js?v=1798341000';
+import {Pace} from './pace.js?v=1798341000';
+import {Shade} from './shade.js?v=1798341000';
+import {Folk} from './folk.js?v=1798341000';
+import*as Re_ from './w-real.js?v=1798341000';
+import {steps} from './bag.js?v=1798341000';
+import {Body} from './body.js?v=1798341000';
+import {Sound} from './sound.js?v=1798341000';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -19,10 +19,10 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {Life} from './life.js?v=1798334000';
-import {Drive} from './drive.js?v=1798334000';
+import {Life} from './life.js?v=1798341000';
+import {Drive} from './drive.js?v=1798341000';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {TX} from './text.js?v=1798334000';import {Nav} from './nav.js?v=1798334000';
+import {TX} from './text.js?v=1798341000';import {Nav} from './nav.js?v=1798341000';
 const $=i=>document.getElementById(i), V=(x,y,z)=>new THREE.Vector3(x,y,z), clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp, sst=THREE.MathUtils.smoothstep;
 const touch=matchMedia('(pointer:coarse)').matches, LOW=touch||/lite/.test(location.hash);
 let lang='ml', t=TX.ml;
@@ -38,7 +38,7 @@ const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'h
 R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.CustomToneMapping;
 // film grade: soft shoulder, teal shadows, warm highlights
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping( vec3 color ) {
- float pk=max(color.r,max(color.g,color.b)); color*=pk>.42?(.42+(pk-.42)/(1.+(pk-.42)*.42))/pk:1.;  // strong light is held back before the film, so a bright sky keeps its colours
+ float pk=max(color.r,max(color.g,color.b)); float sn=smoothstep(3.5,9.,pk);color*=pk>.42?(.42+(pk-.42)/(1.+(pk-.42)*.42))/pk:1.;  // strong light is held back before the film, so a bright sky keeps its colours
  color=ACESFilmicToneMapping(color); float l=dot(color,vec3(.2126,.7152,.0722));
  color=mix(color,color*color*(3.-2.*color),.50); color=color*.968+.004;               // contrast with lifted film blacks
  float lo=1.-smoothstep(.0,.46,l), hi=smoothstep(.26,.85,l), t=color.r-color.b;       // t: how warm this point already is
@@ -48,7 +48,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_f
  float gr=max(0.,color.g-color.b)*smoothstep(-.06,.10,color.g-color.r); color.g-=gr*.17; color.b+=gr*.13; // leaves turn deep olive, never lime
  float hot=max(0.,color.r-color.g*2.1); color.r-=hot*.42; color.g+=hot*.10; color.b+=hot*.06; // red earth stays earth
  float m=dot(color,vec3(.2126,.7152,.0722)); color=mix(vec3(m),color,mix(.98,1.22,max(wa,co)));
- float pm=max(color.r,max(color.g,color.b)); if(pm>.76)color*=(.76+.205*(1.-exp(-(pm-.76)/.205)))/pm;  // nothing burns out: the brightest colour eases towards white and never reaches the edge
+ float pm=max(color.r,max(color.g,color.b)); if(pm>.70)color*=(.70+.205*(1.-exp(-(pm-.70)/.205)))/pm; color=mix(color,vec3(1.,.985,.94),sn*.9);  // nothing burns out: the brightest colour eases towards white and never reaches the edge
  return clamp(color,0.,1.); }`); R.toneMappingExposure=1.30;
 R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false; R.shadowMap.type=LOW?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 let pr=Math.min(devicePixelRatio||1,LITE?1:LOW?1.3:1.5); R.setPixelRatio(pr);
@@ -98,7 +98,7 @@ const PG=f=>/^h_(silk|butta|zari|cloth|mundu|lungi)/.test(f)?'cloth':/^h_(head_[
  pk=n=>PKS[n]??=fetch(`./packs/${LOW?'m_':''}${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete PKS[n];return{}}),IL=new THREE.ImageLoader(),
  TXW=[],TC={},tex=(f,o={})=>f.startsWith('h_')||f[0]==='@'?TC[f+(o.srgb??1)]??=tex0(f,o):tex0(f,o),slim=async(s,o)=>{const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);const bl=new Blob([u],{type:s.slice(5,s.indexOf(';'))}),op={imageOrientation:o.flip?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};let m=await createImageBitmap(bl,op);if(LITE&&m.width>=512){const w=m.width>>1,h=m.height>>1;m.close();m=await createImageBitmap(bl,{...op,resizeWidth:w,resizeHeight:h,resizeQuality:'medium'})}return m},tex0=(f,o={})=>{let ok;const x=new THREE.Texture();TXW.push(x.w_=new Promise(r=>ok=()=>{x.w_=null;r();LM.itemEnd(f)}));LM.itemStart(f);const g=PG(f),put=i=>{x.image=i;x.needsUpdate=true;ok();o.on?.(x)},own=()=>IL.load(f[0]==='@'?`./folk/${LOW?'m/':''}${f.slice(1)}`:'./tex/'+f,put,undefined,ok);if(f[0]==='@')own();else if(!LOW&&g==='core')own();else pk(g).then(P=>{const s=P[f];if(!s)return own();const old=()=>IL.load(s,put,undefined,own);if(!LOW||f==='splat.png'||!self.createImageBitmap)return old();slim(s,o).then(m=>{x.flipY=false;x.onUpdate=()=>{x.onUpdate=null;m.close()};put(m)},old)});x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=aniso;x.flipY=o.flip??false;if(o.srgb!==0)x.colorSpace=THREE.SRGBColorSpace;return x};
 const unpack0=j=>{if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
-const thin_=LOW?import('./thin.js?v=1798334000').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
+const thin_=LOW?import('./thin.js?v=1798341000').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
 const peopleP=fetch(window.TLW?'./folk_men.json':'./people.json').then(r=>r.json()).then(j=>window.TLW?unpack(j,.0014,.3):unpack(j,.0035,.22)),propsP=fetch('./props.json').then(r=>r.json()).then(j=>unpack(j,.035,.2));let PEOPLE,PROP={};
 let splatT,idle=()=>{};LM.onLoad=()=>idle();
 const world=fetch('./world.json').then(r=>r.json()), glb=fetch('./models.json').then(r=>r.json()).then(j=>{const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return unpack(j,.008,.35)});
