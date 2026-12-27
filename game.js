@@ -1,16 +1,16 @@
-import{shop as shopText}from'./w-names.js?v=1798339799';import*as FX_ from './fx.js?v=1798339799';
+import{shop as shopText}from'./w-names.js?v=1798340399';import*as FX_ from './fx.js?v=1798340399';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import*as LK_ from './look.js?v=1798339799';
-import {Town50,words} from './t50.js?v=1798339799';
-const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798339799'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
-import {Heaven,Sky} from './sky.js?v=1798339799';
-import {Pace} from './pace.js?v=1798339799';
-import {Shade} from './shade.js?v=1798339799';
-import {Folk} from './folk.js?v=1798339799';
-import*as Re_ from './w-real.js?v=1798339799';
-import {steps} from './bag.js?v=1798339799';
-import {Body} from './body.js?v=1798339799';
-import {Sound} from './sound.js?v=1798339799';
+import*as LK_ from './look.js?v=1798340399';
+import {Town50,words} from './t50.js?v=1798340399';
+const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798340399'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
+import {Heaven,Sky} from './sky.js?v=1798340399';
+import {Pace} from './pace.js?v=1798340399';
+import {Shade} from './shade.js?v=1798340399';
+import {Folk} from './folk.js?v=1798340399';
+import*as Re_ from './w-real.js?v=1798340399';
+import {steps} from './bag.js?v=1798340399';
+import {Body} from './body.js?v=1798340399';
+import {Sound} from './sound.js?v=1798340399';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -19,10 +19,10 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {Life} from './life.js?v=1798339799';
-import {Drive} from './drive.js?v=1798339799';
+import {Life} from './life.js?v=1798340399';
+import {Drive} from './drive.js?v=1798340399';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {TX} from './text.js?v=1798339799';import {Nav} from './nav.js?v=1798339799';
+import {TX} from './text.js?v=1798340399';import {Nav} from './nav.js?v=1798340399';
 const $=i=>document.getElementById(i), V=(x,y,z)=>new THREE.Vector3(x,y,z), clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp, sst=THREE.MathUtils.smoothstep;
 const touch=matchMedia('(pointer:coarse)').matches, LOW=touch||/lite/.test(location.hash);
 let lang='ml', t=TX.ml;
@@ -98,7 +98,7 @@ const PG=f=>/^h_(silk|butta|zari|cloth|mundu|lungi)/.test(f)?'cloth':/^h_(head_[
  pk=n=>PKS[n]??=fetch(`./packs/${LOW?'m_':''}${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete PKS[n];return{}}),IL=new THREE.ImageLoader(),
  TXW=[],TC={},tex=(f,o={})=>f.startsWith('h_')||f[0]==='@'?TC[f+(o.srgb??1)]??=tex0(f,o):tex0(f,o),slim=async(s,o)=>{const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);const bl=new Blob([u],{type:s.slice(5,s.indexOf(';'))}),op={imageOrientation:o.flip?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};let m=await createImageBitmap(bl,op);if(LITE&&m.width>=512){const w=m.width>>1,h=m.height>>1;m.close();m=await createImageBitmap(bl,{...op,resizeWidth:w,resizeHeight:h,resizeQuality:'medium'})}return m},tex0=(f,o={})=>{let ok;const x=new THREE.Texture();TXW.push(x.w_=new Promise(r=>ok=()=>{x.w_=null;r();LM.itemEnd(f)}));LM.itemStart(f);const g=PG(f),put=i=>{x.image=i;x.needsUpdate=true;ok();o.on?.(x)},own=()=>IL.load(f[0]==='@'?`./folk/${LOW?'m/':''}${f.slice(1)}`:'./tex/'+f,put,undefined,ok);if(f[0]==='@')own();else if(!LOW&&g==='core')own();else pk(g).then(P=>{const s=P[f];if(!s)return own();const old=()=>IL.load(s,put,undefined,own);if(!LOW||f==='splat.png'||!self.createImageBitmap)return old();slim(s,o).then(m=>{x.flipY=false;x.onUpdate=()=>{x.onUpdate=null;m.close()};put(m)},old)});x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=aniso;x.flipY=o.flip??false;if(o.srgb!==0)x.colorSpace=THREE.SRGBColorSpace;return x};
 const unpack0=j=>{if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
-const thin_=LOW?import('./thin.js?v=1798339799').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
+const thin_=LOW?import('./thin.js?v=1798340399').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
 const peopleP=fetch(window.TLW?'./folk_men.json':'./people.json').then(r=>r.json()).then(j=>window.TLW?unpack(j,.0014,.3):unpack(j,.0035,.22)),propsP=fetch('./props.json').then(r=>r.json()).then(j=>unpack(j,.035,.2));let PEOPLE,PROP={};
 let splatT,idle=()=>{};LM.onLoad=()=>idle();
 const world=fetch('./world.json').then(r=>r.json()), glb=fetch('./models.json').then(r=>r.json()).then(j=>{const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return unpack(j,.008,.35)});
@@ -145,7 +145,12 @@ function near(x,z){return grid.get(gk(Math.floor(x/C),Math.floor(z/C)))||[]}
 function addCol(c){cols.push(c);for(let a=Math.floor((c.x0-1.2)/C);a<=Math.floor((c.x1+1.2)/C);a++)for(let b=Math.floor((c.z0-1.2)/C);b<=Math.floor((c.z1+1.2)/C);b++){const k=gk(a,b);grid.has(k)||grid.set(k,[]);grid.get(k).push(c)}}
 const inside=(c,x,z,r=0)=>c.r?Math.hypot(x-c.cx,z-c.cz)<c.r+r:x>c.x0-r&&x<c.x1+r&&z>c.z0-r&&z<c.z1+r;
 const RL_=(()=>{let r;return(x,z)=>{r??=(()=>{const[a,b]=W.rail,l=Math.hypot(b[0]-a[0],b[1]-a[1]);return{x:a[0],z:-a[1],u:(b[0]-a[0])/l,v:-(b[1]-a[1])/l}})();const d=(x-r.x)*r.v-(z-r.z)*r.u;return Math.abs(d)<1.5||Math.abs(d-4.6)<1.5}})();function ground(x,z,f){let g=hgt(x,z);if(WD&&W.rail&&x>90&&z>60&&RL_(x,z))g+=.17;for(const c of near(x,z))if(c.hi<=f+.5&&c.hi>g&&inside(c,x,z,.12))g=c.hi;return g}
-let SOL=null;function solid(){const s=W.sol;if(!s)return;const[X,Z,S,NX,NZ,q]=s,b=atob(q),B=new Uint8Array(NX*NZ);let i=0,o=0,v=0;while(i<b.length){let n=0,k=0,c;do{c=b.charCodeAt(i++);n|=(c&127)<<k;k+=7}while(c&128);if(v)B.fill(1,o,o+n);o+=n;v^=1}SOL={X,Z,S,NX,NZ,B};if(WD)fetch('./solw.json').then(r=>r.json()).then(q=>{const b=atob(q[5]);let i=0,o=0,v=0;while(i<b.length){let n=0,k=0,c;do{c=b.charCodeAt(i++);n|=(c&127)<<k;k+=7}while(c&128);if(v)B.fill(1,o,o+n);o+=n;v^=1}SOL.w=1}).catch(e=>console.warn('body map',e))}
+let SOL=null;function solid(){const s=W.sol;if(!s)return;const[X,Z,S,NX,NZ,q]=s,b=atob(q),B=new Uint8Array(NX*NZ);let i=0,o=0,v=0;while(i<b.length){let n=0,k=0,c;do{c=b.charCodeAt(i++);n|=(c&127)<<k;k+=7}while(c&128);if(v)B.fill(1,o,o+n);o+=n;v^=1}SOL={X,Z,S,NX,NZ,B};flights();if(WD)fetch('./solw.json').then(r=>r.json()).then(q=>{const b=atob(q[5]);let i=0,o=0,v=0;while(i<b.length){let n=0,k=0,c;do{c=b.charCodeAt(i++);n|=(c&127)<<k;k+=7}while(c&128);if(v)B.fill(1,o,o+n);o+=n;v^=1}SOL.w=1;flights();nav?.fresh()}).catch(e=>console.warn('body map',e))}
+// steps are not walls: the map of what is as high as a body also holds the risers of every flight. A box is a step when another one like it, a little higher or lower, stands right beside it
+function flights(){if(!SOL)return;const{X,Z,S,NX,NZ,B}=SOL,L=cols.filter(c=>!c.r&&!c.off&&Math.min(c.x1-c.x0,c.z1-c.z0)<.8&&Math.max(c.x1-c.x0,c.z1-c.z0)>.9),e=(a,b)=>Math.abs(a-b)<.1;
+ if(WD)for(let z=24.1;z<31;z+=.2)for(let x=-1.15;x<1.2;x+=.2)B[Math.floor((z-Z)/S)*NX+Math.floor((x-X)/S)]=0; // the way through the gate of the fort
+ for(const c of L){const w=c.x1-c.x0<c.z1-c.z0;if(!L.some(q=>{const d=Math.abs(q.hi-c.hi);return q!==c&&d>.1&&d<.46&&(w?e(q.z0,c.z0)&&e(q.z1,c.z1)&&q.x0<c.x1+.12&&q.x1>c.x0-.12:e(q.x0,c.x0)&&e(q.x1,c.x1)&&q.z0<c.z1+.12&&q.z1>c.z0-.12)}))continue;const a=w?.14:0,b=w?0:.14;
+  for(let j=Math.max(0,Math.floor((c.z0-b-Z)/S));j<=Math.min(NZ-1,Math.floor((c.z1+b-Z)/S));j++)for(let i=Math.max(0,Math.floor((c.x0-a-X)/S));i<=Math.min(NX-1,Math.floor((c.x1+a-X)/S));i++)B[j*NX+i]=0}}
 const wallAt=(x,z)=>{if(!SOL)return 0;const i=Math.floor((x-SOL.X)/SOL.S),j=Math.floor((z-SOL.Z)/SOL.S);return i<0||j<0||i>=SOL.NX||j>=SOL.NZ?0:SOL.B[j*SOL.NX+i]};
 // keep a walker clear of every wall that can be seen
 const pier_=p=>WD&&(p.x<-54&&p.z>90&&p.z<98||p.y-hgt(p.x,p.z)<1.35);function wallOff(p,r){if(!SOL||p.y-hgt(p.x,p.z)>.45&&!pier_(p))return;const R_=r+.09,n=Math.ceil(R_/SOL.S);for(let t=0;t<5;t++){let b=R_,bx=0,bz=0;const I=Math.floor((p.x-SOL.X)/SOL.S),J=Math.floor((p.z-SOL.Z)/SOL.S);for(let j=J-n;j<=J+n;j++)for(let i=I-n;i<=I+n;i++)if(i>=0&&j>=0&&i<SOL.NX&&j<SOL.NZ&&SOL.B[j*SOL.NX+i]){const x=p.x-SOL.X-(i+.5)*SOL.S,z=p.z-SOL.Z-(j+.5)*SOL.S,d=Math.hypot(x,z);if(d<b){b=d;bx=x;bz=z}}if(b>=R_-1e-3)return;const l=b||1;if(!b){bx=1}p.x+=bx/l*(R_-b);p.z+=bz/l*(R_-b)}}
