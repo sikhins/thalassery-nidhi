@@ -5,9 +5,9 @@ const G_=[['fish','🎣','3 മീൻ പിടിക്കൂ','Catch 3 fish',3
 // after these the same few come round again
 const AGAIN=[8,0,4,3,1];
 export function Goals(c,H){const{S,keep,gain}=H,ml=()=>c.lang()!=='en';S.go=Number.isInteger(S.go)?S.go:0;S.gp=Number.isInteger(S.gp)?S.gp:0;
- const cur=()=>G_[S.go<G_.length?S.go:AGAIN[(S.go-G_.length)%AGAIN.length]],pay=()=>S.go<G_.length?cur()[5]:Math.round(cur()[5]/2);let done=0,shown='',w1=0;
- const e=el('button',{id:'wgl',type:'button',hidden:true,onclick:()=>{if(!done)H.go(cur()[0])}},el('i'),el('span',{},el('b'),el('u')),el('em'));document.body.append(e);
- function draw(){const g=cur(),k=done?'d':S.go+'/'+S.gp+c.lang();if(k===shown)return;shown=k;e.classList.toggle('ok',!!done);if(done)return;e.children[0].textContent=g[1];e.querySelector('b').textContent=g[ml()?2:3];const u=e.querySelector('u');u.textContent=g[4]>1?`${S.gp}/${g[4]}`:'';u.hidden=g[4]<2;e.children[2].textContent='₹'+pay();e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}
+ const cur=()=>G_[S.go<G_.length?S.go:AGAIN[(S.go-G_.length)%AGAIN.length]],pay=()=>S.go<G_.length?cur()[5]:Math.round(cur()[5]/2);let done=0,shown='',w1=0;const wide=()=>{e.classList.remove('sm');clearTimeout(w1);w1=setTimeout(()=>{if(!done)e.classList.add('sm')},7000)};
+ const e=el('button',{id:'wgl',type:'button',hidden:true,onclick:()=>{if(done)return;if(e.classList.contains('sm')){wide();return}H.go(cur()[0])}},el('i'),el('span',{},el('b'),el('u')),el('em'));document.body.append(e);
+ function draw(){const g=cur(),k=done?'d':S.go+'/'+S.gp+c.lang();if(k===shown)return;shown=k;e.classList.toggle('ok',!!done);if(done)return;e.children[0].textContent=g[1];e.querySelector('b').textContent=g[ml()?2:3];const u=e.querySelector('u');u.textContent=g[4]>1?`${S.gp}/${g[4]}`:'';u.hidden=g[4]<2;e.children[2].textContent='₹'+pay();e.classList.remove('in');void e.offsetWidth;e.classList.add('in');e.ariaLabel=g[ml()?2:3];wide()}
  return{get k(){return cur()[0]},
   hit(k,n=1){if(S.tu<9||done||k!==cur()[0])return;S.gp+=n;if(S.gp>=cur()[4]){done=3.4;const p=pay();e.children[0].textContent='✓';e.querySelector('b').textContent=ml()?'കൊള്ളാം!':'Well done!';const u=e.querySelector('u');u.hidden=true;e.children[2].textContent='+₹'+p;S.gp=0;S.go++;gain(p);c.chime?.();setTimeout(()=>c.pluck?.(1047,0,.1,.5),180)}keep();draw()},
   tick(dt,show){if(done&&(done-=dt)<=0)done=0;const v=S.tu>=9&&show;if(e.hidden===v){e.hidden=!v;shown=''}if(v||done)draw();document.body.classList.toggle('gl',v)}}}

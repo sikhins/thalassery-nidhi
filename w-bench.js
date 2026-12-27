@@ -1,4 +1,5 @@
 // Benches on the sea walk: sit down, drink a tea.
+import{icon}from'./icons.js?v=1798340849';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(Boolean));return e};
 const TX={ml:{sit:'ഇവിടെ ഇരിക്കാം',up:'എഴുന്നേൽക്കാം',food:'ഭക്ഷണം, ചായ',come:'Bench-ൽ ഇരുന്ന് കടൽ നോക്കി കഴിക്കാം.',cam:'Camera',n:'കടലിനരികെയുള്ള bench',full:'എല്ലാ bench-ലും ആളുണ്ട്. കുറച്ചു കഴിഞ്ഞ് നോക്കൂ.',nice:'ആഹാ! കടൽക്കാറ്റും ചൂടു ചായയും.'},en:{sit:'Sit here',up:'Stand up',food:'Food and tea',come:'Sit on a bench and eat looking at the sea.',cam:'Camera',n:'A bench by the sea',full:'Every bench is taken. Look again in a while.',nice:'Sea breeze and hot tea!'}};
 // new benches near the wall; the old stone ones by the lamps can be sat on too
@@ -29,8 +30,8 @@ export function Bench(c,H){const{THREE,scene,G,pl,V,hgt,ground,LOW}=c,X=()=>TX[c
  // from the stall by the pier: walk to the nearest free bench, sit down facing the sea, and there it is
  function take(it){if(on){serve(it);return true}const L=free().sort((a,b)=>D(a,pl.p)-D(b,pl.p)+(a.w?0:14)-(b.w?0:14))[0];if(!L||D(L,pl.p)>45)return false;c.say(X().come,null,3000);H.way({x:L.x-.62,z:L.z,n:X().n,then:()=>{const q=!taken(L)&&D(L,pl.p)<4.5?L:near()?.[1];if(q&&D(q,pl.p)<4.5){sit(q);setTimeout(()=>serve(it),650)}}});return true}
  function endTea(){if(!tea)return;tea.g.removeFromParent();B.letGo(c.hero());tea=null;if(on)G.bench=74;draw()}
- const ui=el('div',{id:'wbn',hidden:true});document.body.append(ui);const bt=(t,f,k='')=>el('button',{type:'button',className:k,textContent:t,onclick:f});
- function draw(){if(!on)return;const x=X();ui.hidden=false;ui.replaceChildren(...[!tea&&!H.eat.on&&bt(x.food,()=>H.menu(),'go'),bt(x.cam,()=>{shot=(shot+1)%3;sT=0}),bt(x.up,up)].filter(Boolean))}
+ const ui=el('div',{id:'wbn',hidden:true});document.body.append(ui);const bt=(t,f,k,i)=>{const e=el('button',{type:'button',className:k,onclick:f,ariaLabel:t,title:t});e.innerHTML=icon(i);return e};
+ function draw(){if(!on)return;const x=X();ui.hidden=false;ui.replaceChildren(...[!tea&&!H.eat.on&&bt(x.food,()=>H.menu(),'go','food'),bt(x.cam,()=>{shot=(shot+1)%3;sT=0},'','cam'),bt(x.up,up,'','up')].filter(Boolean))}
  const f=V(0,0,0),r=V(0,0,0),u=V(0,1,0),off=(o,a,b,d)=>o.clone().addScaledVector(f,a).addScaledVector(r,b).addScaledVector(u,d),ez=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k)},dir=(a,b,d)=>V(0,0,0).addScaledVector(f,a).addScaledVector(r,b).addScaledVector(u,d).normalize(),w1=V(0,0,0);
  function pose(P,q,dt,sip,look=0){f.set(Math.sin(YAW),0,Math.cos(YAW));r.set(-Math.cos(YAW),0,Math.sin(YAW));c.pose(P,0,dt);w1.set(q.x-.03,yOf(q)+(q.h||.455)-.53,q.z);B.sit(P,w1,YAW,'bench');P.g.updateMatrixWorld(true);
   if(sip!=null){const chest=B.at(P,'Spine2',V(0,0,0)),lip=B.at(P,'Bip01_MBottomLip',V(0,0,0)),C=5.4,n=Math.floor(sip/C),k=(sip%C)/C,s=ez((k-.42)/.19)*(1-ez((k-.76)/.20)),tl=s*(.42+.055*n),rest=off(chest,.29,.13,-.17+Math.sin(sip*1.6)*.003),c0=B.drink(P,f,r,rest,s,tl);return[c0,tl,Math.min(1,(n+ez((k-.6)/.2))/8)]}}
