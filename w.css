@@ -337,3 +337,7 @@ body:has(#say:not([hidden])) #wnr{visibility:hidden}
 #wot{display:flex;align-items:center;gap:8px;margin:4px 0 0;font:650 16px/1.3 Anek,"Noto Sans Malayalam",sans-serif;color:#fff}#wot[hidden]{display:none}
 @media (orientation:portrait){#won{left:140px;top:188px}}
 @media (orientation:portrait){html body :is(#wtu,#wtr){left:max(12px,env(safe-area-inset-left));right:calc(max(12px,env(safe-area-inset-right)) + 56px);width:auto;max-width:none;transform:none}}
+/* ---- sit together */
+.seat_ #won{display:none!important}@media (orientation:portrait){.tw #t5v .two_{flex-wrap:wrap}.tw #t5v .two_ button{min-width:92px}}
+.tw #t5v.wsf .on{margin-top:14px;max-height:56vh;overflow:auto;overscroll-behavior:contain}.wsf .rw span::before{content:none}
+@media (orientation:portrait){html body #wtu{gap:6px}html body #wtu b{font-size:15px;min-width:0}html body #wtu button{padding:12px 8px 9px;font-size:13px;flex:none}}
