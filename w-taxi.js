@@ -1,6 +1,6 @@
 // Driving the auto for money: people by the road raise a hand, you stop, they get in, you take them where they want to go.
 // And friends: whoever stands beside your auto can get in and ride with you.
-import{SN}from'./t50-bus.js?v=1798370120';
+import{SN}from'./t50-bus.js?v=1798370411';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
 const TX={ml:{tip:'കൈ കാണിക്കുന്നവരെ കയറ്റൂ, പൈസ കിട്ടും.',here:'അടുത്ത് നിർത്തൂ',get:'ആളെ കയറ്റാം',put:'ഇവിടെ ഇറക്കാം',to:n=>`${n}`,go:['വേഗം പോകാമോ?','പതുക്കെ മതി, സൂക്ഷിച്ച്!','നല്ല കാറ്റ്!'],ask:n=>`${n} വരെ പോകുമോ?`,ty:['നന്ദി! ബാക്കി വെച്ചോ.','നല്ല driving!','സമയത്തിന് എത്തി, നന്ദി!'],late:'വൈകിയെങ്കിലും എത്തിയല്ലോ. നന്ദി!',left:'യാത്രക്കാരൻ ഇറങ്ങിപ്പോയി.',s:n=>`${n} സെക്കൻഡ്`,tip2:n=>`വേഗത്തിന് tip ₹${n}`,ride:n=>`${n}-ന്റെ auto-യിൽ കയറാം`,off:'ഇറങ്ങാം',on:n=>`${n} നിന്റെ auto-യിൽ കയറി`,stop:'നിർത്തൂ'},
  en:{tip:'Pick up people who raise a hand and earn cash.',here:'Stop beside them',get:'Pick up',put:'Drop off here',to:n=>n,go:['Can we go a bit faster?','No hurry, drive safely!','What a nice breeze!'],ask:n=>`Will you go to ${n}?`,ty:['Thank you! Keep the change.','You drive well!','Right on time, thank you!'],late:'Late, but we are here. Thank you!',left:'The passenger got off.',s:n=>`${n} s`,tip2:n=>`Tip for being quick ₹${n}`,ride:n=>`Get in ${n}'s auto`,off:'Get off',on:n=>`${n} got in your auto`,stop:'Stop'}};
