@@ -1,16 +1,16 @@
-import{shop as shopText}from'./w-names.js?v=1798333769';import*as FX_ from './fx.js?v=1798333769';
+import{shop as shopText}from'./w-names.js?v=1798341500';import*as FX_ from './fx.js?v=1798341500';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import*as LK_ from './look.js?v=1798333769';
-import {Town50,words} from './t50.js?v=1798333769';
-const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798333769'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
-import {Heaven,Sky} from './sky.js?v=1798333769';
-import {Pace} from './pace.js?v=1798333769';
-import {Shade} from './shade.js?v=1798333769';
-import {Folk} from './folk.js?v=1798333769';
-import*as Re_ from './w-real.js?v=1798333769';
-import {steps} from './bag.js?v=1798333769';
-import {Body} from './body.js?v=1798333769';
-import {Sound} from './sound.js?v=1798333769';
+import*as LK_ from './look.js?v=1798341500';
+import {Town50,words} from './t50.js?v=1798341500';
+const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798341500'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
+import {Heaven,Sky} from './sky.js?v=1798341500';
+import {Pace} from './pace.js?v=1798341500';
+import {Shade} from './shade.js?v=1798341500';
+import {Folk} from './folk.js?v=1798341500';
+import*as Re_ from './w-real.js?v=1798341500';
+import {steps} from './bag.js?v=1798341500';
+import {Body} from './body.js?v=1798341500';
+import {Sound} from './sound.js?v=1798341500';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -19,10 +19,10 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {Life} from './life.js?v=1798333769';
-import {Drive} from './drive.js?v=1798333769';
+import {Life} from './life.js?v=1798341500';
+import {Drive} from './drive.js?v=1798341500';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {TX} from './text.js?v=1798333769';import {Nav} from './nav.js?v=1798333769';
+import {TX} from './text.js?v=1798341500';import {Nav} from './nav.js?v=1798341500';
 const $=i=>document.getElementById(i), V=(x,y,z)=>new THREE.Vector3(x,y,z), clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp, sst=THREE.MathUtils.smoothstep;
 const touch=matchMedia('(pointer:coarse)').matches, LOW=touch||/lite/.test(location.hash);
 let lang='ml', t=TX.ml;
@@ -98,7 +98,7 @@ const PG=f=>/^h_(silk|butta|zari|cloth|mundu|lungi)/.test(f)?'cloth':/^h_(head_[
  pk=n=>PKS[n]??=fetch(`./packs/${LOW?'m_':''}${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete PKS[n];return{}}),IL=new THREE.ImageLoader(),
  TXW=[],TC={},tex=(f,o={})=>f.startsWith('h_')||f[0]==='@'?TC[f+(o.srgb??1)]??=tex0(f,o):tex0(f,o),slim=async(s,o)=>{const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);const bl=new Blob([u],{type:s.slice(5,s.indexOf(';'))}),op={imageOrientation:o.flip?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};let m=await createImageBitmap(bl,op);if(LITE&&m.width>=512){const w=m.width>>1,h=m.height>>1;m.close();m=await createImageBitmap(bl,{...op,resizeWidth:w,resizeHeight:h,resizeQuality:'medium'})}return m},tex0=(f,o={})=>{let ok;const x=new THREE.Texture();TXW.push(x.w_=new Promise(r=>ok=()=>{x.w_=null;r();LM.itemEnd(f)}));LM.itemStart(f);const g=PG(f),put=i=>{x.image=i;x.needsUpdate=true;ok();o.on?.(x)},own=()=>IL.load(f[0]==='@'?`./folk/${LOW?'m/':''}${f.slice(1)}`:'./tex/'+f,put,undefined,ok);if(f[0]==='@')own();else if(!LOW&&g==='core')own();else pk(g).then(P=>{const s=P[f];if(!s)return own();const old=()=>IL.load(s,put,undefined,own);if(!LOW||f==='splat.png'||!self.createImageBitmap)return old();slim(s,o).then(m=>{x.flipY=false;x.onUpdate=()=>{x.onUpdate=null;m.close()};put(m)},old)});x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=aniso;x.flipY=o.flip??false;if(o.srgb!==0)x.colorSpace=THREE.SRGBColorSpace;return x};
 const unpack0=j=>{if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
-const thin_=LOW?import('./thin.js?v=1798333769').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
+const thin_=LOW?import('./thin.js?v=1798341500').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
 const peopleP=fetch(window.TLW?'./folk_men.json':'./people.json').then(r=>r.json()).then(j=>window.TLW?unpack(j,.0014,.3):unpack(j,.0035,.22)),propsP=fetch('./props.json').then(r=>r.json()).then(j=>unpack(j,.035,.2));let PEOPLE,PROP={};
 let splatT,idle=()=>{};LM.onLoad=()=>idle();
 const world=fetch('./world.json').then(r=>r.json()), glb=fetch('./models.json').then(r=>r.json()).then(j=>{const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return unpack(j,.008,.35)});
@@ -553,7 +553,7 @@ let slow=0,cnt=0,cnt2=0,Q=0,shade=null;
 let HQ=0,sl2=.016,c3=0,hq0=0;const shadowTo=n=>{sun.shadow.mapSize.setScalar(n);sun.shadow.map?.dispose();sun.shadow.map=null};function lower(){HQ++;if(HQ===1){pr=Math.min(pr,1.2);if(fx_)fx_.u.q.value=1}if(HQ===2){pr=Math.min(pr,1);if(fx_){fx_.on.blur=fx_.on.ssr=false}}if(HQ===3&&fx_)fx_.on.air=false;if(HQ===3){shadowTo(1024);for(const c of cells)c[3]*=.75}if(HQ===4)comp=null;if(HQ===5)pr=.8;if(HQ===6)pr=.65;R.setPixelRatio(pr);fit()}const pace=Pace();let lv_=0,lv0=0,zqT=0;
 function worse(){lv_++;if(LOW){if(lv_===1)pr=Math.min(pr,1.1);else if(lv_===2)pace.halve();else if(lv_===3)pr=Math.min(pr,.95);else if(lv_===4)pr=Math.min(pr,.8);else if(lv_<8){Q++;for(const c of cells)c[3]*=.78;if(Q===2)shadowTo(1024)}else return;if(lv_===1||lv_===3||lv_===4){R.setPixelRatio(pr);fit()}}else{if(lv_===3)pace.halve();else if(lv_<9)lower();else return}pace.rest()}
 function frame(now){if(!T.stop)requestAnimationFrame(frame);if(document.hidden)return;if(!lv0){lv0=1;const[a,d]=String(LS.g('tly-pace2')||'').split(',').map(Number);if(a>0&&Date.now()/864e5-d<3)for(let k=0;k<Math.min(a,LOW?5:6);k++)worse()}
- const dt=pace.step(now);if(dt==null)return;const n=Math.max(1,Math.ceil(dt/.05));for(let k=0;k<n;k++)tick(dt/n);sunTo(cine.list?want:pl.p);cnt++;shade??=Shade(R,sun,scene);R.shadowMap.needsUpdate=!LOW||pace.half>1||cnt%(shade.on?2:3)===0;draw();
+ const dt=pace.step(now);if(dt==null)return;const n=Math.max(1,Math.ceil(dt/.05));for(let k=0;k<n;k++)tick(dt/n);sunTo(cine.list?want:pl.p);cnt++;shade??=Shade(R,sun,scene);R.shadowMap.needsUpdate=!LOW||pace.half>1||cnt%(shade.on?2:3)===0;draw();life?.reel?.frame(R.domElement);
  zqT=zq?zqT+dt:0;if(zq&&zqT<5||G.mode!=='play'){pace.rest(20);return}if(pace.tired()){worse();LS.s('tly-pace2',lv_+','+Math.floor(Date.now()/864e5))}}
 const T={stop:false};
 
