@@ -154,7 +154,7 @@ function push(p,r,tall=1.65){push0(p,r,tall);if(r<=.5){wallOff(p,r);push0(p,r,ta
 function push0(p,r,tall=1.65){for(let k=0;k<3;k++)for(const c of near(p.x,p.z)){if(c.off||c.hi<=p.y+.5||c.lo>=p.y+tall||!inside(c,p.x,p.z,r))continue;
  if(c.r){const dx=p.x-c.cx,dz=p.z-c.cz,d=Math.hypot(dx,dz)||.01;p.x=c.cx+dx/d*(c.r+r);p.z=c.cz+dz/d*(c.r+r)}
  else{const e=[p.x-c.x0+r,c.x1+r-p.x,p.z-c.z0+r,c.z1+r-p.z],m=Math.min(...e);if(m===e[0])p.x=c.x0-r;else if(m===e[1])p.x=c.x1+r;else if(m===e[2])p.z=c.z0-r;else p.z=c.z1+r}}}
-const shore=(x,z,f)=>{const h=hgt(x,z);return h<(z>62&&x<0?2.45:x<0?1.9:1.2)&&ground(x,z,f)<h+.25};const okay=(x,z,f)=>x<322&&z<462&&z>-184&&ground(x,z,f)>-.55&&!(WD&&shore(x,z,f));
+const shore=(x,z,f)=>{if(z<-157&&x>0&&x<4.3)return true;const h=hgt(x,z);return h<(x<0?1.9+.55*Math.min(1,Math.max(0,(z-50)/11)):1.2)&&ground(x,z,f)<h+.25};const okay=(x,z,f)=>x<322&&z<462&&z>-184&&ground(x,z,f)>-.55&&!(WD&&shore(x,z,f));
 
 // ---------- world building
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
@@ -502,6 +502,11 @@ let mmT=0,mmI=null;function mini(dt){if((mmT-=dt)>0)return;mmT=.1;goBtn();const 
  c.rotate(-(G.auto?au.yaw:pl.yaw)+Math.PI);c.beginPath();c.moveTo(0,-11/k);c.lineTo(8/k,9/k);c.lineTo(0,4/k);c.lineTo(-8/k,9/k);c.closePath();c.fillStyle='#fff6e3';c.strokeStyle='#2a1512';c.lineWidth=2.5/k;c.fill();c.stroke();c.restore();c.beginPath();c.arc(w/2,w/2,w/2-3,0,7);c.lineWidth=6;c.strokeStyle='#f0dfba';c.stroke()}
 const hd=V(),want=V(),sp=V();let far_=4.4,stepT=0,T0=0;
 function camHit(a,b){const n=14;for(let i=2;i<=n;i++){const k=i/n,x=lerp(a.x,b.x,k),y=lerp(a.y,b.y,k),z=lerp(a.z,b.z,k);{const h=hgt(x,z);if(y<h+.25||y<h+1.7&&wallAt(x,z))return(i-1)/n}for(const c of near(x,z))if((!c.r||c.r>.6)&&y>c.lo-.1&&y<c.hi+.15&&inside(c,x,z,.27))return(i-1)/n}return 1}
+// Wedged: pushing this way and that and getting nowhere, with no room around. Then back to where there was room.
+const JAM={x:1e9,z:0,t:0,d:0,w:[]},room_=(x,z)=>{const y=ground(x,z,hgt(x,z)+.6);return y-hgt(x,z)<.5&&okay(x,z,y)&&!inWall({x,y,z})&&!wallAt(x,z)},airy=(x,z)=>{let n=0;for(let i=0;i<12;i++){const s=Math.sin(i*.5236),c=Math.cos(i*.5236);if([.5,.9,1.3,1.7,2.1,2.5].every(r=>room_(x+s*r,z+c*r)))n++}return n};
+function jam(dt,m,p){const J=JAM,L=J.w[J.w.length-1];if(!L||Math.hypot(p.x-L[0],p.z-L[1])>1.6){J.w.push([p.x,p.z]);if(J.w.length>60)J.w.shift()}if(Math.hypot(p.x-J.x,p.z-J.z)>2.2){J.x=p.x;J.z=p.z;J.t=J.d=0;return}if(m<.35)return;J.t+=dt;J.d|=1<<Math.floor((pl.yaw/6.2832%1+1)%1*4);const k=(J.d&1)+(J.d>>1&1)+(J.d>>2&1)+(J.d>>3&1);if(J.t<3.2||k<3&&J.t<7)return;J.t=J.d=0;if(airy(p.x,p.z)>3)return;
+ let q=[...J.w].reverse().find(w=>Math.hypot(w[0]-p.x,w[1]-p.z)>2.5&&airy(w[0],w[1])>6);for(let r=2.5;r<26&&!q;r+=.8)for(let i=0;i<16&&!q;i++){const x=p.x+Math.sin(i*.3927)*r,z=p.z+Math.cos(i*.3927)*r;if(room_(x,z)&&airy(x,z)>7)q=[x,z]}
+ if(!q)return;p.x=q[0];p.z=q[1];p.y=ground(q[0],q[1],hgt(q[0],q[1])+.6)+.02;pl.v=pl.vy=0;pl.air=false;J.x=1e9;say(`<b>${lang==='en'?'Back on the path':'വഴിയിലേക്ക് മാറ്റി'}</b>`,null,2400)}
 function move(dt){let ix=st.x+(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),iy=st.y+(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0);if(G.auto&&!G.ride&&sid!==null){const m=Math.min(1,Math.hypot(st.x,st.y));ix=Math.sign(st.x)*Math.pow(Math.abs(st.x),1.5);iy=st.y>.5?st.y:m<.12?0:-m*(Math.abs(st.x)>.8?.6:1)}if(!modal.hidden||cine.list||G.hold)ix=iy=0;if(G.nav){if(Math.hypot(ix,iy)>.25){stopNav()}else if(modal.hidden&&!cine.list&&!G.ride)[ix,iy]=steer(dt)}
  if(G.boat){life.boatTick(dt);return}
  if(G.bus){life.busTick(dt);return}
@@ -515,7 +520,7 @@ function move(dt){let ix=st.x+(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(ke
  const p=pl.p,ox=p.x,oz=p.z;p.x+=Math.sin(pl.yaw)*pl.v*dt;p.z+=Math.cos(pl.yaw)*pl.v*dt;push(p,.36);if(inWall(p)){const a=[[p.x,oz],[ox,p.z],[ox,oz]];const o={x:ox,y:p.y,z:oz};if(!inWall(o))for(const[x,z]of a){p.x=x;p.z=z;if(!inWall(p))break}else{const q=nav?.spot(ox,oz);if(q){p.x=q[0];p.z=q[1];p.y=ground(q[0],q[1],hgt(q[0],q[1])+.6)}}}drive?.block(p,ox,oz);
  if(!G.auto&&Math.hypot(p.x-au.p.x,p.z-au.p.z)<1.15&&Math.abs(p.y-au.p.y)<1.3){const dx=p.x-au.p.x,dz=p.z-au.p.z,l=Math.hypot(dx,dz)||1;p.x=au.p.x+dx/l*1.15;p.z=au.p.z+dz/l*1.15}
  if(!okay(p.x,p.z,p.y)){const nx=p.x,nz=p.z;p.x=ox;p.z=oz;if(WD){if(!okay(ox,oz,p.y)){for(let r=1,k=0;r<60&&!k;r++)for(let i=0;i<12;i++){const x=ox+Math.sin(i*.524)*r,z=oz+Math.cos(i*.524)*r,y=hgt(x,z)+.6;if(okay(x,z,y)&&!inWall({x,y:ground(x,z,y),z})){p.x=x;p.z=z;p.y=ground(x,z,y);k=1;break}}}else if(okay(nx,oz,p.y)&&!inWall({x:nx,y:p.y,z:oz}))p.x=nx;else if(okay(ox,nz,p.y)&&!inWall({x:ox,y:p.y,z:nz}))p.z=nz}}
- const g=ground(p.x,p.z,p.y);pl.vy-=13*dt;p.y+=pl.vy*dt;if(p.y<=g||(!pl.air&&p.y-g<.42&&pl.vy<=0)){if(pl.air&&pl.vy<-3)thud(.3);p.y=pl.air||p.y<g-.6?g:lerp(p.y,g,Math.min(1,dt*18));if(p.y<g)p.y=lerp(p.y,g,.5);pl.vy=0;pl.air=false}else if(p.y-g>.42)pl.air=true;
+ if(WD&&!G.nav&&!G.auto)jam(dt,m,p);const g=ground(p.x,p.z,p.y);pl.vy-=13*dt;p.y+=pl.vy*dt;if(p.y<=g||(!pl.air&&p.y-g<.42&&pl.vy<=0)){if(pl.air&&pl.vy<-3)thud(.3);p.y=pl.air||p.y<g-.6?g:lerp(p.y,g,Math.min(1,dt*18));if(p.y<g)p.y=lerp(p.y,g,.5);pl.vy=0;pl.air=false}else if(p.y-g>.42)pl.air=true;
  if(!pl.air&&pl.v>.6){stepT+=dt*(1.0+pl.v*.40);if(stepT>1){stepT=0;thud(.05+pl.v*.012,p.x<-50.4&&p.z>80?2200:800)}}}
 function tick(dt){SKYO.rainTick(dt,cam);dt*=G.slow||1;zoneTick(dt);if(avOpen&&cine.list)cine.list=[avOpen.shot()],cine.i=0;G.time+=G.mode==='play'||G.mode==='scope'?(modal.hidden&&G.step<5?dt:0):0;uT.value+=dt;uT.value;if(G.tea)G.tea=Math.max(0,G.tea-dt);
  if(G.mode==='play')move(dt);if(G.mode==='play'&&!G.auto&&!G.ride&&!cine.list)apart(pl.p,dt);
