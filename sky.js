@@ -95,7 +95,7 @@ export function Sky(c){const{THREE,R,scene,sun,V,LOW,LITE,H,FOGD,PM,W}=c,{S,LP}=
   const lamp=mix(1-sm(-1.5,6,e),1,.55*cov*(e<30?1:.5)*sm(.6,1,rain));S[6*4+3]=lamp;
   const wetT=sm(.05,.5,rain);wet=force?wetT:Math.max(wetT,sm(.05,.5,weather(t-12e5).rain)*.6);S[2*4+3]=rain;S[3*4+3]=wet;S[4*4+3]=cov;
   const am=1-.12*cov,mo=moonUp;S[36]=k[5]*am*(1+mo*.5);S[37]=k[6]*am*(1+mo*.6);S[38]=k[7]*am*(1+mo*.7);S[39]=mix(.35,1.35,lamp);
-  S[40]=8.2;S[41]=5.3;S[42]=2.7;S[43]=night;R.toneMappingExposure=k[8]*(1+.12*cov*(1-night))*(1-.05*mo);
+  S[40]=8.2;S[41]=5.3;S[42]=2.7;S[43]=night;EX=k[8]*(1+.12*cov*(1-night))*(1-.05*mo);R.toneMappingExposure=EX*eye;
   scene.fog.density=FOGD*(1+1.3*rain+.5*cov+3.2*mist+.25*night);
   const fo=(S[36]*.35+S[37]*.55+S[38]*.1);for(const[m,c0,f=.72]of folk){m.emissive.copy(c0).multiplyScalar(cl(fo*f,.012,1.2));if(night>.3)m.emissive.b=m.emissive.g}
   for(const[m,o,day]of glows)m.material.opacity=o*mix(day,1.25,lamp);
@@ -119,7 +119,9 @@ export function Sky(c){const{THREE,R,scene,sun,V,LOW,LITE,H,FOGD,PM,W}=c,{S,LP}=
   const vis=L.filter(l=>!l[4]),P=new Float32Array(vis.length*3);vis.forEach((l,i)=>{P[i*3]=l[0];P[i*3+1]=l[1]-.05;P[i*3+2]=l[2]});const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(P,3));const ps=new THREE.Points(pg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uS:H.uS,h:c.vh},vertexShader:'#include <common>\nuniform float h;varying float f;void main(){vec4 p=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;float d=-p.z;gl_PointSize=min(h*2.6*(1.+uS[2].w*.6)/max(d,.5),h*.34);f=exp(-d*.006)*smoothstep(.6,3.,d);}',fragmentShader:'#include <common>\nvarying float f;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float a=pow(1.-r,2.6)*.55+pow(1.-r,12.)*1.2;gl_FragColor=vec4(vec3(1.,.60,.27)*a*f*uS[6].w,1.);}'}));ps.renderOrder=6;ps.frustumCulled=false;scene.add(ps);st.nl=[arm.length,L.length]}
  const near=[],v=V();let pickT=0,pX=1e9,pZ=0;
  // called just before drawing
- function lights(cam,p,extra){if(st.in){S[27]=1;R.toneMappingExposure=1.06}if(S[27]<.01)return;if(--pickT<=0||Math.abs(p.x-pX)+Math.abs(p.z-pZ)>5){pickT=6;pX=p.x;pZ=p.z;near.length=0;for(const l of L){const d=(l[0]-p.x)**2+(l[2]-p.z)**2;if(d<6400)near.push([d,l])}near.sort((a,b)=>a[0]-b[0])}
+ // like an eye: looking into a low sun the picture darkens a little, looking away it opens again
+ let EX=1.3,eye=1,eyeT=0;const lk=V();function adapt(cam){cam.getWorldDirection(lk);const a=st.e*D,L=DISC,n=performance.now(),dt=Math.min(.1,(n-eyeT)/1000);eyeT=n;const hz=Math.hypot(lk.x,lk.z)||1,mu=cl((lk.x*L.x+lk.z*L.z)/hz),lo=sm(-7,1,st.e)*(1-sm(30,62,st.e)),want=1-.46*mu*mu*lo*(1-st.cov*.6)*(1-st.rain*.5);eye+=(want-eye)*Math.min(1,dt*2.6);R.toneMappingExposure=st.in?1.06:EX*eye}
+ function lights(cam,p,extra){adapt(cam);if(st.in)S[27]=1;if(S[27]<.01)return;if(--pickT<=0||Math.abs(p.x-pX)+Math.abs(p.z-pZ)>5){pickT=6;pX=p.x;pZ=p.z;near.length=0;for(const l of L){const d=(l[0]-p.x)**2+(l[2]-p.z)**2;if(d<6400)near.push([d,l])}near.sort((a,b)=>a[0]-b[0])}
   cam.updateMatrixWorld();const n=LP.length/4;let i=0;const far=near.length>n?Math.sqrt(near[n][0]):90;for(const x of extra||[]){if(!x||i>=n)continue;v.set(x[0],x[1],x[2]).applyMatrix4(cam.matrixWorldInverse);LP.set([v.x,v.y,v.z,x[3]],i++*4)}
   for(const[,l]of near){if(i>=n)break;const d=Math.hypot(l[0]-p.x,l[2]-p.z);v.set(l[0],l[1],l[2]).applyMatrix4(cam.matrixWorldInverse);LP.set([v.x,v.y,v.z,Math.max(1e-4,l[3]*cl((far-d)/9))],i++*4)}for(;i<n;i++)LP[i*4+3]=0}
  return{now,st,DISC,LIGHT,skyM,dome,RT,lamps,lights,rainTick,folk,glows,env:()=>ENVR,force(o){force=o;last=-1e9;return apply()},async init(){for(let k=0;k<40&&!apply();k++)await Promise.race([Promise.allSettled(Object.values(pics)),new Promise(r=>setTimeout(r,1500))]);if(!ENVR)env()},

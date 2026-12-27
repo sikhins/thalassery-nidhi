@@ -1,7 +1,7 @@
 // Living in the town: health that walking uses up, food for cash, and every way from one table to another on foot, by bus or by auto.
-import{Eat}from'./t50-eat.js?v=1798329011';
-import{PLACE}from'./w-table.js?v=1798329011';
-import{SN}from'./t50-bus.js?v=1798329011';
+import{Eat}from'./t50-eat.js?v=1798334000';
+import{PLACE}from'./w-table.js?v=1798334000';
+import{SN}from'./t50-bus.js?v=1798334000';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const BUS=10,RENT=20,FARE=m=>Math.max(20,Math.round((15+m*.10)/5)*5),PER=.085;
 const FOOD=[['tea',10,10,'ചായ','Tea'],['sul',8,8,'സുലൈമാനി','Sulaimani'],['vada',12,14,'പഴംപൊരി','Banana fritter'],['cake',15,16,'പ്ലം കേക്ക്','Plum cake'],['egg',25,28,'ഓംലെറ്റ്','Omelette'],['kall',40,42,'കല്ലുമ്മക്കായ','Mussels fry'],['bir',90,85,'തലശ്ശേരി ബിരിയാണി','Thalassery biryani']];
@@ -26,7 +26,7 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  const room=(x,z,a)=>{const h=hgt(x,z);if(h<.5||c.drive.roadAt(x,z)<4.4||Tb().L.some(t=>Math.hypot(t.x-x,t.z-z)<4.2))return false;for(let i=0;i<14;i++)for(const r of[.5,1.3,1.9]){const u=x+Math.sin(i*.449)*r,w=z+Math.cos(i*.449)*r;if(!c.clearSpot(u,w)||Math.abs(hgt(u,w)-h)>.16)return false}return true};
  function stallTick(dt){const e=c.cam.position;for(const q of stalls){const d=Math.hypot(q.x-e.x,q.z-e.z),R=c.LOW?70:130;if(d<R&&!q.g){q.g='...';c.thattu(q.x,q.z,q.a).then(g=>{q.g=g||'x'}).catch(()=>{q.g=null})}if(q.g?.isObject3D)q.g.visible=d<R+15;if(d<(c.LOW?34:60)&&!q.P){q.P=c.person(c.lookOf(q.av));q.P.g.position.set(q.px,ground(q.px,q.pz,q.y+.4),q.pz);q.P.g.rotation.y=-Math.PI/2+q.a}else if(d>(c.LOW?46:75)&&q.P){c.dismiss(q.P);q.P=null}if(q.P)c.pose(q.P,0,dt)}}
  const stallNear=(r=3.4)=>{let b=null;for(const q of stalls){const d=D(q,pl.p);if(d<r){r=d;b=q}}return b};
- function menu(){const x=X();H.lay('box wfd',el('div',{className:'t5p'},X_(),el('h2',{textContent:x.menu}),el('div',{className:'fdh'},el('span',{textContent:`${x.hp} ${Math.round(S.hp)}`}),el('span',{textContent:'₹'+S.cash})),el('div',{className:'fd'},...FOOD.map(([n,p,f,m,e])=>el('button',{type:'button',className:S.cash<p?'no':'',onclick(){if(S.cash<p){sp_('poor');c.bad?.();c.say(x.poor(p),null,3000);return}H.lift();eat.eat(n,p,f)}},el('i',{className:'fp',style:`background-image:url(./brand/f_${n}.webp)`}),el('b',{textContent:ml()?m:e}),el('small',{textContent:'+'+f}),el('em',{textContent:'₹'+p}))))))}
+ function menu(){const x=X();H.lay('box wfd',el('div',{className:'t5p'},X_(),el('h2',{textContent:x.menu}),el('div',{className:'fdh'},el('span',{textContent:`${x.hp} ${Math.round(S.hp)}`}),el('span',{textContent:'₹'+S.cash})),el('div',{className:'fd'},...FOOD.map(([n,p,f,m,e])=>el('button',{type:'button',className:S.cash<p?'no':'',onclick(){if(S.cash<p){sp_('poor');c.bad?.();c.say(x.poor(p),null,3000);return}H.lift();if(!((H.bench()?.on||stallNear(6)?.k==='kadal')&&H.bench()?.take([n,p,f])))eat.eat(n,p,f)}},el('i',{className:'fp',style:`background-image:url(./brand/f_${n}.webp)`}),el('b',{textContent:ml()?m:e}),el('small',{textContent:'+'+f}),el('em',{textContent:'₹'+p}))))))}
  function food(){const q=stallNear(4);if(q){menu();return}const s=[...stalls].sort((a,b)=>D(a,pl.p)-D(b,pl.p))[0];if(s)way({x:s.x+Math.cos(s.a)*-1.9,z:s.z+Math.sin(s.a)*1.9,n:stallName(s),k:s.k,then:()=>menu(),stall:1})}
  // ---- tables that are taken: the same for everybody, changing every few minutes; at least a few places always have one free
  const BLK=9*60e3,shut_=new Map(),block=()=>Math.floor((c.sky?.now?.()??Date.now())/BLK);let bk=-1,crowd=new Set();

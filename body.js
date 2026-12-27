@@ -8,10 +8,26 @@ export function Body(THREE){
   spin(a,dq.setFromUnitVectors(a1.subVectors(E,S).normalize(),a2.subVectors(T,S).normalize()));f.getWorldPosition(E);n.getWorldPosition(H);T.copy(S).addScaledVector(D,d);spin(f,dq.setFromUnitVectors(a1.subVectors(H,E).normalize(),a2.subVectors(T,E).normalize()))}
  // which way the fingers point and which way the palm looks
  function hand(P,s,fing,palm){const h=P.b[s+'Hand'],m=P.b[s+'HandMiddle1'],i=P.b[s+'HandIndex1'],p=P.b[s+'HandPinky1'];if(!h||!m||!i||!p)return;h.getWorldPosition(S);m.getWorldPosition(E);i.getWorldPosition(H);p.getWorldPosition(T);const k=s==='Left'?1:-1;a1.subVectors(E,S).normalize();a2.subVectors(H,T);a3.crossVectors(a1,a2).multiplyScalar(k).normalize();a2.crossVectors(a3,a1);b1.copy(fing).normalize();b3.copy(palm).addScaledVector(b1,-palm.dot(b1)).normalize();b2.crossVectors(b3,b1);m1.makeBasis(a1,a2,a3);m2.makeBasis(b1,b2,b3);spin(h,dq.setFromRotationMatrix(m2.multiply(m1.transpose())))}
- function curl(P,s,a,th=.35,spread=0){const i=P.b[s+'HandIndex1'],p=P.b[s+'HandPinky1'];if(!i||!p)return;i.getWorldPosition(H);p.getWorldPosition(T);a2.subVectors(H,T).normalize().multiplyScalar(s==='Left'?-1:1);dq.setFromAxisAngle(a2,1);['Index','Middle','Ring','Pinky'].forEach((f,k)=>{for(let j=1;j<4;j++){const b=P.b[s+'Hand'+f+j];if(b)spin(b,q3.setFromAxisAngle(a2,a*(j===1?.8:1)*(1+k*spread)))}});for(let j=2;j<4;j++){const b=P.b[s+'HandThumb'+j];if(b)spin(b,q3.setFromAxisAngle(a2,th))}}
+ // the fingers. Measured once for each person: how they lie when the hand is flat, and the axis each joint bends about.
+ // A pose is then only angles, always counted from the flat hand, so nothing adds up from frame to frame
+ const FN=['Index','Middle','Ring','Pinky'],SPL=[.045,.008,-.030,-.075],fi=V(),fp=V(),fd_=V(),fx=V(),fy=V(),fz=V(),qf=Q(),tipOf=(b,o)=>b.localToWorld(o.copy(b.position).multiplyScalar(.92));
+ function flat(P,s){const F=P.ff??={};if(F[s]!==undefined)return F[s];const B=P.b,h=B[s+'Hand'],m=B[s+'HandMiddle1'],i=B[s+'HandIndex1'],p=B[s+'HandPinky1'];if(!h||!m||!i||!p)return F[s]=null;h.updateMatrixWorld(true);const k=s==='Left'?1:-1,o={f:[],t:[]};
+  h.getWorldPosition(fx);m.getWorldPosition(fd_).sub(fx).normalize();i.getWorldPosition(fi);p.getWorldPosition(fx);fi.sub(fx);fi.addScaledVector(fd_,-fi.dot(fd_)).normalize();fp.crossVectors(fi,fd_).multiplyScalar(-k);
+  const lay=(b,d,ax,L)=>{for(let j=0;j<b.length;j++){b[j].getWorldPosition(fx);b[j+1]?b[j+1].getWorldPosition(fy):tipOf(b[j],fy);spin(b[j],qf.setFromUnitVectors(fy.sub(fx).normalize(),d));b[j].parent.getWorldQuaternion(pq);L.push([b[j],b[j].quaternion.clone(),ax.clone().applyQuaternion(pi.copy(pq).invert()).normalize()])}};
+  FN.forEach((n,q)=>{const b=[1,2,3].map(j=>B[s+'Hand'+n+j]);if(b.some(x=>!x))return;const d=fd_.clone().multiplyScalar(Math.cos(SPL[q])).addScaledVector(fi,Math.sin(SPL[q]));const L=[];lay(b,d,fi.clone().multiplyScalar(-k).addScaledVector(d,k*fi.dot(d)).normalize(),L);o.f.push(L)});
+  const t=[1,2,3].map(j=>B[s+'HandThumb'+j]);if(t.every(Boolean)){const d0=fd_.clone().multiplyScalar(.70).addScaledVector(fi,.58).addScaledVector(fp,.40).normalize(),d1=fd_.clone().multiplyScalar(.86).addScaledVector(fi,.44).addScaledVector(fp,.24).normalize(),to=fp.clone().multiplyScalar(.75).addScaledVector(fi,-.66);
+   t[0].getWorldPosition(fx);t[1].getWorldPosition(fy);spin(t[0],qf.setFromUnitVectors(fy.sub(fx).normalize(),d0));t[0].parent.getWorldQuaternion(pq);o.t.push([t[0],t[0].quaternion.clone(),fz.crossVectors(d0,to).normalize().clone().applyQuaternion(pi.copy(pq).invert())]);lay([t[1],t[2]],d1,fz.crossVectors(d1,to).normalize().clone(),o.t)}
+  return F[s]=o}
+ // F: four fingers of three angles, T: the thumb
+ function fingers(P,s,F,T){const o=flat(P,s);if(!o)return;o.f.forEach((L,k)=>L.forEach(([b,q,x],j)=>b.quaternion.setFromAxisAngle(x,F[k][j]).multiply(q)));o.t.forEach(([b,q,x],j)=>b.quaternion.setFromAxisAngle(x,T[j]).multiply(q));P.b[s+'Hand'].updateMatrixWorld(true)}
+ const blend=(a,b,k)=>a.map((v,i)=>Array.isArray(v)?blend(v,b[i],k):v+(b[i]-v)*k);
+ // how a hand lies on a table, takes a small thing between thumb and two fingers, holds dice, and lets them go
+ const HP={rest:[[[.16,.28,.17],[.22,.34,.20],[.27,.39,.23],[.30,.44,.26]],[.05,.12,.14]],pinch:[[[.62,.74,.30],[.70,.78,.34],[.62,1.02,.62],[.55,1.05,.66]],[.42,.30,.22]],cup:[[[.52,.72,.46],[.58,.78,.50],[.62,.84,.54],[.62,.90,.58]],[.38,.34,.28]],open:[[[-.04,.08,.05],[.0,.10,.06],[.02,.13,.08],[.04,.17,.10]],[-.06,.02,.04]],reach:[[[.20,.36,.20],[.26,.40,.22],[.36,.56,.32],[.42,.64,.38]],[.10,.12,.12]]};
+ const curl=(P,s,a,th=.35,spread=0)=>fingers(P,s,FN.map((n,k)=>{const q=a*(1+k*spread);return[q*.8,q,q*.8]}),[th*.45,th*.8,th*.7]);
  const at=(P,n,o)=>(P.b[n]||P.b.Head).getWorldPosition(o);
  // the mouth opens: for a bite, for tea, for words
- function jaw(P,a){const j=P.b.Bip01_MJaw;if(!j||a<.004)return;a1.set(1,0,0).applyQuaternion(P.g.quaternion);spin(j,q3.setFromAxisAngle(a1,a))}
+ // (always from the closed mouth: without that each frame opened it a little more)
+ function jaw(P,a){const j=P.b.Bip01_MJaw;if(!j)return;P.jw??=j.quaternion.clone();j.quaternion.copy(P.jw);j.updateMatrixWorld(true);if(a<.004)return;a1.set(1,0,0).applyQuaternion(P.g.quaternion);spin(j,q3.setFromAxisAngle(a1,a))}
  // sitting: hips on the seat, feet on the floor, hands where they belong. Everything in the vehicle's own metres.
  const L=V(),W=V(),fwd=V(),up=V(0,1,0),rt=V(),pole=V();function local(p,y,x,h,z,o){const c=Math.cos(y),s=Math.sin(y);return o.set(p.x+x*c+z*s,p.y+h,p.z-x*s+z*c)}
  const SEAT={drive:{hip:[0,.76,.02],feet:[.15,.39,.46],hands:[.255,1.0,.50]},bench:{hip:[0,.56,-.02],feet:[.13,.09,.40],hands:[.13,.62,.34]},boat:{hip:[0,.42,-2.12],feet:[.15,.05,-1.52],hands:[.14,.85,-1.65]},ride:{hip:[0,.82,-.70],feet:[.12,.40,-.26],hands:[.15,.86,-.40]},scooter:{hip:[0,.93,-.24],feet:[.11,.42,.14],hands:[.285,1.03,.30]},bike:{hip:[0,.98,-.20],feet:[.19,.36,-.02],hands:[.32,1.07,.29]},cycle:{hip:[0,1.08,-.20],feet:[.12,.38,-.06],hands:[.255,1.01,.14]}};
@@ -33,4 +49,29 @@ export function Body(THREE){
   if(o.look!=null){const H=b.Head,N=b.Neck;if(N){spin(N,q3.setFromAxisAngle(rt,(o.bend||0)*.55));spin(N,q3.setFromAxisAngle(up,o.look*.5))}if(H){spin(H,q3.setFromAxisAngle(rt,(o.bend||0)*.35));spin(H,q3.setFromAxisAngle(up,o.look*.5));if(o.nod){w3.set(-Math.cos(o.yaw+o.look),0,Math.sin(o.yaw+o.look));spin(H,q3.setFromAxisAngle(w3,-o.nod))}}}
   g.updateMatrixWorld(true);[['Left',1],['Right',-1]].forEach(([s,k],i)=>{const F=o.feet?.[i];if(F){w4.set(Math.sin(F.yaw??o.yaw),0,Math.cos(F.yaw??o.yaw));reach(P,s+'UpLeg',s+'Leg',s+'Foot',F.p,pole.copy(up).multiplyScalar(.35).addScaledVector(fwd,.45).addScaledVector(w4,1).addScaledVector(rt,-k*.10));const f=b[s+'Foot'],t=b[s+'ToeBase'];if(f&&t){f.getWorldPosition(r1);t.getWorldPosition(r2);r3.subVectors(r2,r1).normalize();const e=(F.toe||0);fT.copy(w4).multiplyScalar(Math.cos(e+.45)).addScaledVector(up,-Math.sin(e+.45)).normalize();spin(f,dq.setFromUnitVectors(r3,fT))}}
    const h=o.hands?.[i];if(h){reach(P,s+'Arm',s+'ForeArm',s+'Hand',h.p,h.pole||w5.copy(rt).multiplyScalar(-k*.7).addScaledVector(up,-1).addScaledVector(fwd,-.3));if(h.f)hand(P,s,h.f,h.n);curl(P,s,h.c??.5,h.th??.4)}})}
- return{reach,hand,curl,jaw,sit,rider,act,at,spin,V}}
+ // ---- a glass in the hand. The palm lies against it, every finger bends joint by joint until it touches the glass and no further,
+ // the thumb closes from the other side. Worked out once for each person, then the fingers keep it.
+ const RG=h=>cl(.0262+(h+.03)*.0885,.0240,.0345),g1=V(),g2=V(),g3=V(),g4=V(),g5=V(),gF=V(),gN=V(),qg=Q(),qh2=Q();
+ const rad=(p,C,A)=>{g5.subVectors(p,C);const h=g5.dot(A);return[g5.addScaledVector(A,-h).length(),h]};
+ const ZERO=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
+ function grip(P,s,C,A,Fd,pole){const h=P.b[s+'Hand'],m=P.b[s+'HandMiddle1'],i1=P.b[s+'HandIndex1'];if(!h||!m||!i1)return C;const k=s==='Left'?1:-1;
+  gF.copy(Fd).addScaledVector(A,-Fd.dot(A)).normalize();gN.crossVectors(A,gF).multiplyScalar(-k);
+  h.getWorldPosition(g1);m.getWorldPosition(g2);const len=g1.distanceTo(g2),sc=cl(len/.092,.6,1.15),off=.0305+.0150*sc,ah=.012*sc;
+  g3.copy(C).addScaledVector(gN,-off).addScaledVector(gF,-(len+ah));reach(P,s+'Arm',s+'ForeArm',s+'Hand',g3,pole);hand(P,s,gF.clone(),gN.clone());
+  // where the glass really is, in case the arm is too short for it
+  h.getWorldPosition(g1);const c=g1.clone().addScaledVector(gF,len+ah).addScaledVector(gN,off),K=(P.gr??={});
+  if(!K[s]){fingers(P,s,ZERO,[0,0,0]);const o=K[s]=[],pad=.0078*sc,ax=A.clone().multiplyScalar(-k),lim=[1.25,1.65,1.15];for(const f of FN)for(let j=1;j<4;j++){const b=P.b[s+'Hand'+f+j];if(b)o.push([b,null,b.quaternion.clone()])}
+   for(const f of FN){const b=[1,2,3].map(j=>P.b[s+'Hand'+f+j]);if(!b[0]||!b[1]||!b[2])continue;for(let j=0;j<3;j++){let a=0;for(;a<lim[j];a+=.05){spin(b[j],qg.setFromAxisAngle(ax,.05));b[j].getWorldPosition(g1);j<2?b[j+1].getWorldPosition(g2):tipOf(b[2],g2);const[r2_,h2]=rad(g2,c,A);g4.copy(g1).lerp(g2,.55);const[r3_,h3]=rad(g4,c,A);if(r2_<RG(h2)+pad||r3_<RG(h3)+pad*.9){spin(b[j],qg.setFromAxisAngle(ax,-.05));break}}}}
+   const th=[1,2,3].map(j=>P.b[s+'HandThumb'+j]);if(th[0]&&th[1]&&th[2]){for(const b of th)o.push([b,null,b.quaternion.clone()]);const T_=c.clone().addScaledVector(gF,-.72*(RG(.012)+pad)).addScaledVector(gN,.69*(RG(.012)+pad)).addScaledVector(A,.014);
+    for(let n=0;n<14;n++)for(let j=2;j>=0;j--){tipOf(th[2],g2);th[j].getWorldPosition(g1);g3.subVectors(g2,g1).normalize();g4.subVectors(T_,g1).normalize();const an=g3.angleTo(g4);if(an<.01)continue;qh2.identity().slerp(qg.setFromUnitVectors(g3,g4),Math.min(1,(j===0?.10:.22)/an));spin(th[j],qh2)}}
+   for(const q of o)q[1]=q[0].quaternion.clone()}
+  else for(const[b,q]of K[s])b.quaternion.copy(q);h.updateMatrixWorld(true);return c}
+ const letGo=P=>jaw(P,0);
+ // one moment of drinking. f: where the body faces, r: its right, rest: where the glass waits, s: 0 there .. 1 at the lips, tl: how far it is tipped
+ const dA=V(),dF=V(),dR=V(),dM=V();
+ function drink(P,f,r,rest,s,tl){const hb=P.b.Head,lb=P.b.Bip01_MBottomLip;if(hb&&s>.001){hb.getWorldPosition(g1);if(lb){lb.getWorldPosition(g2);g3.subVectors(g2,g1);g3.y=0;g3.normalize();const an=Math.atan2(g3.x*f.z-g3.z*f.x,g3.dot(f));spin(hb,qg.setFromAxisAngle(up,-an*s))}spin(hb,qg.setFromAxisAngle(r,(.04+tl*.26)*s))}
+  const lip=at(P,'Bip01_MBottomLip',V());if(!lb)lip.addScaledVector(f,.1).addScaledVector(up,.02);
+  dA.copy(up).applyAxisAngle(r,tl);dR.set(0,0,0).addScaledVector(f,-.0335).addScaledVector(up,.047).applyAxisAngle(r,tl);dM.copy(lip).addScaledVector(f,.008).addScaledVector(up,.003).sub(dR);
+  const C=rest.clone().lerp(dM,s).addScaledVector(f,Math.sin(s*Math.PI)*.045);dF.copy(f).multiplyScalar(.62-.34*s).addScaledVector(r,-(.78+.17*s)).applyAxisAngle(r,tl);
+  const c=grip(P,'Right',C,dA,dF,g4.set(0,-1,0).addScaledVector(r,.55-.1*s).addScaledVector(f,-.25).normalize().clone());jaw(P,.075*Math.max(0,(s-.7)/.3));return c}
+ return{reach,hand,curl,tipOf,fingers,blend,HP,jaw,sit,rider,act,at,spin,grip,letGo,drink,V}}

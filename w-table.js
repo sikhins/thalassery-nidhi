@@ -1,6 +1,6 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798329011';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798334000';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={
@@ -55,8 +55,24 @@ export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.Te
  // seat k: where the hips go, which way it looks
  const ang=(t,k)=>t.yaw-Math.PI/2-k*Math.PI/2,seat=(t,k)=>{const a=ang(t,k);return{x:t.x+Math.sin(a)*REACH,y:t.y,z:t.z+Math.cos(a)*REACH,yaw:a+Math.PI}},loc=(t,u,h,v,o=V(0,0,0))=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw);return o.set(t.x+u*q+v*s,t.y+h,t.z-u*s+v*q)},inv=(t,p)=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw),x=p.x-t.x,z=p.z-t.z;return[x*q-z*s,x*s+z*q]};
  const w1=V(0,0,0),w2=V(0,0,0),dn=V(0,-1,0);
- // somebody on stool k, the hands on the edge of the table; h: 0..1 the right hand on its way to a point on the board
- function sit(P,t,k,dt,h=0,to=null){const s=seat(t,k);c.pose(P,0,dt);w1.set(s.x,s.y+.445-.56+.03,s.z);c.body.sit(P,w1,s.yaw,'bench');P.g.updateMatrixWorld(true);const f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[Math.cos(s.yaw),-Math.sin(s.yaw)];for(const[n,q]of[['Left',1],['Right',-1]]){w1.set(s.x+f[0]*.30+r[0]*q*.27,t.y+TOP+.035,s.z+f[1]*.30+r[1]*q*.27);if(q<0&&h>0&&to)w1.lerp(to,h),w1.y+=Math.sin(h*Math.PI)*.05;c.body.reach(P,n+'Arm',n+'ForeArm',n+'Hand',w1,w2.set(r[0]*q*.5-f[0]*.3,-1,r[1]*q*.5-f[1]*.3));c.body.hand(P,n,w2.set(f[0]-r[0]*q*.25,-.12,f[1]-r[1]*q*.25).clone(),dn.clone());c.body.curl(P,n,.35,.2)}}
+ // somebody on stool k, both hands lying on the table; h: 0..1 the right hand on its way to a point on the board, how: 'piece' or 'dice'
+ // The hand goes in an arc with the fingers ahead of the wrist, opens on the way, closes on the thing, and the back leans when it is far
+ const hp=V(0,0,0),hf=V(0,0,0),hn=V(0,0,0),pl_=V(0,0,0),sh=V(0,0,0),rx=V(0,0,0),sm=k=>{k=Math.min(1,Math.max(0,k));return k*k*k*(k*(k*6-15)+10)};
+ function sit(P,t,k,dt,h=0,to=null,how='piece'){const B=c.body,s=seat(t,k);c.pose(P,0,dt);w1.set(s.x,s.y+.445-.56+.03,s.z);B.sit(P,w1,s.yaw,'bench');P.g.updateMatrixWorld(true);const f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[Math.cos(s.yaw),-Math.sin(s.yaw)],y0=t.y+TOP,sd=P.sd??=Math.random()*50,T_=P.ht=(P.ht||sd)+dt,S=P.hs??={};
+  for(const[n,q]of[['Left',1],['Right',-1]]){const o=S[n]??={p:V(0,0,0),f:V(0,0,0),e:0,F:null,T:null},go=q<0&&to?sm(h):0,a=Math.sin(sd*(q+3)),in_=.42+.12*a;if(q<0&&to&&h>0){o.to=(o.to||V(0,0,0)).copy(to);if(how==='dice')o.to.set(s.x+f[0]*.47-r[0]*.07,y0+.055,s.z+f[1]*.47-r[1]*.07)}
+   // lying: wrist near the edge, turned inwards, breathing a little; now and then the fingers stir
+   hp.set(s.x+f[0]*(.225+.02*a)+r[0]*q*(.245+.015*a),y0+.043+Math.sin(T_*1.3+q)*.0012,s.z+f[1]*(.225+.02*a)+r[1]*q*(.245+.015*a));hf.set(f[0]-r[0]*q*in_,-.10,f[1]-r[1]*q*in_).normalize();
+   if(go>0){hn.set(o.to.x-s.x-r[0]*q*.24,0,o.to.z-s.z-r[1]*q*.24).normalize();pl_.copy(o.to).addScaledVector(hn,how==='dice'?-.125:-.118);pl_.y=o.to.y+(how==='dice'?.085:.105);hn.y=how==='dice'?-.42:-.72;hn.normalize();hp.lerp(pl_,go);hp.y+=Math.sin(go*Math.PI)*.055;hf.lerp(hn,sm(go*1.15)).normalize()}
+   // the wrist follows, it does not jump
+   const kf=o.e?1-Math.exp(-dt*(go>.93?70:go>0?24:11)):1;if(o.p.distanceToSquared(hp)>.8)o.e=0;if(!o.e){o.p.copy(hp);o.f.copy(hf);o.e=1}else{o.p.lerp(hp,kf);o.f.lerp(hf,kf).normalize()}
+   if(q<0){const A=P.b.RightArm,E_=P.b.RightForeArm,H_=P.b.RightHand;if(A&&E_&&H_&&P.b.Spine){A.getWorldPosition(sh);E_.getWorldPosition(w1);const L=sh.distanceTo(w1)+w1.distanceTo(H_.getWorldPosition(w2)),far=sh.distanceTo(o.p)-L*.93;o.b=(o.b||0)+(Math.max(0,Math.min(.62,far*2.1))-(o.b||0))*(1-Math.exp(-dt*9));if(o.b>.004){rx.set(-r[0],0,-r[1]);B.spin(P.b.Spine,LQ.setFromAxisAngle(rx,-o.b*SG));if(P.b.Neck)B.spin(P.b.Neck,LQ.setFromAxisAngle(rx,o.b*SG*.55))}}}
+   B.reach(P,n+'Arm',n+'ForeArm',n+'Hand',o.p,w2.set(r[0]*q*.62-f[0]*.25,-1+.35*go,r[1]*q*.62-f[1]*.25));B.hand(P,n,hn.copy(o.f).clone(),dn.clone());
+   const st=Math.max(0,Math.sin(T_*.37+sd+q)-.86)*7,W_=B.HP,rs=W_.rest,near=sm((go-.72)/.28),want=go<=0?rs:how==='dice'?B.blend(B.blend(rs,W_.cup,sm(go*2.2)),W_.open,sm((h-.80)/.20)):B.blend(B.blend(rs,W_.reach,sm(go*1.8)),W_.pinch,near);
+   const kk=o.F?1-Math.exp(-dt*(go>0?26:9)):1;o.F=o.F?B.blend(o.F,want[0],kk):want[0];o.T=o.T?B.blend(o.T,want[1],kk):want[1];
+   B.fingers(P,n,st>0&&go<=0?o.F.map((L,i)=>L.map((v,j)=>v-(j?0:.16*st*Math.max(0,Math.sin(T_*9-i*.7))))):o.F,o.T);
+   // the last stretch is measured at the fingertips: thumb and forefinger meet at the head of the piece
+   if(go>.35&&how==='piece'&&P.b.RightHandIndex3&&P.b.RightHandThumb3)for(let i=0;i<2;i++){B.tipOf(P.b.RightHandIndex3,pl_);B.tipOf(P.b.RightHandThumb3,sh);pl_.lerp(sh,.5);sh.copy(o.to);sh.y+=.040;sh.sub(pl_).multiplyScalar(sm((go-.35)/.55));P.b.RightHand.getWorldPosition(w1).add(sh);B.reach(P,'RightArm','RightForeArm','RightHand',w1.clone(),w2.set(-r[0]*.62-f[0]*.25,-.65,-r[1]*.62-f[1]*.25));B.hand(P,n,hn.copy(o.f).clone(),dn.clone())}}}
+ const LQ=new THREE.Quaternion(),SG=1;
  // ---- boards
  const cv=(w,h=w)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e},ctex=e=>{const t=new THREE.CanvasTexture(e);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
  // years of play: the grain of the board through the paint, worn squares, scratches, dirt in the edges, the ring of a glass
