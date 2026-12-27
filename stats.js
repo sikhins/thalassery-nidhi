@@ -3,7 +3,8 @@
 const ID='G-7N42R7Z766';// the measurement id of the web stream, G-XXXXXXXXXX.
 const Q=new URLSearchParams(location.search),test=location.hash==='#stat';
 const off=()=>{try{return localStorage.getItem('tly-nostat')==='1'}catch{return false}};
-if(ID&&(test||location.hostname==='thalasserivaa.in'&&!navigator.webdriver)&&!off()){
+const HOLD=true;
+if(!HOLD&&ID&&(test||location.hostname==='thalasserivaa.in'&&!navigator.webdriver)&&!off()){
  window.dataLayer=window.dataLayer||[];const g=function(){window.dataLayer.push(arguments)};
  // only what tells where a visit came from stays in the address
  const u=new URL(location.origin+location.pathname);for(const k of['utm_source','utm_medium','utm_campaign','utm_content'])if(Q.get(k))u.searchParams.set(k,Q.get(k).slice(0,60));
