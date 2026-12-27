@@ -89,7 +89,7 @@ export function Sky(c){const{THREE,R,scene,sun,V,LOW,LITE,H,FOGD,PM,W}=c,{S,LP}=
   if(!byMoon)dir(LIGHT,hv.sun.az,se);else{const w=sm(6,16,mEl)*sm(.05,.5,hv.lit);if(mEl>6&&hv.lit>.05){dir(LIGHT,hv.moon.az,Math.max(mEl,22)*D);I=w*1.7}else{dir(LIGHT,205*D,48*D);I=.42*(1-sm(-4,6,mEl)*sm(.05,.3,hv.lit))+.12}I*=night*(1-.8*cov);col=[.42,.66,1]}
   sun.color.setRGB(...col);sun.intensity=I;st.I=I;st.dirty=true;
   // disc in the sky
-  if(e>-2){dir(DISC,hv.sun.az,hv.sun.el);S.set([DISC.x,DISC.y,DISC.z,0],28);const w=sm(3,25,e),f=(1-cov)*(1-.6*mist);S.set([mix(14,26,w)*f,mix(8,23,w)*f,mix(3.6,17,w)*f],32)}
+  if(e>-2){dir(DISC,hv.sun.az,hv.sun.el);S.set([DISC.x,DISC.y,DISC.z,0],28);const w=sm(3,25,e),f=(1-cov)*(1-.6*mist)*sm(-2,.35,e);/* fades out as it sinks: at -2 the moon takes this place */S.set([mix(14,26,w)*f,mix(8,23,w)*f,mix(3.6,17,w)*f],32)}
   else{const m=V();dir(m,hv.moon.az,hv.moon.el);S.set([m.x,m.y,m.z,.5+.5*hv.lit],28);const f=sm(-4,-9,e)*(1-.9*cov)*1.5;S.set([1*f,.94*f,.80*f],32);dir(uM.value,hv.sun.az,hv.sun.el)}
   S[35]=(1-sm(-14,-7,e))*(1-cov)*(1-.5*mist);S[4+3]=hv.sun.az;
   const lamp=mix(1-sm(-1.5,6,e),1,.55*cov*(e<30?1:.5)*sm(.6,1,rain));S[6*4+3]=lamp;
