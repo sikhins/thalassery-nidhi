@@ -1,5 +1,5 @@
 // Benches on the sea walk: sit down, drink a tea.
-import{icon}from'./icons.js?v=1798341449';
+import{icon}from'./icons.js?v=1798342943';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(Boolean));return e};
 const TX={ml:{sit:'ഇവിടെ ഇരിക്കാം',up:'എഴുന്നേൽക്കാം',food:'ഭക്ഷണം, ചായ',come:'Bench-ൽ ഇരുന്ന് കടൽ നോക്കി കഴിക്കാം.',cam:'Camera',n:'കടലിനരികെയുള്ള bench',full:'എല്ലാ bench-ലും ആളുണ്ട്. കുറച്ചു കഴിഞ്ഞ് നോക്കൂ.',nice:'ആഹാ! കടൽക്കാറ്റും ചൂടു ചായയും.'},en:{sit:'Sit here',up:'Stand up',food:'Food and tea',come:'Sit on a bench and eat looking at the sea.',cam:'Camera',n:'A bench by the sea',full:'Every bench is taken. Look again in a while.',nice:'Sea breeze and hot tea!'}};
 // new benches near the wall; the old stone ones by the lamps can be sat on too

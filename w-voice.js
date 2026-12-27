@@ -1,5 +1,5 @@
 // The friend's voice in Malayalam (made with ElevenLabs from our own lines, voice/w/*.mp3). One line at a time; the music steps back while it speaks.
-const GAP={back:600,low:120,poor:60,fish:600,got:200,bus:300,full:60,here:90,call:8,win:0,lose:0};
+const GAP={back:600,low:120,poor:60,fish:600,got:200,bus:300,full:60,here:90,call:8,win:0,lose:0,bat:900,run:600};
 export function Voice(c){const a=new Audio();a.preload='auto';a.volume=1;let un=false,cur=null,next=null,on=true;try{on=localStorage.getItem('tlw-vo')!=='0'}catch{}const last={},end=[];
  const open=()=>{if(un)return;un=true;removeEventListener('pointerdown',open,true);removeEventListener('keydown',open,true);if(cur)return;a.muted=true;a.src='./voice/w/win.mp3';a.play().then(()=>{if(!cur){a.pause()}a.muted=false}).catch(()=>{a.muted=false;un=false})};addEventListener('pointerdown',open,true);addEventListener('keydown',open,true);
  const talking=()=>window.tlyLoud?.length>0||window.tlyMic?.on&&window.tlyParty?.().size>0;
