@@ -1,10 +1,10 @@
 // THALASSERY 50: open the crates, chase the cards that fly on the wind. Nobody robs you and nothing is lost: a good tap pays more, a slow one still opens.
 // Every five minutes one golden chest for everybody.
-import*as K from './t50-core.js?v=1798357648';
-import{PLACES}from './t50-data.js?v=1798357648';
-import{SPOTS as ALL}from './t50-spots.js?v=1798357648';
-import{LOTS}from './t50-hotel.js?v=1798357648';
-import{tier}from './t50-price.js?v=1798357648';
+import*as K from './t50-core.js?v=1798364246';
+import{PLACES}from './t50-data.js?v=1798364246';
+import{SPOTS as ALL}from './t50-spots.js?v=1798364246';
+import{LOTS}from './t50-hotel.js?v=1798364246';
+import{tier}from './t50-price.js?v=1798364246';
 // no crate stands where a hotel may stand
 const SPOTS=ALL.filter(q=>!LOTS.some(l=>Math.hypot(l[2]-q[0],l[3]-q[1])<8.5));
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null));return e};

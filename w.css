@@ -351,3 +351,5 @@ body:has(#say:not([hidden])) #wnr{visibility:hidden}
 .seat_ #won{display:none!important}@media (orientation:portrait){.tw #t5v .two_{flex-wrap:wrap}.tw #t5v .two_ button{min-width:92px}}
 .tw #t5v.wsf .on{margin-top:14px;max-height:56vh;overflow:auto;overscroll-behavior:contain}.wsf .rw span::before{content:none}
 @media (orientation:portrait){html body #wtu{gap:6px}html body #wtu b{font-size:15px;min-width:0}html body #wtu button{padding:12px 8px 9px;font-size:13px;flex:none}}
+/* the line about counting, on the title */
+#pn{display:none}.tw #title #pn{display:block;grid-column:1/-1;margin:10px 0 0;font:500 12px/1.5 Anek,"Noto Sans Malayalam",sans-serif;color:#e9e3d6;opacity:.8}.tw #title #pn a{color:#fece03;display:inline-block;padding:8px 6px}

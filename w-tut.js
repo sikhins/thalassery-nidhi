@@ -11,7 +11,7 @@ export function Tut(c,H){const S=H.S,{G,pl}=c,X=()=>TX[c.lang()==='en'?'en':'ml'
  const spotT=()=>[tbl.x+Math.sin(tbl.yaw)*1.8,tbl.z+Math.cos(tbl.yaw)*1.8],stall=()=>H.town().stalls.find(q=>q.k==='kadal')||H.town().stalls[0];
  function way(){if(!free())return;if(S.tu===0){const[x,z]=H.town().spot(...spotT());c.goTo(x,z,'')}else if(S.tu===3){const q=stall(),[x,z]=H.town().spot(q.x+Math.cos(q.a)*-1.9,q.z+Math.sin(q.a)*1.9);tb=[x,z];c.goTo(x,z,'')}}
  function step(){if(S.tu>3)S.tu>5?finish(true):set(S.tu+1);else way()}
- function finish(ok){on=false;S.tu=9;H.keep();bar.hidden=hand.hidden=true;c.nav0?.();if(!ok)Vo.stop();if(ok&&!S.tg){S.tg=1;H.gain(GIFT);c.say(X().done(GIFT),null,4200)}}
+ function finish(ok){window.tlyStat?.(ok?'tutorial_complete':'tutorial_skip',{step:S.tu+1});on=false;S.tu=9;H.keep();bar.hidden=hand.hidden=true;c.nav0?.();if(!ok)Vo.stop();if(ok&&!S.tg){S.tg=1;H.gain(GIFT);c.say(X().done(GIFT),null,4200)}}
  function start(again){if(again){S.tu=0;S.hp=Math.min(S.hp,70)}if(S.tu>=9)return;S.tu=S.tu<3?0:S.tu>3?4:3;on=true;said=-1;const L=H.tables().filter(t=>t.k==='kadal');tbl=(L.length?L:H.tables()).slice().sort((a,b)=>D(a.x,a.z)-D(b.x,b.z))[0];set(S.tu)}
  // the finger over the thing to touch
  function point(){let e=null;const k=S.tu,v=document.getElementById('t5v'),open=!v.hidden;if(k===1&&!open)e=document.getElementById('act');else if(k===2)e=document.querySelector('#wm .rl:not([hidden])');else if(k===3){e=open?v.querySelector('.fd button'):D(...(tb||[1e9,0]))<4.6?document.getElementById('act'):null}else if(!open&&k>3){const N=document.querySelectorAll('#wnav button');e=[N[1],N[0],N[3]][k-4]}
