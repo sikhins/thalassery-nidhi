@@ -1,26 +1,26 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798342943';
-import{Tut}from'./w-tut.js?v=1798342943';
-import{Fish}from'./w-fish.js?v=1798342943';
-import{Town}from'./w-town.js?v=1798342943';
-import{Dash}from'./w-dash.js?v=1798342943';
-import{Street}from'./w-street.js?v=1798342943';
-import{Ride}from'./w-ride.js?v=1798342943';
-import{Board}from'./w-board.js?v=1798342943';
-import{Cricket,Both}from'./w-cricket.js?v=1798342943';
-import{Intro}from'./w-intro.js?v=1798342943';
-import{Run}from'./w-run.js?v=1798342943';
-import{Bench}from'./w-bench.js?v=1798342943';
-import{Reel}from'./w-reel.js?v=1798342943';
-import{Chat}from'./w-chat.js?v=1798342943';
-import{icon}from'./icons.js?v=1798342943';
-import{Names}from'./w-names.js?v=1798342943';
-import{Goals}from'./w-goals.js?v=1798342943';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798342943';
-import{Matches}from'./w-match.js?v=1798342943';
-import{GAMES}from'./w-rules.js?v=1798342943';
-import{Buses}from'./t50-bus.js?v=1798342943';
+import{Voice}from'./w-voice.js?v=1798352583';
+import{Tut}from'./w-tut.js?v=1798352583';
+import{Fish}from'./w-fish.js?v=1798352583';
+import{Town}from'./w-town.js?v=1798352583';
+import{Dash}from'./w-dash.js?v=1798352583';
+import{Street}from'./w-street.js?v=1798352583';
+import{Ride}from'./w-ride.js?v=1798352583';
+import{Board}from'./w-board.js?v=1798352583';
+import{Cricket,Both}from'./w-cricket.js?v=1798352583';
+import{Intro}from'./w-intro.js?v=1798352583';
+import{Run}from'./w-run.js?v=1798352583';
+import{Bench}from'./w-bench.js?v=1798352583';
+import{Reel}from'./w-reel.js?v=1798352583';
+import{Chat}from'./w-chat.js?v=1798352583';
+import{icon}from'./icons.js?v=1798352583';
+import{Names}from'./w-names.js?v=1798352583';
+import{Goals}from'./w-goals.js?v=1798352583';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798352583';
+import{Matches}from'./w-match.js?v=1798352583';
+import{GAMES}from'./w-rules.js?v=1798352583';
+import{Buses}from'./t50-bus.js?v=1798352583';
 const LINK='https://thalasserivaa.in/';
 const TX={ml:{title:'',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'Start Game',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
   goal:'ഏതെങ്കിലും മേശയിൽ ഇരുന്ന് കളിക്കൂ',nav:['കളിക്കാം','മീൻ പിടിക്കാം','ഭക്ഷണം','കൂട്ടുകാർ'],rentN:'വാടക വണ്ടി',sit:'ഇരുന്ന് കളിക്കാം',join:n=>`${n}-നോട് കളിക്കാം`,busy:'ഇവിടെ കളി നടക്കുന്നു',h:'എന്ത് കളിക്കണം?',at:n=>`${n}`,who:'ആരോട് കളിക്കണം?',pc:n=>`${n} (computer)`,lv:['എളുപ്പം','ഇടത്തരം','കഠിനം'],winS:'ജയിച്ചാൽ കിട്ടുന്ന പൈസ',frB:'വിളിക്കൂ',anyB:'ഇരിക്കാം',fr:'കൂട്ടുകാരനോട്',frP:'Online ഉള്ളവരെ, അല്ലെങ്കിൽ link അയക്കാം',any:'പുതിയ ഒരാളോട്',anyP:'ആരെങ്കിലും വരുന്നത് വരെ കാത്തിരിക്കാം',g:{ludo:['Mini Ludo','രണ്ട് കരു നടുക്ക് എത്തിക്കൂ. 4 മിനിറ്റ്'],snake:['പാമ്പും കോണിയും','ആദ്യം 100-ൽ എത്തിയാൽ ജയം. 4 മിനിറ്റ്'],cricket:['Cricket','6 പന്ത് വീതം. കൂടുതൽ റൺസ് എടുത്താൽ ജയം']},win:n=>`ജയിച്ചാൽ ₹${n}`,
@@ -86,10 +86,10 @@ export function World(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground}
  function play(t){if(!T.closed()||Mt.on||busy||lobby)return;const x=X();const tb=pickTable(t),GL=tb.k==='stadium'?['cricket']:['ludo','snake'];let g=GL.includes(S.g)?S.g:GL[0];const more=(k,a,b,f)=>el('button',{type:'button',onclick(){lift();f()}},pic(k),el('b',{textContent:a}),el('small',{textContent:b}));const draw=()=>{const L=x.g,b=el('div',{className:'t5p'},X_(),el('h2',{textContent:x.h}),el('div',{className:'gm'+(GL.length>1?' g3':'')},...GL.map(k=>el('button',{type:'button',className:k===g?'on':'',onclick(){g=S.g=k;keep();draw()}},pic(k),el('b',{textContent:L[k][0]}),el('small',{textContent:L[k][1]}))),GL.length>1?more('cricket',L.cricket[0],ml()?'Stadium-ൽ. 6 പന്ത് വീതം':'At the stadium. Six balls each',()=>goalGo('cricket')):more('run',ml()?'ഓട്ടം':'Running',ml()?`ഒരു റൗണ്ട്. ഒന്നാമതായാൽ ₹60${S.br?'. Record '+S.br+' s':''}`:`One lap. First gets ₹60${S.br?'. Record '+S.br+' s':''}`,()=>run_.go())),
    el('div',{className:'wwh'},el('h3',{textContent:`${x.who} · ${placeN(tb.k)}`}),el('div',{className:'rw'},el('span',{},el('b',{textContent:x.pc(tb.who[ml()?0:1])}),el('small',{textContent:x.winS})),el('div',{className:'lv3'},...(g==='snake'?[1]:[0,1,2]).map(i=>el('button',{type:'button',className:g==='snake'||i===S.lv?'go':'',onclick(){if(g!=='snake')S.lv=i;keep();lift();solo(g,i,tb)}},el('b',{textContent:g==='snake'?x.nav[0]:x.lv[i]}),el('small',{textContent:'₹'+PAY[g].c[i]}))))),
     el('div',{className:'duo'},el('div',{className:'rw'},el('span',{},el('b',{textContent:x.fr}),el('small',{textContent:x.frP})),duoB(x.frB,PAY[g].h,()=>{lift();host(g,tb,'f')})),el('div',{className:'rw'},el('span',{},el('b',{textContent:x.any}),el('small',{textContent:x.anyP})),duoB(x.anyB,PAY[g].h,()=>{lift();anyone(g,tb)})))),btn(ml()?'എവിടെയൊക്കെ മേശ ഒഴിവുണ്ട്?':'Where are tables free?',()=>{lift();places()},'lk wgo'));lay('box wg',b)};draw()}
- const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0],mine=()=>({k:'me',id:window.tlyMe||'me',name:me(),av:net.av}),cpu=(t,i,lv,g)=>{let q=i===0?t.who:LOCALS[(t.id+i*3)%LOCALS.length];if(g==='cricket'&&q[2][0]!=='m'){const M_=LOCALS.filter(l=>l[2].startsWith('my'));q=M_[t.id%M_.length]}return{k:'cpu',name:q[ml()?0:1],av:q[2],lv,local:i===0}};
+ const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0],mine=()=>({k:'me',id:window.tlyMe||'me',name:me(),av:net.av}),cpu=(t,i,lv)=>{const q=i===0?t.who:LOCALS[(t.id+i*3)%LOCALS.length];return{k:'cpu',name:q[ml()?0:1],av:q[2],lv,local:i===0}};
  let first=Math.random()<.5?0:1;
  async function sitAt(f,t){if(t&&Math.hypot(t.x-pl.p.x,t.z-pl.p.z)<11&&!G.auto){f();return}for(let i=0;busy&&i<120;i++)await wait(80);busy=true;await dark(true);if(G.auto)c.exit();f();c.drive.bring(pl.p.x,pl.p.z);try{await Promise.race([c.zoneReady(pl.p.x,pl.p.z),wait(5000)])}catch{}busy=false;await dark(false)}
- function solo(g,lv,t,again){t=again?t:pickTable(t,g);if(!again&&town_?.away(t)){c.say(town_.X().gone(t.who[ml()?0:1]),null,3600);return}if(again&&town_?.away(t)){Mt.quit();c.say(town_.X().gone(t.who[ml()?0:1]),null,3600);return}const f=()=>{first=1-first;Mt.start({id:'s'+Date.now(),g,seed:seed(),first,t,seats:[mine(),cpu(t,0,lv,g)],solo:true});status(3,g,t.id,2)};again?f():sitAt(f,t);T.redo=()=>solo(g,lv,t,true)}
+ function solo(g,lv,t,again){t=again?t:pickTable(t,g);if(!again&&town_?.away(t)){c.say(town_.X().gone(t.who[ml()?0:1]),null,3600);return}if(again&&town_?.away(t)){Mt.quit();c.say(town_.X().gone(t.who[ml()?0:1]),null,3600);return}const f=()=>{first=1-first;Mt.start({id:'s'+Date.now(),g,seed:seed(),first,t,seats:[mine(),cpu(t,0,lv)],solo:true});status(3,g,t.id,2)};again?f():sitAt(f,t);T.redo=()=>solo(g,lv,t,true)}
  // ---- a table of your own that waits for others
  let lobby=null;const online=()=>!!net.room&&!!window.tlySend;
  // signing in without leaving the town; then go on with what was wanted

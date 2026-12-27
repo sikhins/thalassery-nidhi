@@ -1,7 +1,7 @@
 // Living in the town: health that walking uses up, food for cash, and every way from one table to another on foot, by bus or by auto.
-import{Eat}from'./t50-eat.js?v=1798342943';
-import{PLACE}from'./w-table.js?v=1798342943';
-import{SN}from'./t50-bus.js?v=1798342943';
+import{Eat}from'./t50-eat.js?v=1798352583';
+import{PLACE}from'./w-table.js?v=1798352583';
+import{SN}from'./t50-bus.js?v=1798352583';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const BUS=10,RENT=20,FARE=m=>Math.max(20,Math.round((15+m*.10)/5)*5),PER=.085;
 const FOOD=[['tea',10,10,'ചായ','Tea'],['sul',8,8,'സുലൈമാനി','Sulaimani'],['vada',12,14,'പഴംപൊരി','Banana fritter'],['cake',15,16,'പ്ലം കേക്ക്','Plum cake'],['egg',25,28,'ഓംലെറ്റ്','Omelette'],['kall',40,42,'കല്ലുമ്മക്കായ','Mussels fry'],['bir',90,85,'തലശ്ശേരി ബിരിയാണി','Thalassery biryani']];
@@ -13,8 +13,8 @@ export const STALL=[['kadal',-48.5,116.4,0,'mo0107','കടൽപ്പാലം
 const hash=(a,b)=>{let h=(a*374761393+b*668265263)>>>0;h=Math.imul(h^h>>>13,1274126177)>>>0;return((h^h>>>16)>>>0)/4294967296};
 export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lang()==='en'?'en':'ml'],ml=()=>c.lang()!=='en',name=k=>PLACE[k][ml()?'ml':'en'],Tb=()=>H.Tb(),D=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),btn=(t,f,cl='go')=>el('button',{type:'button',className:cl,textContent:t,onclick:f}),X_=()=>el('button',{className:'t5x',textContent:'✕',ariaLabel:'Close',onclick:H.lift});
  // ---- health
- const bar=el('u',{id:'whp'},el('s'),el('em'));H.chip.append(bar);let sh=-1,warned=0;
- function chips(){const v=Math.round(S.hp);if(v===sh)return;sh=v;bar.firstChild.style.width=v+'%';bar.lastChild.textContent=v;bar.className=v<12?'z':v<35?'l':'';bar.ariaLabel=X().hp+' '+v}
+ const bar=el('u',{id:'whp'},el('s',{},el('span')),el('em'));H.chip.append(bar);let sh=-1,warned=0;
+ function chips(){const v=Math.round(S.hp);if(v===sh)return;sh=v;bar.firstChild.firstChild.style.width=v+'%';bar.lastChild.textContent=v;bar.className=v<12?'z':v<35?'l':v<60?'m':'';bar.ariaLabel=X().hp+' '+v}
  let sp_=()=>{};const pay=(n,why)=>{if(S.cash<n){sp_('poor');c.bad?.();c.say(X().poor(n),null,3600);return false}S.cash-=n;H.keep();H.minus(n);return true};
  const L={get food(){return S.hp},set food(v){S.hp=Math.max(0,Math.min(100,v))},cash:0},eat=Eat(c,L,{spend:n=>pay(n),chips,done(){H.keep();chips();after_?.('eat')}});
  let lx=null,lz=0,rest=0,kt=0;
