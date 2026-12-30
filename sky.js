@@ -15,7 +15,7 @@ export function heavens(ms){const d=ms/864e5+2440587.5-2451543.5,ob=(23.4393-3.5
 // ---- weather out of the clock: the same sums on every phone give the same clouds. How often it rains follows the Kerala year.
 const WET=[.02,.02,.05,.14,.28,.55,.62,.50,.32,.32,.14,.05];
 const rnd=n=>{let x=Math.imul(n^0x5bd1e995,0x27d4eb2f);x^=x>>>15;x=Math.imul(x,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);return((x^x>>>16)>>>0)/4294967296};
-export function weather(ms){const h=ms/36e5+5.5,at=(k,s)=>{const t=h/k,i=Math.floor(t),f=t-i;return mix(rnd(i*7+s),rnd(i*7+7+s),f*f*(3-2*f))},v=at(3,1)*.75+at(1.1,3)*.25,dt=new Date(ms+198e5),m=dt.getUTCMonth()+(dt.getUTCDate()-1)/30,p=mix(WET[m|0],WET[((m|0)+1)%12],m%1),k=1-p,hr=h%24;
+export function weather(ms){const h=ms/36e5+5.5,at=(k,s)=>{const t=h/k,i=Math.floor(t),f=t-i;return mix(rnd(i*7+s),rnd(i*7+7+s),f*f*(3-2*f))},v=at(3,1)*.75+at(1.1,3)*.25,dt=new Date(ms+198e5),m=dt.getUTCMonth()+(dt.getUTCDate()-1)/30,p=mix(WET[(m|0)%12],WET[((m|0)+1)%12],m%1),k=1-p,hr=h%24;
  // v bunches round one half; q stretches it back so that p is about the share of hours with rain
  const q=cl(.5+(v-.5)*1.28);const rain=sm(k-.02,k+.14,q),cov=Math.max(sm(k-.38,k-.02,q),rain);
  const mist=(m<2.2||m>10)?sm(4.5,6.2,hr)*(1-sm(7.2,8.8,hr))*sm(.3,.7,rnd(Math.floor(h/24)*13+5))*(1-rain):0;return{rain,cov,mist,hr}}
