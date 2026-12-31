@@ -1,31 +1,31 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798684128';
-import{Tut}from'./w-tut.js?v=1798684128';
-import{Fish}from'./w-fish.js?v=1798684128';
-import{Town}from'./w-town.js?v=1798684128';
-import{Dash}from'./w-dash.js?v=1798684128';
-import{Street}from'./w-street.js?v=1798684128';
-import{Rail}from'./w-rail.js?v=1798684128';
-import{Taxi}from'./w-taxi.js?v=1798684128';
-import{Ride}from'./w-ride.js?v=1798684128';
-import{Board}from'./w-board.js?v=1798684128';
-import{Cricket,Both}from'./w-cricket.js?v=1798684128';
-import{Intro}from'./w-intro.js?v=1798684128';
-import{Run}from'./w-run.js?v=1798684128';
-import{Bench}from'./w-bench.js?v=1798684128';
-import{Along}from'./w-along.js?v=1798684128';import{Sit}from'./w-sit.js?v=1798684128';
-import{Reel}from'./w-reel.js?v=1798684128';
-import{Chat}from'./w-chat.js?v=1798684128';
-import{icon}from'./icons.js?v=1798684128';
-import{Names}from'./w-names.js?v=1798684128';
-import{Goals}from'./w-goals.js?v=1798684128';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798684128';
-import{Matches}from'./w-match.js?v=1798684128';
-import{GAMES}from'./w-rules.js?v=1798684128';
-import{Invite}from'./w-invite.js?v=1798684128';
-import{Fresh}from'./w-fresh.js?v=1798684128';
-import{Buses}from'./t50-bus.js?v=1798684128';
+import{Voice}from'./w-voice.js?v=1798684317';
+import{Tut}from'./w-tut.js?v=1798684317';
+import{Fish}from'./w-fish.js?v=1798684317';
+import{Town}from'./w-town.js?v=1798684317';
+import{Dash}from'./w-dash.js?v=1798684317';
+import{Street}from'./w-street.js?v=1798684317';
+import{Rail}from'./w-rail.js?v=1798684317';
+import{Taxi}from'./w-taxi.js?v=1798684317';
+import{Ride}from'./w-ride.js?v=1798684317';
+import{Board}from'./w-board.js?v=1798684317';
+import{Cricket,Both}from'./w-cricket.js?v=1798684317';
+import{Intro}from'./w-intro.js?v=1798684317';
+import{Run}from'./w-run.js?v=1798684317';
+import{Bench}from'./w-bench.js?v=1798684317';
+import{Along}from'./w-along.js?v=1798684317';import{Sit}from'./w-sit.js?v=1798684317';
+import{Reel}from'./w-reel.js?v=1798684317';
+import{Chat}from'./w-chat.js?v=1798684317';
+import{icon}from'./icons.js?v=1798684317';
+import{Names}from'./w-names.js?v=1798684317';
+import{Goals}from'./w-goals.js?v=1798684317';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798684317';
+import{Matches}from'./w-match.js?v=1798684317';
+import{GAMES}from'./w-rules.js?v=1798684317';
+import{Invite}from'./w-invite.js?v=1798684317';
+import{Fresh}from'./w-fresh.js?v=1798684317';
+import{Buses}from'./t50-bus.js?v=1798684317';
 const LINK='https://thalasserivaa.in/';
 const stat=(...a)=>window.tlyStat?.(...a);
 const TX={ml:{title:'',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'Start Game',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
@@ -80,7 +80,7 @@ const won=el('button',{id:'won',type:'button',hidden:true,onclick:()=>chat_?.sho
 setInterval(()=>{if(document.hidden)return;const o=!!net.room&&!!window.tlySend,n=o?(window.tlyPeers?.().length||0):0,m=ml();won.hidden=!o;if(o){won.textContent=`${n+1} online`;won.ariaLabel=won.title=m?`ഇപ്പോൾ ${n+1} പേർ online. ആരൊക്കെയെന്ന് കാണാം`:`${n+1} online now. See who`;hud.style.setProperty('--wl',chip.offsetLeft+chip.offsetWidth+8+'px')}
  if(!$('title').hidden){if(!wot.isConnected)$('tp').append(wot);wot.hidden=!n;wot.textContent=m?`ഇപ്പോൾ ${n} പേർ കളിക്കുന്നു`:`${n} playing now`}},1000);
 {let n=0;try{n=+localStorage.getItem('tlw-ic')||0;localStorage.setItem('tlw-ic',n+1)}catch{}if(false){nav.classList.add('lb');let t=0;const i=setInterval(()=>{if(!nav.hidden&&(t+=1)>14){nav.classList.remove('lb');clearInterval(i)}},1000)}}let shownC=S.cash;
- function chips(){nd.placeholder=nd.ariaLabel=X().nd;queueMicrotask(()=>{const n=$('nm');if(n)n.placeholder=X().name});chip.firstChild.textContent=me();chip.children[1].textContent=money(shownC);nav.replaceChildren(...[['play',()=>start_()],['fish',()=>fish_?.start()],['food',()=>town_?.food()],['friends',()=>friends()],['cup',()=>{board_?.sheet();goals_?.hit('board')}]].map(([k,f],i)=>{const b=btn('',f,i?'':'go');b.innerHTML=icon(k);const nm_=X().nav[i]||'Leaderboard';b.append(el('span',{textContent:nm_}));b.ariaLabel=b.title=nm_;return b}));document.body.classList.toggle('alone',!net.others.size)}
+ function chips(){nd.placeholder=nd.ariaLabel=X().nd;queueMicrotask(()=>{const n=$('nm');if(n)n.placeholder=X().name});chip.firstChild.textContent=me();chip.children[1].textContent=money(shownC);nav.replaceChildren(...[['play',()=>start_()],['fish',()=>fish_?.start()],['food',()=>town_?.food()],['friends',()=>friends()],['auto',()=>{if(!T.closed()||Mt.on||lobby||busy||G.auto||G.bus||bench_?.on||fish_?.on||run_?.on)return;c.pluck(392,0,.12,.4);c.pluck(392,.2,.16,.4);town_.places({auto:1})}],['cup',()=>{board_?.sheet();goals_?.hit('board')}]].map(([k,f],i)=>{const b=btn('',f,i?'':'go');b.innerHTML=icon(k);const nm_=X().nav[i]||(k==='auto'?ml()?'Auto വിളിക്കൂ':'Call an auto':'Leaderboard');b.append(el('span',{textContent:nm_}));b.ariaLabel=b.title=nm_;return b}));document.body.classList.toggle('alone',!net.others.size)}
  function float(n){const e=el('b',{textContent:'+'+money(n)});fl.replaceChildren(e);setTimeout(()=>e.remove(),2000)}
  // ---- where everybody is. The number that also carries the waving hand says: in this world, state, game, table, seats taken
  const T={get closed(){return()=>veil.hidden},lay,lift,moved(){},idle(){status(0)},after:()=>after(),result:m=>result(m),town:s=>s.k==='me'?S.nd||'':s.k==='peer'?of(s.id):'',prize:m=>m.seats.some(s=>s.k==='peer')?PAY[m.g].h:PAY[m.g].c[m.seats.find(s=>s.k==='cpu')?.lv??1],need:(id,v)=>need(id,v),left:m=>m.draw?.(),send:(id,v)=>window.tlySend?.(id,{k:'c',...v})};
