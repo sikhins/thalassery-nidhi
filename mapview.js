@@ -1,9 +1,10 @@
 // The big map in its frame: drag it with the mouse or a finger, two fingers or the wheel make it bigger, and there are + and - for everybody else.
 // A drag must not count as a tap on a place, so the click that follows it is swallowed.
-export function Pan(cv){const box=cv.parentNode,wrap=document.createElement('div'),P=new Map();let w=cv.clientWidth,pin=0,far=0,vx=0,vy=0,at=0,raf=0;
+export function Pan(cv,names=[]){const box=cv.parentNode,wrap=document.createElement('div'),P=new Map();const w0=cv.clientWidth;let w=w0,pin=0,far=0,vx=0,vy=0,at=0,raf=0;
  wrap.style.cssText='position:relative;line-height:0';const l0=box.scrollLeft,t0=box.scrollTop;box.before(wrap);wrap.append(box);box.style.overflow='hidden';box.style.touchAction=cv.style.touchAction='none';cv.style.cursor='grab';cv.style.maxWidth='none';cv.style.display='block';cv.draggable=false;box.scrollLeft=l0;box.scrollTop=t0;
- const min=()=>Math.max(box.clientWidth,Math.min(w0*.5,box.clientHeight*cv.width/cv.height)),w0=w,max=Math.max(cv.width*1.5,w*2.4);
- const zoom=(k,x,y)=>{const r=box.getBoundingClientRect();x=(x??r.left+r.width/2)-r.left;y=(y??r.top+r.height/2)-r.top;const n=Math.min(max,Math.max(min(),w*k)),f=n/w,l=(box.scrollLeft+x)*f-x,t=(box.scrollTop+y)*f-y;w=n;cv.style.width=n+'px';box.scrollLeft=l;box.scrollTop=t};
+ const T_=names.map(([s,x,y])=>{const e=document.createElement('b');e.textContent=s;e.style.cssText='position:absolute;transform:translate(-50%,-50%);font:800 14px/1.2 Anek,"Noto Sans Malayalam",sans-serif;color:#7a2c1a;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #f6e7c4,0 0 3px #f6e7c4,0 0 4px #f6e7c4,1px 1px 2px #f6e7c4,-1px -1px 2px #f6e7c4';box.append(e);return[e,x,y]}),label=()=>{const on=w<w0*.72;for(const[e,x,y]of T_){e.style.display=on?'':'none';if(on){e.style.left=x*w+'px';e.style.top=y*w*cv.height/cv.width+'px'}}};if(getComputedStyle(box).position==='static')box.style.position='relative';
+ label();const min=()=>Math.max(Math.min(box.clientWidth,box.clientHeight*cv.width/cv.height)),max=Math.max(cv.width*1.5,w*2.4);
+ const zoom=(k,x,y)=>{const r=box.getBoundingClientRect();x=(x??r.left+r.width/2)-r.left;y=(y??r.top+r.height/2)-r.top;const n=Math.min(max,Math.max(min(),w*k)),f=n/w,l=(box.scrollLeft+x)*f-x,t=(box.scrollTop+y)*f-y;w=n;cv.style.width=n+'px';label();box.scrollLeft=l;box.scrollTop=t};
  const two=()=>{const[a,b]=[...P.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
  // the frame moves by whole points only, so what is left over is kept for the next move
  let rx=0,ry=0;const by=(dx,dy)=>{rx+=dx;ry+=dy;const x=Math.trunc(rx),y=Math.trunc(ry);rx-=x;ry-=y;box.scrollLeft-=x;box.scrollTop-=y};

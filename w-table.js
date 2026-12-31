@@ -1,6 +1,7 @@
 // THALASSERY WORLD: the tables in the town, their stools, the boards that lie on them, the pieces and the die.
 // Seats are numbered like the colours of the Ludo board: 0 looks at 2 across the table, 1 looks at 3.
-import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798675896';
+import{outside}from'./w-land.js?v=1798678071';
+import{RING,HOMES,YARD,SAFE,cell,sq,coil,LADDER,SNAKE}from'./w-rules.js?v=1798678071';
 export const COL=['#d8352a','#1c9450','#f0ae17','#2a6ad0'],TOP=.755,LB=.80,REACH=.84;
 // where the tables stand: place, name of the place, x, z, and which way seat 0 looks
 export const PLACE={
@@ -18,7 +19,13 @@ export const PLACE={
  // the newer parts of the town: keep them at the end, a table is known by its number
  gund:{ml:'ഗുണ്ടർട്ട് ബംഗ്ലാവ്',en:'Gundert Bungalow',p:'പഴയ ബംഗ്ലാവിന്റെ മുറ്റത്ത്',q:'On the lawn of the old bungalow',at:[[118,-352,0]],stand:[112,-354]},
  manj:{ml:'മഞ്ഞോടി',en:'Manjodi',p:'കവലയിലെ മരത്തണലിൽ',q:'By the junction',at:[[186,540,.4]],stand:[192,536]},
- tgate:{ml:'ടെമ്പിൾ ഗേറ്റ്',en:'Temple Gate',p:'അമ്പലമുറ്റത്തിന് പുറത്ത്',q:'Outside the temple yard',at:[[15,606,0]],stand:[11,611]}};
+ tgate:{ml:'ടെമ്പിൾ ഗേറ്റ്',en:'Temple Gate',p:'അമ്പലമുറ്റത്തിന് പുറത്ത്',q:'Outside the temple yard',at:[[15,606,0]],stand:[11,611]},
+ mahe:{ml:'മാഹി Walkway',en:'Mahe Walkway',p:'പുഴയോരത്തെ കാറ്റേറ്റ്',q:'In the breeze by the river',at:[[-13.53,942.61,-1.571]],stand:[-13.53,945.0]},
+ dbch:{ml:'ധർമ്മടം ബീച്ച്',en:'Dharmadam Beach',p:'തുരുത്ത് നോക്കി',q:'Looking at the island',at:[[28.31,-667.2,-1.571]],stand:[28.31,-664.8]},
+ mzbc:{ml:'മുഴപ്പിലങ്ങാട് ബീച്ച്',en:'Muzhappilangad Beach',p:'മണലിൽ, തിരയ്ക്കരികെ',q:'On the sand by the waves',at:[[44,-935,-1.571]],stand:[44,-932.6]},
+ kubs:{ml:'കൂത്തുപറമ്പ് ടൗൺ സ്ക്വയർ',en:'Koothuparamba Town Square',p:'ബസ് സ്റ്റാൻഡിനരികെ',q:'Beside the bus stand',at:[[1100,235,0]],stand:[1100,237.4]},
+ pabs:{ml:'പാനൂർ',en:'Panoor',p:'മൈതാനത്തിനരികെ മരത്തണലിൽ',q:'Under the tree by the ground',at:[[985.8,800,0]],stand:[985.8,802.4]},
+ peri:{ml:'പെരിങ്ങത്തൂർ',en:'Peringathur',p:'പുഴക്കരയിൽ',q:'On the river bank',at:[[1030,1146.4,0]],stand:[1030,1148.8]}};
 // who sits there: name, looks
 export const LOCALS=[['ബഷീർക്ക','Basheer','mo1120'],['രാഘവേട്ടൻ','Raghavan','mo0107'],['ജാനകിയമ്മ','Janaki','fo1213'],['നസീർ','Naseer','my2034'],['ദാസേട്ടൻ','Dasan','mo3245'],['സുമ','Suma','fy2131'],['കുഞ്ഞിരാമേട്ടൻ','Kunjiraman','mo0221'],['റിയാസ്','Riyas','my1236'],['അബ്ദുള്ളക്ക','Abdulla','mo2114'],['ഷാജി','Shaji','my4123'],['രമണി','Ramani','fo2101'],['സലീം','Salim','my5035'],['ഗോപാലേട്ടൻ','Gopalan','mo6102'],['ഫാത്തിമ','Fathima','fy0135'],['വിനോദ്','Vinod','my6247'],['കദീജുമ്മ','Khadeeja','fo1148'],['ശ്രീജ','Sreeja','fy1123'],['മൂസക്ക','Moosa','mo2213'],['ബിജു','Biju','my3044'],['അനിത','Anitha','fy0224'],['ഹംസക്ക','Hamza','mo5110'],['രാജേഷ്','Rajesh','my0148'],['ലക്ഷ്മി','Lakshmi','fy2106'],['ജോസ്','Jose','my5241']];
 export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.TextureLoader(),tex=(f,a,b,srgb=1)=>{const t=TL.load('./tex/'+f);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(a,b);t.anisotropy=8;return t};
@@ -54,8 +61,8 @@ export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.Te
    const top=std({map:tx,emissiveMap:tx,emissive:0x5a5a5a,roughness:.93,envMapIntensity:.25,side:THREE.DoubleSide}),in_=std({color:0xd8d0bb,emissive:0x2a2822,roughness:.95,side:THREE.DoubleSide});return{L:[[sheet(.0012,.1,0),in_],[sheet(.0030,.25,1),in_],[sheet(.0048,.5,-.8),in_],[sheet(.0068,1,.3),top]],fold:new THREE.CylinderGeometry(.0040,.0040,l*.995,8,1,false).rotateX(Math.PI/2),in_,bl:[w,l]}})();
   const g=new THREE.Group();for(const[a,m]of np.L)g.add(mesh(a,m,0,0,0));g.add(mesh(np.fold,np.in_,-np.bl[0]/2+.001,.0040,0));const s=blob(1,.55,1);s.position.y=.0006;s.children[0].scale.set(np.bl[0]*1.5,1,np.bl[1]*1.22);g.add(s);g.rotation.order='YXZ';return g}
  const ok=(x,z,r)=>{const h=hgt(x,z);if(h<.6||c.drive.roadAt(x,z)<4.2||L.some(t=>Math.hypot(t.x-x,t.z-z)<4))return false;for(let a=0;a<12;a++)for(const q of[.7,r])if(!c.clearSpot(x+Math.sin(a*.524)*q,z+Math.cos(a*.524)*q)||Math.abs(hgt(x+Math.sin(a*.524)*q,z+Math.cos(a*.524)*q)-h)>.13)return false;return true};
- function build(){let id=0;for(const k in PLACE)PLACE[k].at.forEach(([x0,z0,look],j)=>{const n=id++;let p=null;for(let r=0;r<16&&!p;r+=.8)for(let i=0;i<(r?Math.ceil(r*5):1);i++){const a=i/Math.ceil(r*5||1)*6.283,x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r;if(ok(x,z,1.55)){p=[x,z];break}}if(!p){console.warn('no room for a table at',k,j);return}
-   const[x,z]=p,y=ground(x,z,hgt(x,z)+.6),yaw=look-Math.PI/2,g=fuse(furniture());g.position.set(x,y,z);g.rotation.y=yaw;scene.add(g);const t={id:n,k,j,x,z,y,yaw,g,who:LOCALS[n%LOCALS.length]};L.push(t);c.addCol({x0:x-.62,x1:x+.62,z0:z-.62,z1:z+.62,lo:y-1,hi:y+.9});for(let q=0;q<4;q++){const e=seat(t,q),r=.23;c.addCol({x0:e.x-r,x1:e.x+r,z0:e.z-r,z1:e.z+r,cx:e.x,cz:e.z,r,lo:y-1,hi:y+.9})}t.lamp=c.sky.addLamp(x,y+2.6,z,.30)});c.fresh?.();return L}
+ function build(){let id=0;for(const k in PLACE)PLACE[k].at.forEach(([x0,z0,look],j)=>{const n=id++;let p=outside(x0,z0)?[x0,z0]:null;for(let r=0;r<16&&!p;r+=.8)for(let i=0;i<(r?Math.ceil(r*5):1);i++){const a=i/Math.ceil(r*5||1)*6.283,x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r;if(ok(x,z,1.55)){p=[x,z];break}}if(!p){console.warn('no room for a table at',k,j);return}
+   const[x,z]=p,y=ground(x,z,hgt(x,z)+.6),yaw=look-Math.PI/2,g=fuse(furniture());g.position.set(x,y,z);g.rotation.y=yaw;scene.add(g);const t={id:n,k,j,x,z,y,yaw,g,who:LOCALS[n%LOCALS.length]};L.push(t);t.cols=[];const col_=o=>{t.cols.push(o);c.addCol(o)};col_({x0:x-.62,x1:x+.62,z0:z-.62,z1:z+.62,lo:y-1,hi:y+.9});for(let q=0;q<4;q++){const e=seat(t,q),r=.23;col_({x0:e.x-r,x1:e.x+r,z0:e.z-r,z1:e.z+r,cx:e.x,cz:e.z,r,lo:y-1,hi:y+.9})}t.lamp=c.sky.addLamp(x,y+2.6,z,.30)});c.fresh?.();return L}
  // seat k: where the hips go, which way it looks
  const ang=(t,k)=>t.yaw-Math.PI/2-k*Math.PI/2,seat=(t,k)=>{const a=ang(t,k);return{x:t.x+Math.sin(a)*REACH,y:t.y,z:t.z+Math.cos(a)*REACH,yaw:a+Math.PI}},loc=(t,u,h,v,o=V(0,0,0))=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw);return o.set(t.x+u*q+v*s,t.y+h,t.z-u*s+v*q)},inv=(t,p)=>{const s=Math.sin(t.yaw),q=Math.cos(t.yaw),x=p.x-t.x,z=p.z-t.z;return[x*q-z*s,x*s+z*q]};
  const w1=V(0,0,0),w2=V(0,0,0),dn=V(0,-1,0);
@@ -142,4 +149,4 @@ export function Tables(c){const{THREE,V,scene,hgt,ground}=c,L=[],TL=new THREE.Te
   return{g,T,die:d,H,q,cols,spot,base,line:(a,b)=>(b>a?[sq(a),sq(b)]:coil(a,b)).map(w=>at2(w)),place:s=>T.forEach(([o],p)=>{o.position.copy(spot(s,p));o.rotation.set(0,0,0)}),mark(){},hit:()=>-1,pt:(p,i,o)=>g.localToWorld((o||V(0,0,0)).copy(T[p][0].position)),mid:()=>loc(t,0,TOP+.09,0),
    roll(p,n,u){d.visible=true;const a=ang(t,cols[p])-yaw,e=1-Math.pow(1-u,2.2),y=Math.abs(Math.cos(u*Math.PI*2.5))*(1-u)*.17,x=Math.sin(a)*.42*(1-e),z=Math.cos(a)*.42*(1-e)+(LB/2+.074)*e,h=z>LB/2+.02?0:H;d.position.set(x,h+.037+y,z);sh.visible=true;sh.position.set(x,h+.0012,z);sh.scale.setScalar(1+y*4);sh.material.opacity=.62/(1+y*26);const Q=faceQ(n,(n*1.7)%6.28);if(u>=1)d.quaternion.copy(Q);else d.quaternion.copy(Q).premultiply(new THREE.Quaternion().setFromAxisAngle(V(Math.cos(a),.25,-Math.sin(a)).normalize(),(1-e)*15))},
    gone(){scene.remove(g);b.geometry.dispose();for(const[o]of T){o.material.dispose();o.children[0].material.dispose()}d.geometry.dispose()}}}
- return{L,build,seat,ang,loc,inv,sit,Ludo,Snake,near(p,r=2.6){let b=null;for(const t of L){const d=Math.hypot(p.x-t.x,p.z-t.z);if(d<r){r=d;b=t}}return b}}}
+ return{L,build,landed(is){for(const t of L)if(is(t)){t.y=t.g.position.y=ground(t.x,t.z,hgt(t.x,t.z)+.6);for(const o of t.cols){o.lo=t.y-1;o.hi=t.y+.9}}},seat,ang,loc,inv,sit,Ludo,Snake,near(p,r=2.6){let b=null;for(const t of L){const d=Math.hypot(p.x-t.x,p.z-t.z);if(d<r){r=d;b=t}}return b}}}

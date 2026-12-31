@@ -4,17 +4,17 @@ import*as THREE from'three';
 const HW=[3.7,3.5,3.2,3.2,3,3.3,3.2,3.2,3,3.2,3.7,3.7,2.9,3.7,3.2,2.6,3.2,3,3.2];
 const one=new THREE.DataTexture(new Uint8Array([255,0,0,0]),1,1);one.needsUpdate=true;const uRd={value:one};
 // for every spot of the town: how far across the road (left or right of its middle), how far along, how near another road is, and its half width
-export function roads(W){const S=1,w=W.w*W.gs*S|0,h=W.h*W.gs*S|0,D=new Float32Array(w*h*4).fill(0),B=new Float32Array(w*h).fill(99),B2=new Float32Array(w*h).fill(99),wi=new Uint8Array(w*h).fill(255);
- const pass=second=>W.roads.forEach((L,ri)=>{let s0=ri*137;for(let k=1;k<L.length;k++){const[ax,ay]=L[k-1],[bx,by]=L[k],dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy),R=second?22:9,i0=Math.max(0,((Math.min(ax,bx)-R-W.gx0)*S)|0),i1=Math.min(w-1,((Math.max(ax,bx)+R-W.gx0)*S)|0),j0=Math.max(0,((Math.min(ay,by)-R-W.gy0)*S)|0),j1=Math.min(h-1,((Math.max(ay,by)+R-W.gy0)*S)|0);
-   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=W.gx0+(i+.5)/S-ax,y=W.gy0+(j+.5)/S-ay,t0=(x*dx+y*dy)/(l*l),t=Math.min(1,Math.max(0,t0)),d=Math.hypot(x-t*dx,y-t*dy),o=j*w+i;if(!second){if(d<B[o]){B[o]=d;wi[o]=ri;const q=(x*dy-y*dx)/l,o4=o*4;D[o4]=Math.sign(q||1)*d;D[o4+1]=s0+t*l;D[o4+3]=HW[ri]??3.2}}else if(wi[o]!==ri&&d<B2[o]&&wi[o]<255)B2[o]=d}s0+=l}});pass(false);pass(true);
+export function roads(W,B0=W){const S=1,w=B0.w*B0.gs*S|0,h=B0.h*B0.gs*S|0,D=new Float32Array(w*h*4).fill(0),B=new Float32Array(w*h).fill(99),B2=new Float32Array(w*h).fill(99),wi=new Uint8Array(w*h).fill(255);
+ const pass=second=>W.roads.forEach((L,ri)=>{let s0=ri*137;for(let k=1;k<L.length;k++){const[ax,ay]=L[k-1],[bx,by]=L[k],dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy),R=second?22:9,i0=Math.max(0,((Math.min(ax,bx)-R-B0.gx0)*S)|0),i1=Math.min(w-1,((Math.max(ax,bx)+R-B0.gx0)*S)|0),j0=Math.max(0,((Math.min(ay,by)-R-B0.gy0)*S)|0),j1=Math.min(h-1,((Math.max(ay,by)+R-B0.gy0)*S)|0);
+   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=B0.gx0+(i+.5)/S-ax,y=B0.gy0+(j+.5)/S-ay,t0=(x*dx+y*dy)/(l*l),t=Math.min(1,Math.max(0,t0)),d=Math.hypot(x-t*dx,y-t*dy),o=j*w+i;if(!second){if(d<B[o]){B[o]=d;wi[o]=ri;const q=(x*dy-y*dx)/l,o4=o*4;D[o4]=Math.sign(q||1)*d;D[o4+1]=s0+t*l;D[o4+3]=HW[ri]??W.hw?.[ri-19]??3.2}}else if(wi[o]!==ri&&d<B2[o]&&wi[o]<255)B2[o]=d}s0+=l}});pass(false);pass(true);
  // no paint where the railway runs
- for(const L of[W.rail,W.loop||[]])for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=(b[0]-a[0])/l,v=(b[1]-a[1])/l,lo=(p,q,g)=>Math.max(0,((Math.min(p,q)-9-g)*S)|0);for(let j=lo(a[1],b[1],W.gy0),J=Math.min(h-1,((Math.max(a[1],b[1])+9-W.gy0)*S)|0);j<=J;j++)for(let i=lo(a[0],b[0],W.gx0),I=Math.min(w-1,((Math.max(a[0],b[0])+9-W.gx0)*S)|0);i<=I;i++){const o=j*w+i;if(B[o]>9)continue;const x=W.gx0+(i+.5)/S-a[0],y=W.gy0+(j+.5)/S-a[1],f_=x*u+y*v;if(f_<-3||f_>l+3)continue;if(Math.abs(x*v-y*u)<4.5)B2[o]=0}}
+ for(const L of[W.rail,W.loop||[]])for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=(b[0]-a[0])/l,v=(b[1]-a[1])/l,lo=(p,q,g)=>Math.max(0,((Math.min(p,q)-9-g)*S)|0);for(let j=lo(a[1],b[1],B0.gy0),J=Math.min(h-1,((Math.max(a[1],b[1])+9-B0.gy0)*S)|0);j<=J;j++)for(let i=lo(a[0],b[0],B0.gx0),I=Math.min(w-1,((Math.max(a[0],b[0])+9-B0.gx0)*S)|0);i<=I;i++){const o=j*w+i;if(B[o]>9)continue;const x=B0.gx0+(i+.5)/S-a[0],y=B0.gy0+(j+.5)/S-a[1],f_=x*u+y*v;if(f_<-3||f_>l+3)continue;if(Math.abs(x*v-y*u)<4.5)B2[o]=0}}
  const H=new Uint16Array(w*h*4),f=THREE.DataUtils.toHalfFloat;for(let o=0;o<w*h;o++){const k=o*4;H[k]=f(B[o]>98?90:D[k]);H[k+1]=f(D[k+1]);H[k+2]=f(Math.min(30,B2[o]));H[k+3]=f(D[k+3])}
- const t=new THREE.DataTexture(H,w,h,THREE.RGBAFormat,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;uRd.value=t}
+ const t=new THREE.DataTexture(H,w,h,THREE.RGBAFormat,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;if(B0===W)uRd.value=t;return t}
 const rp=(s,a,b)=>{if(!s.includes(a))console.warn('w-real: lost',a.slice(0,50));return s.replace(a,()=>b)};
 // ---- the ground: cool grey tar, darker where it was mended, dust and gravel eating into its edge, worn paint, lids, crossings
-export function ground(s,LOW){s.uniforms.uRd=uRd;let f=s.fragmentShader;f='uniform sampler2D uRd;\n'+f;
- f=rp(f,'c=mix(c,tw(tA,q,3.6)*1.15,k.b*(1.-pr));',`vec4 rd=texture2D(uRd,(vec2(q.x,-q.y)-vec2(GX0,GY0))/vec2(GWX,GWY));float isR=step(abs(rd.x),40.);vec3 rn1=texture2D(uNz,q*.23).rgb,rn2=texture2D(uNz,q*.031).rgb;
+export function ground(s,LOW,rd=uRd,box){s.uniforms.uRd=rd;s.uniforms.uGX={value:new THREE.Vector4(box.gx0,box.gy0,box.w*box.gs,box.h*box.gs)};let f=s.fragmentShader;f='uniform sampler2D uRd;uniform vec4 uGX;\n'+f;
+ f=rp(f,'c=mix(c,tw(tA,q,3.6)*1.15,k.b*(1.-pr));',`vec4 rd=texture2D(uRd,(vec2(q.x,-q.y)-uGX.xy)/uGX.zw);float isR=step(abs(rd.x),40.);vec3 rn1=texture2D(uNz,q*.23).rgb,rn2=texture2D(uNz,q*.031).rgb;
   float kb=smoothstep(.30,.62,k.b+(rn1.g-.5)*.62+(texture2D(uNz,q*1.3).a-.5)*.22);kb*=1.-pr;
   vec3 ta=mix(texture2D(tA,q/3.4).rgb,texture2D(tA,mat2(.62,.785,-.785,.62)*q/4.7+.37).rgb,smoothstep(.44,.56,rn2.g*.7+rn1.b*.3));ta=mix(ta,vec3(dot(ta,vec3(.333))),.6);ta=max(ta,vec3(.062*smoothstep(.62,.40,texture2D(uNz,q*.047+.2).r)));float tl_=dot(ta,vec3(.333));
   // sun-bleached tar with the polish of wheels
@@ -40,7 +40,7 @@ export function ground(s,LOW){s.uniforms.uRd=uRd;let f=s.fragmentShader;f='unifo
  // the verge: less brick red, with trodden grey soil and stray grass
  f=rp(f,'tw(tD,q,2.6),.68)*vec3(1.15,1.05,.95)','tw(tD,q,2.6),.52+.2*texture2D(uNz,q*.05).r)*vec3(1.08,1.02,.96)*(.80+.42*texture2D(uNz,q*.17).g)');
  s.fragmentShader=f}
-export const defs=(m,W)=>{m.defines??={};Object.assign(m.defines,{GX0:W.gx0.toFixed(2),GY0:W.gy0.toFixed(2),GWX:(W.w*W.gs).toFixed(1),GWY:(W.h*W.gs).toFixed(1)});m.needsUpdate=true};
+export const defs=()=>{};
 // ---- windows: a curtain, a film, a dark room; and the sky on the glass
 export function panes(m,kind){const g=kind==='glassd';m.metalness=0;m.roughness=.07;m.envMapIntensity=g?1.15:.35;m.color.setRGB(.05,.055,.06);const was=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{was?.call(m,s,r);s.uniforms.uNz??=nz_;if(!s.fragmentShader.includes('uniform sampler2D uNz'))s.fragmentShader='uniform sampler2D uNz;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 #ifdef USE_FOG

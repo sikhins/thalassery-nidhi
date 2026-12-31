@@ -4,6 +4,7 @@ const TX={ml:{ann:['കോഴിക്കോട് നിന്ന് മംഗ�
  en:{ann:['The train from Kozhikode to Mangaluru is arriving on platform one.','The train from Mangaluru to Kozhikode is arriving on platform one.'],away:'A train is coming! Get off the track.',gate:'The gate is closed. Wait for the train to pass.',st:'Station'}};
 export const EVERY=210,STAY=38;
 const V0=13,BR=.62,AC=.42,TOP=.392,LL=16.8,LC=19.6;
+const lift=z=>{const t=Math.min(1,Math.max(0,(z-700)/90));return 4.8*t*t*(3-2*t)};
 export function Rail(c,o){const{THREE,V,scene,G,au,pl,hgt,LOW,ENV,W}=c,LITE=c.real.LITE,X=()=>TX[c.lang()==='en'?'en':'ml'],NC=LITE?2:LOW?3:4,LT=LL+NC*(LC+.55);
  // ---- the line, a point for every metre
  const P=(()=>{const q=W.rail.map(([x,y])=>[x,-y]),o=[];let r=0;for(let i=1;i<q.length;i++){const[a,b]=q[i-1],[e,f]=q[i],l=Math.hypot(e-a,f-b);for(;r<l;r+=1)o.push([a+(e-a)*r/l,b+(f-b)*r/l]);r-=l}for(let k=0;k<4;k++)for(let i=1;i<o.length-1;i++)o[i]=[(o[i-1][0]+o[i][0]*2+o[i+1][0])/4,(o[i-1][1]+o[i][1]*2+o[i+1][1])/4];return o})(),LEN=P.length-1;
@@ -45,12 +46,12 @@ export function Rail(c,o){const{THREE,V,scene,G,au,pl,hgt,LOW,ENV,W}=c,LITE=c.re
  function horn(vol,len=1.5){const C=c.ac?.();if(!C||vol<.02)return;const T=C.currentTime,g=C.createGain(),f=C.createBiquadFilter();f.type='bandpass';f.frequency.value=720;f.Q.value=.55;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(vol*.34,T+.09);g.gain.setValueAtTime(vol*.34,T+len-.2);g.gain.linearRampToValueAtTime(0,T+len);for(const[h,k]of[[311,1],[312.6,.6],[370,.9],[466,.5]]){const o=C.createOscillator(),q=C.createGain();o.type='sawtooth';o.frequency.value=h;q.gain.value=k*.4;o.connect(q).connect(f);o.start(T);o.stop(T+len+.05)}f.connect(g).connect(c.out())}
  const vol=(p,k=26)=>1/(1+(Math.max(0,D(p,c.cam.position)-6)/k)**1.7);
  // people do not walk through a train, and it does not run over them: they are set aside
- function aside(p,r){let hit=false;if(!train?.visible)return hit;for(const q of cars){const dx=p.x-q.g.position.x,dz=p.z-q.g.position.z,a=q.g.rotation.y,f=Math.cos(a),h=-Math.sin(a),l=dx*f+dz*h,s=-dx*h+dz*f;if(Math.abs(l)<q.l/2+.35+r&&Math.abs(s)<1.60+r&&p.y<2.6+4.0){const e=(s<0?-1:1)*(1.62+r);p.x+=-h*(e-s);p.z+=f*(e-s);hit=true}}return hit}
+ function aside(p,r){let hit=false;if(!train?.visible)return hit;for(const q of cars){const dx=p.x-q.g.position.x,dz=p.z-q.g.position.z,a=q.g.rotation.y,f=Math.cos(a),h=-Math.sin(a),l=dx*f+dz*h,s=-dx*h+dz*f;if(Math.abs(l)<q.l/2+.35+r&&Math.abs(s)<1.60+r&&p.y<2.6+lift(p.z)+4.0&&p.y>1.4+lift(p.z)){const e=(s<0?-1:1)*(1.62+r);p.x+=-h*(e-s);p.z+=f*(e-s);hit=true}}return hit}
  return{state,P,at,horn,get train(){return train},get cars(){return cars},get house(){return house},set clock(f){force=f},get closed(){return shutT>0},aside,booms,
   tick(dt){const e=c.cam.position,far=Math.hypot(e.x-285,e.z-167),st=state();if(far<(LOW?120:240)||house&&far<300)furnish();if(house){house.visible=far<(LOW?150:330);tell()}if(!booms.length&&Math.hypot(e.x-gates[0].x,e.z-gates[0].z)<(LOW?130:220))gate();
    const p=G.auto?au.p:pl.p;if(st.on){at(st.s,tv);const m=near(e.x,e.z);if(Math.abs(m[0]-st.s)<LT/2+(LOW?170:320)&&m[1]<(LOW?150:300))load()}
    if(train){train.visible=st.on;if(st.on){const f=st.up?-1:1;let s=st.s+f*LT/2; // the engine leads
-     cars.forEach((q,i)=>{const m=s-f*q.l/2,b=q.l*.33;at(m+f*b,A);at(m-f*b,B_);q.g.position.set((A.x+B_.x)/2,2.6+TOP+(i?Math.sin(m*1.7+i)*.004*Math.min(1,st.v/8):0),(A.z+B_.z)/2);q.g.rotation.y=Math.atan2(-(A.z-B_.z),A.x-B_.x);q.g.rotation.x=Math.sin(m*.31+i*2)*.0035*Math.min(1,st.v/6);q.g.visible=m>-34&&m<LEN+6&&Math.hypot(q.g.position.x-e.x,q.g.position.z-e.z)<(LOW?170:340);s-=f*(q.l+.55)});
+     cars.forEach((q,i)=>{const m=s-f*q.l/2,b=q.l*.33;at(m+f*b,A);at(m-f*b,B_);q.g.position.set((A.x+B_.x)/2,2.6+TOP+(lift(A.z)+lift(B_.z))/2+(i?Math.sin(m*1.7+i)*.004*Math.min(1,st.v/8):0),(A.z+B_.z)/2);q.g.rotation.y=Math.atan2(-(A.z-B_.z),A.x-B_.x);q.g.rotation.z=Math.asin(Math.max(-.2,Math.min(.2,(lift(A.z)-lift(B_.z))/Math.max(1,Math.hypot(A.x-B_.x,A.z-B_.z)))));q.g.rotation.x=Math.sin(m*.31+i*2)*.0035*Math.min(1,st.v/6);q.g.visible=m>-34&&m<LEN+6&&Math.hypot(q.g.position.x-e.x,q.g.position.z-e.z)<(LOW?170:340);s-=f*(q.l+.55)});
      const nt=c.sky?.st?.night||0;const gl=M().glass;gl.emissive.setHex(0xffc98a);gl.emissiveIntensity=nt*.75;if(hl){hl.scale.setScalar(1.4+nt*4.2);hl.material.opacity=.35+.65*nt}}}
    // the gate
    const dg=st.on?(st.up?st.s-SG:SG-st.s):1e9,want=st.on&&st.v>0?dg<LT/2+42+st.v*9&&dg>-LT/2-6:st.on&&Math.abs(dg)<LT/2+6,k=want?1:0;shut+=Math.max(-dt/3.2,Math.min(dt/3.2,k-shut));shutT=shut>.55?1:-1;
@@ -60,7 +61,7 @@ export function Rail(c,o){const{THREE,V,scene,G,au,pl,hgt,LOW,ENV,W}=c,LITE=c.re
    if(shut>.35)for(const t of c.drive.T)if(t.P&&(D(t,gates[0])<44||D(t,gates[1])<44))t.w0=0;
    if(shutT>0&&G.auto&&told!==st.n&&Math.min(D(p,gates[0]),D(p,gates[1]))<16){told=st.n;c.say(X().gate,null,4200)}
    // in the way
-   if(st.on&&!G.bus){const m=near(p.x,p.z),ah=st.up?st.s-m[0]:m[0]-st.s;if(st.v>1&&m[1]<2.3&&p.y<2.6+1&&ah>0&&ah<LT/2+75&&now()-hT>3.4){hT=now();horn(vol(tv.set(P[m[0]][0],0,P[m[0]][1]),60),1.6);c.say(X().away,null,2600)}if(aside(p,G.auto?.75:.32)&&G.auto)au.v=0;if(G.auto)pl.p.copy(au.p)}
+   if(st.on&&!G.bus){const m=near(p.x,p.z),ah=st.up?st.s-m[0]:m[0]-st.s;if(st.v>1&&m[1]<2.3&&Math.abs(p.y-2.6-lift(p.z))<1.2&&ah>0&&ah<LT/2+75&&now()-hT>3.4){hT=now();horn(vol(tv.set(P[m[0]][0],0,P[m[0]][1]),60),1.6);c.say(X().away,null,2600)}if(aside(p,G.auto?.75:.32)&&G.auto)au.v=0;if(G.auto)pl.p.copy(au.p)}
    if(st.on&&train?.visible){const f=st.up?-1:1;at(Math.max(0,Math.min(LEN,st.s+f*LT/2)),tv);let v=0;for(const q of cars)if(q.g.visible)v=Math.max(v,vol(q.g.position,17));if(v>.02){const S_=sound();if(S_){S_.g.gain.setTargetAtTime(v*(.10+.62*Math.min(1,st.v/V0)),S_.C.currentTime,.15);S_.f.frequency.setTargetAtTime(260+st.v*70,S_.C.currentTime,.2)}if(lastS!=null&&st.v>1.5&&Math.floor(st.s/12.8)!==Math.floor(lastS/12.8))clack(st.v,v)}else snd?.g.gain.setTargetAtTime(0,snd.C.currentTime,.4);lastS=st.s;
      // the horn before the station, before the gate, and when it leaves
      const mark=(st.u<st.R.t2-9?0:st.u<st.R.t3-1.5?1:2)+(Math.abs(dg)<95&&dg>60?10:0);if(hn!==st.n+':'+mark){const first=hn===-1;hn=st.n+':'+mark;if(!first&&mark!==1)horn(vol(tv,70),mark===2?1.1:1.9)}}else snd?.g.gain.setTargetAtTime(0,snd.C.currentTime,.3);
