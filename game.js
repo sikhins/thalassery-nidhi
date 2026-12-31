@@ -1,18 +1,18 @@
-import{Pan}from'./mapview.js?v=1798682811';
-import{shop as shopText,country as country_}from'./w-names.js?v=1798682811';import*as LD_ from'./w-land.js?v=1798682811';import*as FX_ from './fx.js?v=1798682811';
+import{Pan}from'./mapview.js?v=1798683966';
+import{shop as shopText,country as country_}from'./w-names.js?v=1798683966';import*as LD_ from'./w-land.js?v=1798683966';import*as FX_ from './fx.js?v=1798683966';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import*as LK_ from './look.js?v=1798682811';import*as NI_ from './night.js?v=1798682811';
-import {Town50,words} from './t50.js?v=1798682811';
-const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798682811'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
-import {Heaven,Sky} from './sky.js?v=1798682811';
-import {Pace} from './pace.js?v=1798682811';
-import {Shade} from './shade.js?v=1798682811';
-import {Folk} from './folk.js?v=1798682811';
-import*as Re_ from './w-real.js?v=1798682811';
-import {steps} from './bag.js?v=1798682811';
-import {roll,knock,rest} from './roll.js?v=1798682811';
-import {Body} from './body.js?v=1798682811';
-import {Sound} from './sound.js?v=1798682811';
+import*as LK_ from './look.js?v=1798683966';import*as NI_ from './night.js?v=1798683966';
+import {Town50,words} from './t50.js?v=1798683966';
+const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798683966'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
+import {Heaven,Sky} from './sky.js?v=1798683966';
+import {Pace} from './pace.js?v=1798683966';
+import {Shade} from './shade.js?v=1798683966';
+import {Folk} from './folk.js?v=1798683966';
+import*as Re_ from './w-real.js?v=1798683966';
+import {steps} from './bag.js?v=1798683966';
+import {roll,knock,rest} from './roll.js?v=1798683966';
+import {Body} from './body.js?v=1798683966';
+import {Sound} from './sound.js?v=1798683966';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -21,11 +21,11 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {Life} from './life.js?v=1798682811';
-import {Drive} from './drive.js?v=1798682811';
-import{cabin,insideOf}from'./crew.js?v=1798682811';
+import {Life} from './life.js?v=1798683966';
+import {Drive} from './drive.js?v=1798683966';
+import{cabin,insideOf}from'./crew.js?v=1798683966';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {TX} from './text.js?v=1798682811';import {Nav} from './nav.js?v=1798682811';
+import {TX} from './text.js?v=1798683966';import {Nav} from './nav.js?v=1798683966';
 const $=i=>document.getElementById(i), V=(x,y,z)=>new THREE.Vector3(x,y,z), clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp, sst=THREE.MathUtils.smoothstep;
 const touch=matchMedia('(pointer:coarse)').matches, LOW=touch||/lite/.test(location.hash);
 let lang='ml', t=TX.ml;
@@ -100,8 +100,8 @@ const aniso=Math.min(LOW?3:8,R.capabilities.getMaxAnisotropy());
 const REST_=/^(?:bark_n|blue_n|brick_n|concrete_n|cream_n|green_n|jute_n|map|ochre_n|p_street_lamp_01_bulb|p_street_lamp_01_bulb_n|p_street_lamp_01_glass|p_street_lamp_01_glass_n|p_vintage_oil_lamp_glass|p_vintage_oil_lamp_glass_n|paver_n|pink_n|plaster_n|pz1|pz2|pz3|rose_n|rust|shutter|shutter_n|sky|stone_n|teal_n|wall_n|wood_n)\./,PG=f=>WD&&LOW&&REST_.test(f)?'rest':/^h_(silk|butta|zari|cloth|mundu|lungi)/.test(f)?'cloth':/^h_(head_[hij]|hair|hgrey|f_|k_|p_)/.test(f)?'women':/^h_(c|head_[lno])/.test(f)?'kids':/^h_(head_[d-g]|head_[abc]_g|skin_[d-g])/.test(f)?'men2':f.startsWith('h_')?'men':'core',PKS={},
  pk=n=>PKS[n]??=fetch(WD&&LOW?`./wpacks/w_${n}.json`:`./packs/${LOW?'m_':''}${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete PKS[n];return{}}),IL=new THREE.ImageLoader(),
  TXW=[],TC={},tex=(f,o={})=>f.startsWith('h_')||f[0]==='@'?TC[f+(o.srgb??1)]??=tex0(f,o):tex0(f,o),slim=async(s,o)=>{const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);const bl=new Blob([u],{type:s.slice(5,s.indexOf(';'))}),op={imageOrientation:o.flip?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};let m=await createImageBitmap(bl,op);if(LITE&&m.width>=512){const w=m.width>>1,h=m.height>>1;m.close();m=await createImageBitmap(bl,{...op,resizeWidth:w,resizeHeight:h,resizeQuality:'medium'})}return m},tex0=(f,o={})=>{let ok;const x=new THREE.Texture();TXW.push(x.w_=new Promise(r=>ok=()=>{x.w_=null;r();LM.itemEnd(f)}));LM.itemStart(f);const g=PG(f),put=i=>{x.image=i;x.needsUpdate=true;ok();o.on?.(x)},own=()=>IL.load(f[0]==='@'?`./folk/${LOW?'m/':''}${f.slice(1)}`:'./tex/'+f,put,undefined,ok);if(f[0]==='@')own();else if(!LOW&&g==='core')own();else pk(g).then(P=>{const s=P[f];if(!s)return own();const old=()=>IL.load(s,put,undefined,own);if(!LOW||f.startsWith('splat')||!self.createImageBitmap)return old();slim(s,o).then(m=>{x.flipY=false;x.onUpdate=()=>{x.onUpdate=null;m.close()};put(m)},old)});x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=aniso;x.flipY=o.flip??false;if(o.srgb!==0)x.colorSpace=THREE.SRGBColorSpace;return x};
-const SL_=WD?await import('./slim.js?v=1798682811'):null,part=(n,e,k)=>WD?SL_.glbOf((LOW&&SL_.can?'low_':'')+n,n).then(u=>unpack({u,done:LOW&&SL_.can},e,k)):fetch(`./${n}.json`).then(r=>r.json()).then(j=>unpack(j,e,k));const unpack0=j=>{if(j.u)return new GLTFLoader().parseAsync(j.u.buffer,'');if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
-const thin_=LOW?import('./thin.js?v=1798682811').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW&&!j.done){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
+const SL_=WD?await import('./slim.js?v=1798683966'):null,part=(n,e,k)=>WD?SL_.glbOf((LOW&&SL_.can?'low_':'')+n,n).then(u=>unpack({u,done:LOW&&SL_.can},e,k)):fetch(`./${n}.json`).then(r=>r.json()).then(j=>unpack(j,e,k));const unpack0=j=>{if(j.u)return new GLTFLoader().parseAsync(j.u.buffer,'');if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
+const thin_=LOW?import('./thin.js?v=1798683966').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW&&!j.done){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
 const peopleP=WD?part('folk_men',.0014,.3):part('people',.0035,.22),propsP=part('props',.035,.2);let PEOPLE,PROP={};
 let splatT,idle=()=>{};LM.onLoad=()=>idle();
 const MZ=WD?-1470:-200,MH=WD?2800:690,MW=WD?1740:690,MS=WD?1.25:2,MAP_=WD?'./tex/map3.jpg':'./tex/map.jpg';let LAND=null;
@@ -274,7 +274,7 @@ const steamT=()=>{for(const s of steam){const[a,b,e,k]=s.userData,t=(uT.value*.3
 async function standSet(to){const o=await kit('stand'),d=stex('decal.webp'),M_={stand:new THREE.MeshStandardMaterial({map:stex('stand.jpg'),roughness:.72,envMap:ENV,envMapIntensity:.75}),decal:new THREE.MeshStandardMaterial({map:d,transparent:true,depthWrite:false,roughness:.95,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),puddle:new THREE.MeshStandardMaterial({map:d,color:0x1b1d22,transparent:true,opacity:.93,depthWrite:false,roughness:.03,metalness:.25,envMap:ENV,envMapIntensity:1.5,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})};
  for(const k in o){const m=new THREE.Mesh(o[k],M_[k]);m.receiveShadow=true;m.castShadow=k==='stand';m.renderOrder=k==='decal'?1:k==='puddle'?2:0;to.add(m)}}
 function zoneDrop(k){const o=Z[k];delete Z[k];scene.remove(o.g);o.g.traverse(m=>{if(m.isMesh){if(m.isInstancedMesh&&m.geometry.attributes.uv){m.dispose();return}m.geometry.dispose();if(m.material.map?.isCanvasTexture)m.material.map.dispose();if(!roomM?.includes(m.material))m.material.dispose()}});for(const n in mats)if(n.endsWith('_'+k)){mats[n].dispose();delete mats[n]}lmZ[k]?.dispose();delete lmZ[k]}
-let zt=0,zq=false;function zoneTick(dt){if((zt-=dt)>0)return;zt=.35;cellTick();const p=cine.list?cam.position:pl.p;let near_=LAND?.wait(p.x,p.z)?'r':null;if(LAND){LAND.tick(.35,p);nav?.around(p.x,p.z);farG.position.set(p.x-90,0,p.z-145);isleG.visible=p.z>-230}for(const k in W.zones){const d=zd(k,p);if(!Z[k]&&d<(LITE?55:LOW?75:150)&&!zq){zq=true;zoneLoad(k).finally(()=>zq=false)}else if(Z[k]?.ok&&!hold.on&&d>(LITE?85:LOW?120:240))zoneDrop(k);if(d<12&&!Z[k]?.ok)near_=k}$('zl').hidden=!near_||G.mode==='title'}
+let zt=0,zq=false;function zoneTick(dt){if((zt-=dt)>0)return;zt=.35;cellTick();const p=cine.list?cam.position:pl.p;let near_=LAND?.wait(p.x,p.z)?'r':null;if(LAND){LAND.tick(.35,p);nav?.around(p.x,p.z);farG.position.set(p.x-90,0,p.z-145);isleG.visible=p.z>-230}for(const k in W.zones){const d=Math.min(zd(k,p),...(LAND?.hold||[]).map(q=>zd(k,q)));if(!Z[k]&&d<(LITE?55:LOW?75:150)&&!zq){zq=true;zoneLoad(k).finally(()=>zq=false)}else if(Z[k]?.ok&&!hold.on&&d>(LITE?85:LOW?120:240))zoneDrop(k);if(d<12&&!Z[k]?.ok)near_=k}$('zl').hidden=!near_||G.mode==='title'}
 const zoneReady=(x,z)=>(LAND?LAND.ready(x,z):Promise.resolve()).then(()=>Promise.all(Object.keys(W.zones).filter(k=>zd(k,{x,z})<30).map(zoneLoad)));
 const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'#fff');q.addColorStop(.25,'#ffffff66');q.addColorStop(1,'#fff0');g.fillStyle=q;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 function glow(p,s,c,o=.5){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,color:c,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:o,fog:false}));m.position.copy(p);m.scale.setScalar(s);scene.add(m);return m}

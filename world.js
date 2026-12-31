@@ -1,31 +1,31 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798682811';
-import{Tut}from'./w-tut.js?v=1798682811';
-import{Fish}from'./w-fish.js?v=1798682811';
-import{Town}from'./w-town.js?v=1798682811';
-import{Dash}from'./w-dash.js?v=1798682811';
-import{Street}from'./w-street.js?v=1798682811';
-import{Rail}from'./w-rail.js?v=1798682811';
-import{Taxi}from'./w-taxi.js?v=1798682811';
-import{Ride}from'./w-ride.js?v=1798682811';
-import{Board}from'./w-board.js?v=1798682811';
-import{Cricket,Both}from'./w-cricket.js?v=1798682811';
-import{Intro}from'./w-intro.js?v=1798682811';
-import{Run}from'./w-run.js?v=1798682811';
-import{Bench}from'./w-bench.js?v=1798682811';
-import{Along}from'./w-along.js?v=1798682811';import{Sit}from'./w-sit.js?v=1798682811';
-import{Reel}from'./w-reel.js?v=1798682811';
-import{Chat}from'./w-chat.js?v=1798682811';
-import{icon}from'./icons.js?v=1798682811';
-import{Names}from'./w-names.js?v=1798682811';
-import{Goals}from'./w-goals.js?v=1798682811';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798682811';
-import{Matches}from'./w-match.js?v=1798682811';
-import{GAMES}from'./w-rules.js?v=1798682811';
-import{Invite}from'./w-invite.js?v=1798682811';
-import{Fresh}from'./w-fresh.js?v=1798682811';
-import{Buses}from'./t50-bus.js?v=1798682811';
+import{Voice}from'./w-voice.js?v=1798683966';
+import{Tut}from'./w-tut.js?v=1798683966';
+import{Fish}from'./w-fish.js?v=1798683966';
+import{Town}from'./w-town.js?v=1798683966';
+import{Dash}from'./w-dash.js?v=1798683966';
+import{Street}from'./w-street.js?v=1798683966';
+import{Rail}from'./w-rail.js?v=1798683966';
+import{Taxi}from'./w-taxi.js?v=1798683966';
+import{Ride}from'./w-ride.js?v=1798683966';
+import{Board}from'./w-board.js?v=1798683966';
+import{Cricket,Both}from'./w-cricket.js?v=1798683966';
+import{Intro}from'./w-intro.js?v=1798683966';
+import{Run}from'./w-run.js?v=1798683966';
+import{Bench}from'./w-bench.js?v=1798683966';
+import{Along}from'./w-along.js?v=1798683966';import{Sit}from'./w-sit.js?v=1798683966';
+import{Reel}from'./w-reel.js?v=1798683966';
+import{Chat}from'./w-chat.js?v=1798683966';
+import{icon}from'./icons.js?v=1798683966';
+import{Names}from'./w-names.js?v=1798683966';
+import{Goals}from'./w-goals.js?v=1798683966';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798683966';
+import{Matches}from'./w-match.js?v=1798683966';
+import{GAMES}from'./w-rules.js?v=1798683966';
+import{Invite}from'./w-invite.js?v=1798683966';
+import{Fresh}from'./w-fresh.js?v=1798683966';
+import{Buses}from'./t50-bus.js?v=1798683966';
 const LINK='https://thalasserivaa.in/';
 const stat=(...a)=>window.tlyStat?.(...a);
 const TX={ml:{title:'',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'Start Game',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
@@ -57,7 +57,9 @@ const begins=(M,q)=>{stat('game_start',{game:q.g,mode:q.seats.some(s=>s.k==='pee
 export function World(c0){let c=c0;const{G,pl,au,net,V,THREE,scene,$,hgt,ground}=c,X=()=>words(c.lang()),ml=()=>c.lang()==='ml',KEY='tlw';const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};const S=load(get());
  const day=()=>new Date((c.sky?.now?.()??Date.now())+198e5).toISOString().slice(0,10),today=()=>{const d=day();if(S.dy?.d!==d)S.dy={d,n:0,b:{},c:{},h:{}};return S.dy},me=()=>net.name||X().anon,money=n=>'₹'+n.toLocaleString('en-IN');
  document.body.classList.add('t5','tw','early');const hud=$('hud'),veil=el('div',{id:'t5v',hidden:true}),black=el('div',{id:'t5k'});document.body.append(veil,black);
- const wait=t=>new Promise(r=>setTimeout(r,t)),dark=async on=>{black.classList.toggle('on',on);await wait(on?240:60)};
+ const wait=t=>new Promise(r=>setTimeout(r,t)),
+ // while a place is being fetched one sees the last picture, out of focus, and a line that moves: never a black screen
+  kc=el('canvas',{}),kt=el('p',{}),dark=async(on,say_)=>{if(on&&!black.classList.contains('on')){try{const s=window.__g.R.domElement,k=Math.min(1,320/Math.max(s.width,s.height));kc.width=Math.max(1,s.width*k|0);kc.height=Math.max(1,s.height*k|0);(c.draw||window.__g.draw)();kc.getContext('2d').drawImage(s,0,0,kc.width,kc.height)}catch{}}if(on)kt.textContent=say_||(ml()?'ഒരു നിമിഷം...':'One moment...');black.classList.toggle('on',on);await wait(on?240:60)};black.append(kc,el('div',{},kt,el('i',{})));
  // ---- the home town beside the name: written on the first page, told to each player I meet
  const nd=el('input',{id:'nd',maxLength:18,autocomplete:'off',value:S.nd||''});nd.setAttribute('enterkeyhint','done');$('nm')?.after(nd);const setTown=v=>{S.nd=town(v).trimEnd();keep();told.clear()};nd.oninput=()=>setTown(nd.value);const towns=new Map(),told=new Map(),of=id=>towns.get(id)||'',full=(n,p)=>p?`${n}, ${p}`:n;
  function meet(){for(const[id,o]of net.others){if(!told.has(id)&&window.tlySend){told.set(id,1);if(S.nd||towns.has('me:'+id))T.send(id,{t:'gm',a:'me',p:S.nd||''});if(S.nd)towns.set('me:'+id,1)}const p=of(id);if(o.name&&(o.lab!==o.tl_||o.tp!==p)&&(p||o.tp)){if(o.lab){o.P.g.remove(o.lab);o.lab.material.map?.dispose();o.lab.material.dispose()}o.lab=o.tl_=c.tag(full(o.name,p),o.col);o.tp=p;o.P.g.add(o.lab)}}for(const id of told.keys())if(!net.others.has(id))told.delete(id)}
@@ -93,10 +95,12 @@ setInterval(()=>{if(document.hidden)return;const o=!!net.room&&!!window.tlySend,
  // ---- going somewhere: a blink, and you are there
  // the eye behind the player: a side from which nothing stands in the way of the table
  function view(x,z,t){if(!t)return .25;const y=pl.p.y;for(const o of[.28,-.28,.5,-.5,.1,.75,-.75,1,-1]){const a=pl.yaw+Math.PI+o,q=V(x+Math.sin(a)*3.4,y+1.9,z+Math.cos(a)*3.4);if([0,1,2,3,4,5].every(i=>c.clearSpot(q.x+Math.sin(i*1.047)*1.1,q.z+Math.cos(i*1.047)*1.1))&&c.clear(q,V(x,y+1.4,z))&&c.clear(q,V(t.x,t.y+1.05,t.z)))return o}return .25}
- async function go(k,quiet){if(busy||Mt.on)return;busy=true;c.stop?.();c.nav0?.();if(!veil.hidden)lift();await dark(true);if(G.auto)c.exit();const p=PLACE[k],T0=Tb.L.filter(t=>t.k===k),t=T0[0];let[x,z]=p.stand;if(t){const m=T0.length>1?[(T0[0].x+T0[1].x)/2,(T0[0].z+T0[1].z)/2]:[t.x,t.z];x=t.x+(p.stand[0]-m[0])*.8;z=t.z+(p.stand[1]-m[1])*.8}for(let r=0;r<9;r+=.7){let ok=false;for(let i=0;i<10;i++){const u=x+Math.sin(i*.628)*r,w=z+Math.cos(i*.628)*r;if(c.clearSpot(u,w)&&(!t||Math.hypot(u-t.x,w-t.z)>1.7)){x=u;z=w;ok=true;break}}if(ok)break}
+ async function go(k,quiet){if(busy||Mt.on)return;busy=true;c.stop?.();c.nav0?.();if(!veil.hidden)lift();await dark(true,quiet?ml()?'തലശ്ശേരിയിലേക്ക്...':'To Thalassery...':'');if(G.auto)c.exit();const p=PLACE[k],T0=Tb.L.filter(t=>t.k===k),t=T0[0];let[x,z]=p.stand;if(t){const m=T0.length>1?[(T0[0].x+T0[1].x)/2,(T0[0].z+T0[1].z)/2]:[t.x,t.z];x=t.x+(p.stand[0]-m[0])*.8;z=t.z+(p.stand[1]-m[1])*.8}for(let r=0;r<9;r+=.7){let ok=false;for(let i=0;i<10;i++){const u=x+Math.sin(i*.628)*r,w=z+Math.cos(i*.628)*r;if(c.clearSpot(u,w)&&(!t||Math.hypot(u-t.x,w-t.z)>1.7)){x=u;z=w;ok=true;break}}if(ok)break}
   pl.p.set(x,ground(x,z,hgt(x,z)+.7)+.03,z);pl.v=0;pl.vy=0;if(t)pl.yaw=Math.atan2(t.x-x,t.z-z);c.cv.yaw=pl.yaw+Math.PI+view(x,z,t);c.cv.pitch=.13;c.drive.bring(x,z);cur=k;try{await Promise.race([c.zoneReady(x,z),wait(6000)])}catch{}busy=false;await dark(false);if(!quiet)c.say(`<b>${placeN(k)}</b><br>${PLACE[k][ml()?'p':'q']}`,null,2600)}
  // where you stood when you left
- async function back([x,z]){busy=true;await dark(true);const h=hgt(x,z);if(h<.3||!c.clearSpot(x,z)||c.drive.roadAt(x,z)<1){busy=false;return go('kadal',true)}pl.p.set(x,ground(x,z,h+.7)+.03,z);pl.v=0;c.cv.pitch=.13;c.drive.bring(x,z);try{await Promise.race([c.zoneReady(x,z),wait(6000)])}catch{}busy=false;await dark(false)}
+ async function back([x,z]){busy=true;await dark(true,ml()?'തലശ്ശേരിയിലേക്ക്...':'To Thalassery...');try{await Promise.race([c.zoneReady(x,z),wait(8000)])}catch{}const ok_=(u,w)=>hgt(u,w)>=.3&&c.clearSpot(u,w)&&c.drive.roadAt(u,w)>=1;let f_=ok_(x,z);
+  for(let r=1.5;r<16&&!f_;r+=1.5)for(let i=0;i<12;i++){const u=x+Math.sin(i*.524)*r,w=z+Math.cos(i*.524)*r;if(ok_(u,w)){x=u;z=w;f_=true;break}}
+  const h=hgt(x,z);if(!f_){busy=false;return go('kadal',true)}pl.p.set(x,ground(x,z,h+.7)+.03,z);pl.v=0;c.cv.pitch=.13;c.drive.bring(x,z);try{await Promise.race([c.zoneReady(x,z),wait(6000)])}catch{}busy=false;await dark(false)}
  const pic=k=>el('i',{className:'pc',style:`background-image:url(./t50/w/${k}.jpg)`});
  function places(){if(!T.closed()||Mt.on||lobby)return;town_.places()}
  // ---- what to play and with whom
@@ -257,8 +261,8 @@ setInterval(()=>{if(document.hidden)return;const o=!!net.room&&!!window.tlySend,
  function came_(id){const q=bench_?.on?.q;if(q){sit_.ask(id,q.k,q.b);return}if(lobby){call(id);return}T.send(id,{t:'gm',a:'at',x:+pl.p.x.toFixed(1),z:+pl.p.z.toFixed(1)});c.say(ml()?`<b>${c.esc(nameOf(id))}</b> എത്തി!`:`<b>${c.esc(nameOf(id))}</b> is here!`,null,4200)}
  const T_={t50:true,world:true,S,L:{cash:1e9,n:{}},pay:()=>true,gain(){},chips,avSaved(){chips()},heard,send,chat,names(){chips()},need1:true,bell(n,t){bs?.ring(n,t)},get bs(){return bs},busTick:dt=>bs?.tickIn(dt),boatTick(){},busCam:(C,dt)=>bs?.cam(C,dt),gate(){},speed:()=>1.12*(town_?.speed()??1),tired:()=>!!town_?.tired(),tour:()=>({X:()=>({inv:X().fr}),share:()=>share()}),stops:()=>[],
   pzBegin(o){c={...c,...o};c.fresh=o.fresh;T_.street=street=Street(c);T_.ride=ride_=Ride(c,{street:()=>street,rode:()=>goals_?.hit('ride'),pay:n=>town_.pay(n)});{const ex=c.exit;c.exit=()=>{ex();ride_.off()}}const B={S:{get got(){return town_?.trip()?.mode==='bus'?9:0},pl:null,cash:0},closed:()=>veil.hidden,free:()=>false,lay(){},lift(){},chips(){},guide:{speak(){}},land:{},dark,zone:(x,z)=>c.zoneReady(x,z),pay:n=>town_.pay(n),fast:true,wants:()=>town_.trip()?.mode==='bus'&&town_.trip().st===1,destName:()=>town_.trip()?.q.n||'',dest:()=>town_.trip()?.B||bs.stops[Math.random()*bs.stops.length|0]};if(window.__g)__g.c=c;rail_=T_.rail=Rail(c,{});taxi_=T_.taxi=Taxi(c,{S,keep,bs:()=>bs,name:nameOf,peers:()=>peers(),trip:()=>!!town_?.trip()||S.tu<9,busy:()=>!T.closed()||Mt.on||!!lobby||!!guest||S.tu<9,gain:n=>{S.cash+=n;keep();float(n)},mark:on=>{if(on){st=5;net.st=1e6+5e5+9900}else if(st===5)status(0)}});names_=T_.streets=Names(c);for(const[k,b]of landQ)boards_(k,b);bench_=T_.bench=Bench(c,{known:k=>!!PLACE[k],friends:(k,b)=>sit_.who(k,b),S,get eat(){return town_.eat},menu:()=>town_.menu(),glass:n=>town_.eat.glassOf(n),pay:n=>town_.pay(n),way:q=>town_.way(q),sip:()=>{goals_?.hit('sip');tut_?.ate()}});run_=T_.run=Run(c,{S,vo:k=>voice(k),keep,way:q=>town_.way(q),busy:()=>Mt.on||!!lobby||!!guest||!T.closed(),done:()=>goals_?.hit('run'),paid:(n,cap)=>{const d=today();d.c.run=(d.c.run||0)+1;if(d.c.run>cap)return 0;S.cash+=n;keep();return n}});sit_=T_.sit=Sit(c,{bench:()=>bench_,name:nameOf,place:k=>placeN(k),send:(id,m)=>T.send(id,m),online,sign:f=>needSign(f),lay,lift,close:()=>X_(),btn,face,peers:()=>peers(),full:p=>full(p.name,of(p.id)),share:()=>share(),free:()=>free_(),busy:()=>Mt.on&&!Mt.m.solo&&!Mt.m.end||!!opening||!!lobby||!!guest||!!asked||!ask.hidden,ask:(id,n,h,s,y,no)=>question(id,n,null,h,s,y,no)});along_=T_.along=Along({...c,clean:s=>c.clean(s)},{town:()=>town_,name:nameOf,send:(id,m)=>T.send(id,m),online,sign:f=>needSign(f),lay,lift,close:()=>X_(),btn,face,dark,peers:()=>peers(),full:p=>full(p.name,of(p.id)),free:()=>free_(),wa:()=>inv_.button(S.g,false,'ride'),busy:()=>Mt.on&&!Mt.m.solo&&!Mt.m.end||!!opening||!!lobby||!!guest||!!asked||!ask.hidden,ask:(id,n,h,s,y,no)=>question(id,n,null,h,s,y,no),hit:()=>goals_?.hit('friend'),came:id=>came_(id)});B.mates=()=>along_.inBus();B.lead=()=>along_.lead();goals_=T_.goals=Goals(c,{S,keep,gain:n=>{S.cash+=n;keep();float(n)},go:k=>goalGo(k)});reel_=T_.reel=Reel(c);chat_=T_.cbx=Chat(c,{online,peers:()=>{const A=peers();for(const p of window.tlyPeers?.()||[])if(!net.others.has(p.id))A.push({id:p.id,name:c.clean(p.n)||X().anon,...(read({st:Math.floor(p.w/1000)})||{s:0})});return A},sign:()=>needSign(()=>chat_.show()),share:()=>share(),party:()=>circle(),match:()=>Mt.on,busy:()=>Mt.on||!!lobby||!!guest||!!asked||!T.closed(),game:g=>X().g[g][0],invite:(id,g)=>invite(id,g),sitL:()=>sit_.long(),sit:id=>sit_.where(id),way:q=>town_.way(q),wave:()=>$('wv').onclick(),say:s=>send(s),send:(id,m)=>T.send(id,m)});board_=T_.board=Board(c,{seen:()=>goals_?.hit('board'),nd:()=>town(S.nd||'').trimEnd(),S,el,money,keep,lay,X_,me});town_=T_.twn=Town(c,T,{S,bench:()=>bench_,play:t=>play(t),keep,lift,lay,chip,Tb:()=>Tb,bs:()=>bs,taken,seated,at,begun:()=>begun,sat:()=>Mt.on||!!lobby||!!guest||!!taxi_?.on,busy:()=>Mt.on&&!Mt.m.end||!!lobby,along:()=>along_,send:(id,v)=>T.send(id,v),face:n=>face('',n),minus:n=>{const e=el('b',{textContent:'-'+money(n),className:'mn'});fl.replaceChildren(e);setTimeout(()=>e.remove(),2000)}});vo_=Voice(c);intro_=T_.intro=Intro(c,{voice:vo_});tut_=Tut(c,{S,keep,voice:vo_,town:()=>town_,tables:()=>Tb.L,idle:()=>!Mt.on&&!lobby&&!guest&&T.closed()&&!fish_.on&&!town_.eat.on,match:()=>Mt.on,eating:()=>town_.eat.on,gain:n=>{S.cash+=n;keep();float(n)},first:t=>{first=0;begins(Mt,{id:'s'+Date.now(),g:'ludo',seed:seed(),first:0,t,seats:[mine(),cpu(t,0,0)],solo:true});Mt.m.s.p[0]=[56,49];Mt.m.b.place(Mt.m.s);status(3,'ludo',t.id,2);T.redo=()=>solo('ludo',0,t,true)}});town_.after=(k,q)=>{if(k==='trip'&&q.byBus)goals_?.hit('bus');if(k==='eat')tut_.ate();else if(k==='trip'&&q.k&&!q.then)voice(Tb.L.some(t=>t.k===q.k&&!taken(t))?'here':'full')};town_.speak=k=>voice(k);fish_=Fish({...c,hud,sky:o.sky},{caught:n=>goals_?.hit('fish',n),voice,S,keep,way:q=>town_.way(q),off:()=>{town_.cancel();lift()},idle:()=>!Mt.on&&!lobby&&!guest&&T.closed(),sat:()=>Mt.on||!!lobby||!!guest,eating:()=>town_.eat.on,anglers:()=>peers().filter(p=>p.s===4),mark:on=>{if(on){st=4;net.st=1e6+4e5+9900}else if(st===4)status(0)},gain:n=>{S.cash+=n;keep();float(n);[1568,2093,2637,3136].forEach((h,i)=>c.pluck(h,[0,.09,.18,.30][i],.05,.35))}});bs=Buses({...c,hud,S:B.S},B);Tb=Tables({...c,sky:o.sky});Mt=T_.mt=Both(Matches({...c,sky:o.sky},T,Tb),Cricket({...c,sky:o.sky,vo:k=>voice(k)},T,Tb));
-   const i=setInterval(()=>{if(!c.drive?.N?.length)return;clearInterval(i);try{if(!localStorage.getItem('tly-av'))c.wear('my'+[0,3,4,5][Math.floor(Math.random()*4)]+(1+Math.floor(Math.random()*3))+Math.floor(Math.random()*5)+[1,2,3,4,7,9][Math.floor(Math.random()*6)])}catch{}bs.start();Tb.build();T_.tables=Tb.L;town_.build();fish_.build();c.fresh?.()},60);chips()},
-  welcome(){const w=()=>{if(!Tb.L.length){setTimeout(w,100);return}begun=true;stat('start_game',{player:S.hi?'back':'new',device:matchMedia('(pointer:coarse)').matches?'touch':'keyboard'},1);chips();town_.chips();const inv=link_.get('t');if(inv)inv_.first(inv);(S.p&&!inv?back(S.p):go('kadal',true)).then(()=>{const d=today();let s=S.hi?'':X().hello;if(!d.b.login){d.b.login=1;if(S.hi){S.cash+=BONUS.login;s=X().login(BONUS.login);float(BONUS.login)}}{const n=new Date().toDateString().slice(0,10);if(S.tp!==n){S.tp=n;if(S.cash<FLOOR){float(FLOOR-S.cash);S.cash=FLOOR;s||=c.lang()==='en'?`₹${FLOOR} game cash to travel anywhere.`:`എവിടെയും പോകാൻ ₹${FLOOR} game cash.`}}}S.hi=1;keep();if(s&&!inv&&S.tu>=9)c.say(s,null,5200);if(!inv){if(S.tu<9){if(!S.iv&&!S.tu&&(!navigator.webdriver||/tour/.test(location.hash))){S.iv=1;keep();G.hold=true;intro_.play(()=>{G.hold=false;tut_.start()})}else tut_.start()}}else if(S.tu<3){S.tu=3;keep()}if(inv)(async()=>{let on_=false;try{on_=localStorage.getItem('tly-in')==='true'}catch{}for(let i=0;i<(on_?80:18)&&!online();i++)await wait(100);if(!online())needSign(()=>hail(),X().signL)})()})};w()},
+   const i=setInterval(()=>{if(!c.drive?.N?.length)return;clearInterval(i);try{if(!localStorage.getItem('tly-av'))c.wear('my'+[0,3,4,5][Math.floor(Math.random()*4)]+(1+Math.floor(Math.random()*3))+Math.floor(Math.random()*5)+[1,2,3,4,7,9][Math.floor(Math.random()*6)])}catch{}bs.start();Tb.build();T_.tables=Tb.L;town_.build();fish_.build();c.fresh?.();if(S.p&&!link_.get('t')&&!c.real?.LITE)window.__g.LAND?.hold.push({x:S.p[0],z:S.p[1]})},60);chips()},
+  welcome(){const w=()=>{if(!Tb.L.length){setTimeout(w,100);return}begun=true;stat('start_game',{player:S.hi?'back':'new',device:matchMedia('(pointer:coarse)').matches?'touch':'keyboard'},1);chips();town_.chips();const inv=link_.get('t');if(inv)inv_.first(inv);(S.p&&!inv?back(S.p):go('kadal',true)).then(()=>{window.__g.LAND?.hold.splice(0);c.drive.dimBy(dark);const d=today();let s=S.hi?'':X().hello;if(!d.b.login){d.b.login=1;if(S.hi){S.cash+=BONUS.login;s=X().login(BONUS.login);float(BONUS.login)}}{const n=new Date().toDateString().slice(0,10);if(S.tp!==n){S.tp=n;if(S.cash<FLOOR){float(FLOOR-S.cash);S.cash=FLOOR;s||=c.lang()==='en'?`₹${FLOOR} game cash to travel anywhere.`:`എവിടെയും പോകാൻ ₹${FLOOR} game cash.`}}}S.hi=1;keep();if(s&&!inv&&S.tu>=9)c.say(s,null,5200);if(!inv){if(S.tu<9){if(!S.iv&&!S.tu&&(!navigator.webdriver||/tour/.test(location.hash))){S.iv=1;keep();G.hold=true;intro_.play(()=>{G.hold=false;tut_.start()})}else tut_.start()}}else if(S.tu<3){S.tu=3;keep()}if(inv)(async()=>{let on_=false;try{on_=localStorage.getItem('tly-in')==='true'}catch{}for(let i=0;i<(on_?80:18)&&!online();i++)await wait(100);if(!online())needSign(()=>hail(),X().signL)})()})};w()},
   // who sits beside me in the auto
   seat:id=>along_?.seat(id),mates:()=>{if(!along_||!G.auto)return 0;let n=0;for(const[id]of along_.mates)if(along_.seat(id)&&!along_.seat(id).d)n++;return n},
   goal:()=>'',target:()=>null,hush:()=>!T.closed()||!!fish_?.on||!!Mt?.on||!!lobby||!!guest,

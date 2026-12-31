@@ -53,7 +53,7 @@ export function Land(c){const{THREE,V,scene,W,LOW,LITE}=c,R={},K=Object.keys(W.r
  function drop(k){const o=R[k];if(!o)return;delete R[k];o.ok=false;o.gone=true;for(const q in o.D?.zones||{}){c.zoneDrop(q);delete W.zones[q]}for(const q of o.cols||[])c.delCol(q);for(const q of o.cells||[]){scene.remove(q[0]);q[0].dispose?.();const i=c.cells.indexOf(q);if(i>=0)c.cells.splice(i,1)}for(const q of o.tiles||[]){scene.remove(q);q.geometry.dispose()}o.mat?.dispose();for(const t of o.tex||[])t.dispose();o.lamps?.drop();o.night?.();if(on===k)here(...last)}
  // which part one stands in: grass, damp on the walls and the lights from above are looked up there
  let last=[0,0];function here(x,z){last=[x,z];const k=box(x,z)||'',o=R[k],q=k&&o?.ok?k:'';if(q===on&&R[on]||q===''&&on===''||k&&!o?.ok&&on!==''&&R[on])return;on=q;if(q){c.use(o,o.gh,o.mask?.t);c.night()?.show(o)}else{c.use(null);c.night()?.show(W)}}
- let t=0;return{R,B,K,box,far,hgt,has,inside,sea,open,need,drop,dist,here,get on(){return on},get A(){return A},get busy(){return busy},
+ let t=0;const hold=[];return{hold,R,B,K,box,far,hgt,has,inside,sea,open,need,drop,dist,here,get on(){return on},get A(){return A},get busy(){return busy},
   ready:(x,z,r=40)=>Promise.all(K.filter(k=>dist(k,x,z)<r).map(need)),
   wait:(x,z)=>K.some(k=>dist(k,x,z)<26&&!R[k]?.ok),
-  tick(dt,p){if((t-=dt)>0)return;t=.5;here(p.x,p.z);const L=K.map(k=>[dist(k,p.x,p.z),k]).sort((a,b)=>a[0]-b[0]);for(const[d,k]of L){if(d<(LITE?110:LOW?150:240)&&!R[k]&&!busy){need(k);break}if(d>(LOW?330:520)&&R[k]?.ok)drop(k)}}}}
+  tick(dt,p){if((t-=dt)>0)return;t=.5;here(p.x,p.z);const L=K.map(k=>[Math.min(dist(k,p.x,p.z),...hold.map(q=>dist(k,q.x,q.z))),k]).sort((a,b)=>a[0]-b[0]);for(const[d,k]of L){if(d<(LITE?110:LOW?150:240)&&!R[k]&&!busy){need(k);break}if(d>(LOW?330:520)&&R[k]?.ok)drop(k)}}}}
