@@ -23,10 +23,17 @@ const sync=t=>an.forEach(a=>{const n=(a.currentTime||0)%(END*1000),q=Math.abs(n-
 function film(){if(on)return;on=1;mv=now();if(still)t0=mv;tx.forEach((e,i)=>show(e,TX[i][0],TX[i][1],1));pl.forEach((e,i)=>show(e,PL[i][0],PL[i][1]));st.forEach((e,i)=>show(e,i,i+1));bi.forEach(fill);if(!still)pv.classList.add('ok');loop()}
 // a phone that will not play the film, or a player who wants less movement, gets the same scenes as pictures
 function stills(){if(on)return;still=true;V.pause();V.remove();st.forEach((e,i)=>pic(i,true));film()}
+// the film stands still because the net is busy with the town: go on with the pictures from the same place, and leave the net to the town
+function frozen(){still=true;t0=now()-Math.max(0,lt)*1000;mv=now();st.forEach((e,i)=>pic(i,true));pv.classList.remove('ok');V.pause();V.removeAttribute('src');try{V.load()}catch{}V.remove()}
+// nothing has come for a long time, or something broke: say so, with a button. What has been fetched already is kept, so the second try is short
+const hp=E('button','hp_','');hp.type='button';hp.hidden=true;hp.innerHTML='<b>തുറക്കാൻ വൈകുന്നു</b><span>തൊടൂ, വീണ്ടും തുറക്കാം</span>';hp.onclick=e=>{e.stopPropagation();location.reload()};hp.style.cssText='position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:3;background:#ffc814;color:#2a1512;border-radius:16px;padding:14px 22px 10px;font:700 17px/1.3 Anek,"Noto Sans Malayalam",sans-serif;box-shadow:0 10px 30px #0008';hp.querySelector('b').style.cssText='display:block;font-size:20px';pv.append(hp);
+let quiet=0,came=0;try{new PerformanceObserver(l=>{came+=l.getEntries().length}).observe({type:'resource'})}catch{}
+const watch=setInterval(()=>{if(ready()||done){clearInterval(watch);hp.hidden=true;hp.style.display='none';return}if(document.hidden)return;if(came){came=0;quiet=0;hp.style.display='none';hp.hidden=true}else if(++quiet>=25){hp.hidden=false;hp.style.display='block'}},1000);
+addEventListener('error',e=>{if(!ready()&&/\/(game|world|sky|look|online)\.js/.test(e.filename||''))quiet=99});addEventListener('unhandledrejection',()=>{if(!ready())quiet=Math.max(quiet,17)});
 // the pictures lie over the film and go away only when a picture of the film itself has been seen: some phones say that it plays and show black
 const cv=document.createElement('canvas');cv.width=16;cv.height=9;const lit=()=>{if(V.readyState<2||!V.videoWidth||V.paused||V.currentTime<=0)return false;try{const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(V,0,0,16,9);const d=g.getImageData(0,0,16,9).data;let q=0;for(let i=0;i<d.length;i+=4)q+=d[i]+d[i+1]+d[i+2];return q/432>12}catch{return false}};
 function loop(){if(on!==1)return;const t=at(),n=now(),r=ready();
- if(t!==lt){if(t<lt-1)again=true;lt=t;mv=n}else if(!document.hidden&&n-mv>2500){if(r){logo();return}}
+ if(t!==lt){if(t<lt-1)again=true;lt=t;mv=n}else if(!document.hidden&&n-mv>2500){if(r){logo();return}if(!still)frozen()}
  sync(t);if(r&&sk.hidden){sk.hidden=false;warm(2)}
  if(r&&(again||(!full&&n-t0>1700))){logo();return}
  if(!still&&(V.ended||t>=END-.1)){if(r){logo();return}again=true;V.currentTime=0;V.play()?.catch(()=>{})}
@@ -37,7 +44,7 @@ function logo(){if(on===2)return;on=2;tL=now();sk.hidden=true;T.classList.remove
 function next(){if(done)return;if(!ready()){setTimeout(next,80);return}window.__film=0;const w=calm?700:2150-(now()-tL);if(w>0&&!(calm&&now()-tL>650)){setTimeout(next,calm?120:w);return}done=true;const a=h.getBoundingClientRect();T.classList.add('ot');T.classList.remove('op','lgo');const b=h.getBoundingClientRect();
  if(!calm&&a.width&&b.width)h.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:950,easing:'cubic-bezier(.7,0,.16,1)'});
  setTimeout(()=>{T.classList.remove('ot');V.removeAttribute('src');try{V.load()}catch{}pv.remove()},calm?0:1500)}
-pv.addEventListener('click',e=>{if(e.target.closest('.sd'))return;if(on===1&&ready())logo()});
+pv.addEventListener('click',e=>{if(e.target.closest('.sd,.hp_'))return;if(on===1&&ready())logo()});
 // somebody who comes back in the middle of the game does not wait for the film
 new MutationObserver((l,o)=>{if(!T.hidden)return;o.disconnect();window.__film=0;on=2;done=true;T.classList.remove('op','film','lgo');V.pause();V.removeAttribute('src');pv.remove()}).observe(T,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on===1&&!still){mv=now();V.play()?.catch(()=>{})}});
 if(calm){stills();return}const t1=t0=now();V.addEventListener('error',stills,{once:true});V.src=B+(matchMedia('(max-aspect-ratio:3/5)').matches?'intro-p.mp4':'intro.mp4')+Q;V.play()?.catch(e=>{if(e.name==='NotAllowedError')stills()});
