@@ -1,18 +1,18 @@
-import{Pan}from'./mapview.js?v=1798683966';
-import{shop as shopText,country as country_}from'./w-names.js?v=1798683966';import*as LD_ from'./w-land.js?v=1798683966';import*as FX_ from './fx.js?v=1798683966';
+import{Pan}from'./mapview.js?v=1798684128';
+import{shop as shopText,country as country_}from'./w-names.js?v=1798684128';import*as LD_ from'./w-land.js?v=1798684128';import*as FX_ from './fx.js?v=1798684128';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import*as LK_ from './look.js?v=1798683966';import*as NI_ from './night.js?v=1798683966';
-import {Town50,words} from './t50.js?v=1798683966';
-const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798683966'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
-import {Heaven,Sky} from './sky.js?v=1798683966';
-import {Pace} from './pace.js?v=1798683966';
-import {Shade} from './shade.js?v=1798683966';
-import {Folk} from './folk.js?v=1798683966';
-import*as Re_ from './w-real.js?v=1798683966';
-import {steps} from './bag.js?v=1798683966';
-import {roll,knock,rest} from './roll.js?v=1798683966';
-import {Body} from './body.js?v=1798683966';
-import {Sound} from './sound.js?v=1798683966';
+import*as LK_ from './look.js?v=1798684128';import*as NI_ from './night.js?v=1798684128';
+import {Town50,words} from './t50.js?v=1798684128';
+const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798684128'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
+import {Heaven,Sky} from './sky.js?v=1798684128';
+import {Pace} from './pace.js?v=1798684128';
+import {Shade} from './shade.js?v=1798684128';
+import {Folk} from './folk.js?v=1798684128';
+import*as Re_ from './w-real.js?v=1798684128';
+import {steps} from './bag.js?v=1798684128';
+import {roll,knock,rest} from './roll.js?v=1798684128';
+import {Body} from './body.js?v=1798684128';
+import {Sound} from './sound.js?v=1798684128';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -21,11 +21,11 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {Life} from './life.js?v=1798683966';
-import {Drive} from './drive.js?v=1798683966';
-import{cabin,insideOf}from'./crew.js?v=1798683966';
+import {Life} from './life.js?v=1798684128';
+import {Drive} from './drive.js?v=1798684128';
+import{cabin,insideOf}from'./crew.js?v=1798684128';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {TX} from './text.js?v=1798683966';import {Nav} from './nav.js?v=1798683966';
+import {TX} from './text.js?v=1798684128';import {Nav} from './nav.js?v=1798684128';
 const $=i=>document.getElementById(i), V=(x,y,z)=>new THREE.Vector3(x,y,z), clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp, sst=THREE.MathUtils.smoothstep;
 const touch=matchMedia('(pointer:coarse)').matches, LOW=touch||/lite/.test(location.hash);
 let lang='ml', t=TX.ml;
@@ -100,8 +100,8 @@ const aniso=Math.min(LOW?3:8,R.capabilities.getMaxAnisotropy());
 const REST_=/^(?:bark_n|blue_n|brick_n|concrete_n|cream_n|green_n|jute_n|map|ochre_n|p_street_lamp_01_bulb|p_street_lamp_01_bulb_n|p_street_lamp_01_glass|p_street_lamp_01_glass_n|p_vintage_oil_lamp_glass|p_vintage_oil_lamp_glass_n|paver_n|pink_n|plaster_n|pz1|pz2|pz3|rose_n|rust|shutter|shutter_n|sky|stone_n|teal_n|wall_n|wood_n)\./,PG=f=>WD&&LOW&&REST_.test(f)?'rest':/^h_(silk|butta|zari|cloth|mundu|lungi)/.test(f)?'cloth':/^h_(head_[hij]|hair|hgrey|f_|k_|p_)/.test(f)?'women':/^h_(c|head_[lno])/.test(f)?'kids':/^h_(head_[d-g]|head_[abc]_g|skin_[d-g])/.test(f)?'men2':f.startsWith('h_')?'men':'core',PKS={},
  pk=n=>PKS[n]??=fetch(WD&&LOW?`./wpacks/w_${n}.json`:`./packs/${LOW?'m_':''}${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete PKS[n];return{}}),IL=new THREE.ImageLoader(),
  TXW=[],TC={},tex=(f,o={})=>f.startsWith('h_')||f[0]==='@'?TC[f+(o.srgb??1)]??=tex0(f,o):tex0(f,o),slim=async(s,o)=>{const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);const bl=new Blob([u],{type:s.slice(5,s.indexOf(';'))}),op={imageOrientation:o.flip?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};let m=await createImageBitmap(bl,op);if(LITE&&m.width>=512){const w=m.width>>1,h=m.height>>1;m.close();m=await createImageBitmap(bl,{...op,resizeWidth:w,resizeHeight:h,resizeQuality:'medium'})}return m},tex0=(f,o={})=>{let ok;const x=new THREE.Texture();TXW.push(x.w_=new Promise(r=>ok=()=>{x.w_=null;r();LM.itemEnd(f)}));LM.itemStart(f);const g=PG(f),put=i=>{x.image=i;x.needsUpdate=true;ok();o.on?.(x)},own=()=>IL.load(f[0]==='@'?`./folk/${LOW?'m/':''}${f.slice(1)}`:'./tex/'+f,put,undefined,ok);if(f[0]==='@')own();else if(!LOW&&g==='core')own();else pk(g).then(P=>{const s=P[f];if(!s)return own();const old=()=>IL.load(s,put,undefined,own);if(!LOW||f.startsWith('splat')||!self.createImageBitmap)return old();slim(s,o).then(m=>{x.flipY=false;x.onUpdate=()=>{x.onUpdate=null;m.close()};put(m)},old)});x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=aniso;x.flipY=o.flip??false;if(o.srgb!==0)x.colorSpace=THREE.SRGBColorSpace;return x};
-const SL_=WD?await import('./slim.js?v=1798683966'):null,part=(n,e,k)=>WD?SL_.glbOf((LOW&&SL_.can?'low_':'')+n,n).then(u=>unpack({u,done:LOW&&SL_.can},e,k)):fetch(`./${n}.json`).then(r=>r.json()).then(j=>unpack(j,e,k));const unpack0=j=>{if(j.u)return new GLTFLoader().parseAsync(j.u.buffer,'');if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
-const thin_=LOW?import('./thin.js?v=1798683966').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW&&!j.done){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
+const SL_=WD?await import('./slim.js?v=1798684128'):null,part=(n,e,k)=>WD?SL_.glbOf((LOW&&SL_.can?'low_':'')+n,n).then(u=>unpack({u,done:LOW&&SL_.can},e,k)):fetch(`./${n}.json`).then(r=>r.json()).then(j=>unpack(j,e,k));const unpack0=j=>{if(j.u)return new GLTFLoader().parseAsync(j.u.buffer,'');if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
+const thin_=LOW?import('./thin.js?v=1798684128').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW&&!j.done){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
 const peopleP=WD?part('folk_men',.0014,.3):part('people',.0035,.22),propsP=part('props',.035,.2);let PEOPLE,PROP={};
 let splatT,idle=()=>{};LM.onLoad=()=>idle();
 const MZ=WD?-1470:-200,MH=WD?2800:690,MW=WD?1740:690,MS=WD?1.25:2,MAP_=WD?'./tex/map3.jpg':'./tex/map.jpg';let LAND=null;
@@ -402,7 +402,7 @@ let sayT;function say(s,who,ms=4200){$('say').innerHTML=(who?`<b>${who}: </b>`:'
 if(WD)for(const[k,a,b]of[...LD_.SPOTS,['kodu','കൊടുവള്ളി','Koduvally'],['gund','ഗുണ്ടർട്ട് ബംഗ്ലാവ്','Gundert Bungalow'],['manj','മഞ്ഞോടി','Manjodi'],['tgate','ടെമ്പിൾ ഗേറ്റ്','Temple Gate']])for(const l in TX)TX[l].gp&&(TX[l].gp[k]=l==='ml'?a:b);
 const PLACES=[['കോട്ട','Fort',0,4],['കടൽപ്പാലം','Kadalpalam',-112,86],['പിയർ റോഡ്','Pier Road',-4,98],['റോസറി പള്ളി','Rosary Church',0,-50],['Stadium','Stadium',33,-92],['Sea View Park','Sea View Park',88,-176],['സൈദാർ പള്ളി','Saidar Palli',6,428],['ഓവർബറീസ് ഫോളി','Overbury’s Folly',30,-152],['ഓടത്തിൽ പള്ളി','Odathil Palli',100,122],['ബിരിയാണി മുക്ക്','Biriyani Mukku',42,140],['ലോഗൻസ് റോഡ്','Logan’s Road',104,165],['പഴയ ബസ് സ്റ്റാൻഡ്','Old Bus Stand',97,62],['പുതിയ ബസ് സ്റ്റാൻഡ്','New Bus Stand',194,226],['Railway Station','Railway station',262,142],['ചിറക്കര','Chirakkara',118,322],['മാൾ','Mall',30,342],['ജൂബിലി റോഡ്','Jubilee Road',46,268],['ടി.സി റോഡ്','TC Road',156,172],['തിരുവങ്ങാട്','Thiruvangad',236,425]];
 const GO=[['fort',1.5,58],['pier',-58,95],['walk',-50.6,118],['paris',62,128],['oldbus',95,78],['bus',190,205],['station',248,146],['liberty',97,305],['mall',57,330],['temple',157,400],['saidar',-33,425],['stadium',46,-92],['folly',44,-146],['park',116,-170.5],['church',24,-50],['bakery',9.5,99.2],['tea',-9.8,90.8],['fish',-19.5,99.6],['stallb',183.6,232.5],['stalls',247.5,152.6],...(WD?[['kodu',152,-268],['gund',104,-376.5],['manj',196,532],['tgate',16,625],...LD_.SPOTS.map(q=>[q[0],q[3],q[4]])]:[])];if(WD)PLACES.push(['കൊടുവള്ളി','Koduvally',196,-300],['ഗുണ്ടർട്ട് ബംഗ്ലാവ്','Gundert Bungalow',96,-338],['ഇല്ലിക്കുന്ന്','Illikkunnu',190,-372],['മഞ്ഞോടി','Manjodi',216,520],['ടെമ്പിൾ ഗേറ്റ്','Temple Gate',42,585],['ജഗന്നാഥ ക്ഷേത്രം','Jagannath Temple',52,640]);
-function choose(x,z,n){const p=G.auto?au.p:pl.p,d=Math.hypot(x-p.x,z-p.z);if(G.auto||d<130){shut();goTo(x,z,n);return}const c=20+Math.round(d/40)*5;open(`<h2>${esc(n||t.there)}</h2><p>${Math.round(d)} ${t.m}</p><button id="w1">${t.walkg}</button> <button id="w2">${t.autog}${T5?'':' ₹'+c}</button> <button id="no">${t.close}</button>`);$('no').onclick=shut;$('w1').onclick=()=>{shut();goTo(x,z,n)};$('w2').onclick=()=>{shut();if(life.L.cash<c){life.pay(c);return}if(drive.ride(x,z,()=>{dest=null}))life.pay(c)}}
+function choose(x,z,n){if(WD&&life?.town){const T=life.town;shut();if(G.auto&&!G.ride){goTo(x,z,n);return}if(G.ride){if(G.ride.along)return;T.cancel()}T.way({x,z,n:n||(lang==='ml'?'മാപ്പിൽ തൊട്ട സ്ഥലം':'The place on the map')});return}const p=G.auto?au.p:pl.p,d=Math.hypot(x-p.x,z-p.z);if(G.auto||d<130){shut();goTo(x,z,n);return}const c=20+Math.round(d/40)*5;open(`<h2>${esc(n||t.there)}</h2><p>${Math.round(d)} ${t.m}</p><button id="w1">${t.walkg}</button> <button id="w2">${t.autog}${T5?'':' ₹'+c}</button> <button id="no">${t.close}</button>`);$('no').onclick=shut;$('w1').onclick=()=>{shut();goTo(x,z,n)};$('w2').onclick=()=>{shut();if(life.L.cash<c){life.pay(c);return}if(drive.ride(x,z,()=>{dest=null}))life.pay(c)}}
 const SPOT_=new Set(LD_.SPOTS.map(q=>q[0]));function places(E){const b=document.createElement('div');b.className='pl';for(const[k,x,z]of GO){const e=document.createElement('button');e.textContent=t.gp[k];e.onclick=()=>choose(x,z,t.gp[k]);b.append(e)}pg.querySelector('.mz').before(b);let a=null;E.onpointerdown=e=>a=[e.clientX,e.clientY];E.onclick=e=>{if(!a||Math.hypot(e.clientX-a[0],e.clientY-a[1])>8)return;const r=E.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*MW-260,z=(e.clientY-r.top)/r.height*MH+MZ;const pin=GO.map(q=>[q,Math.hypot(q[1]-x,q[2]-z)]).sort((a,b)=>a[1]-b[1])[0];if(pin[1]<15){choose(pin[0][1],pin[0][2],t.gp[pin[0][0]]);return}if(x<-160||hgt(x,z)<(WD?.5:.3)&&!(x>-152&&Math.abs(z-95)<4)||LAND&&LAND.box(x,z)===null)return;choose(x,z,'')}}
 // the names one reads when the whole country is in the frame
 const BIG_=()=>[['തലശ്ശേരി','Thalassery',110,190],...LD_.SPOTS.filter(q=>['dhar','mzbc','edak','mahe','kath','kuth','pano','chok','kopp','peri','pook','eran','pina','kodi','ponn'].includes(q[0])).map(q=>[q[1],q[2],q[3],q[4]])];
