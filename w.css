@@ -407,3 +407,5 @@ html body.tw #wtr button{flex:none;display:grid;place-items:center;width:32px;he
 
 .lbr .lbp{display:block;font:600 13px/1.1 Anek,"Noto Sans Malayalam",sans-serif;color:#8fc7e8;margin-top:1px}.lbr.me .lbp{color:#17120ab0}
 html body.match.tw #wmic{top:calc(var(--t) + 92px)!important}html body.match.tw #wrl{top:calc(var(--t) + 137px)!important}html body.match.tw #wch{top:calc(var(--t) + 182px)!important}html body.match.tw :is(#wmic,#wrl,#wch){right:var(--e)!important}
+
+#wlp{position:fixed;z-index:12;display:grid;place-items:center;top:calc(var(--t) + var(--k) + var(--g));right:var(--e);width:48px;height:48px;margin:0;padding:0;border-radius:50%;background:#ffc814;color:#17120a;box-shadow:0 4px 16px #0007}#wlp[hidden]{display:none}#wlp .icn{width:27px;height:27px}body.more_ #wlp,body.match #wlp{display:none}

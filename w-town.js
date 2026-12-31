@@ -1,9 +1,9 @@
 // Living in the town: health that walking uses up, food for cash, and every way from one table to another on foot, by bus or by auto.
-import{outside,SPOTS}from'./w-land.js?v=1798681816';
-import{Eat}from'./t50-eat.js?v=1798681816';
-import{PLACE}from'./w-table.js?v=1798681816';
-import{SN}from'./t50-bus.js?v=1798681816';
-import{icon}from'./icons.js?v=1798681816';import{realKm}from'./w-land.js?v=1798681816';
+import{outside,SPOTS}from'./w-land.js?v=1798682160';
+import{Eat}from'./t50-eat.js?v=1798682160';
+import{PLACE}from'./w-table.js?v=1798682160';
+import{SN}from'./t50-bus.js?v=1798682160';
+import{icon}from'./icons.js?v=1798682160';import{realKm}from'./w-land.js?v=1798682160';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const BUS=10,RENT=20,FARE=m=>Math.max(20,Math.round((15+m*.10)/5)*5),PER=.085;
 const FOOD=[['tea',10,10,'ചായ','Tea'],['sul',8,8,'സുലൈമാനി','Sulaimani'],['vada',12,14,'പഴംപൊരി','Banana fritter'],['cake',15,16,'പ്ലം കേക്ക്','Plum cake'],['egg',25,28,'ഓംലെറ്റ്','Omelette'],['kall',40,42,'കല്ലുമ്മക്കായ','Mussels fry'],['bir',90,85,'തലശ്ശേരി ബിരിയാണി','Thalassery biryani']];
@@ -80,7 +80,11 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  const byBus=()=>{const p=pl.p;for(const[x,z,a]of c.parked?.()||[]){const dx=p.x-x,dz=p.z-z,f=Math.abs(dx*Math.sin(a)+dz*Math.cos(a)),s=Math.abs(dx*Math.cos(a)-dz*Math.sin(a));if(f<8&&s<3.4)return{at:[x,z]}}const s=stopFor(p.x,p.z);return s&&s.d<2.6?{s:s.s}:null};
  // an auto that waits in its row, or one that comes along the road: a raised hand is enough
  const byAuto=()=>{const p=pl.p;for(const[x,z]of c.ranks?.()||[])if(Math.abs(x-p.x)<3&&Math.abs(z-p.z)<3&&Math.hypot(x-p.x,z-p.z)<2.6)return{auto:1};for(const t of c.drive.T)if(t.P&&t.k==='auto'&&!t.cop&&Math.hypot(t.x-p.x,t.z-p.z)<9)return{auto:1,t};return null};
- async function ride(q,on){if(on.auto){const m=D(me(),q)*1.25,fare=FARE(m);if(!pay(fare))return;if(on.t?.P){on.t.P=null;on.t.g.visible=false}go(q,'auto');return}if(S.cash<BUS){pay(BUS);return}c.nav0();if(on.at){let b=null;for(const r of[0,14,28,42,60])for(let i=0;i<(r?8:1)&&!(b&&b.d<r-14);i++){const s=halt({x:on.at[0]+Math.sin(i*.785)*r,z:on.at[1]+Math.cos(i*.785)*r}),d=Math.hypot(s.wx-on.at[0],s.wz-on.at[1])+(s.dn<70?60:0);if(!b||d<b.d)b={s,d}}trip={q,mode:'bus',st:1,t:0,A:b.s,B:halt(q)};bar_();const t=trip;if(!await H.bs().depart(b.s)&&trip===t){trip.st=0}return}go(q,'bus')}
+ // driving oneself: at once to where one is going, or to a place from the list
+ async function leap(q){c.nav0();if(await c.drive.leap(q.x,q.z))c.say(`<b>${q.n||''}</b>`,null,2600)}
+ const quick=()=>{const d=window.__g?.dest;if(d&&Math.hypot(d.x-au.p.x,d.z-au.p.z)>60)leap(d);else whereTo({leap:1})};
+ const qb=el('button',{id:'wlp',type:'button',hidden:true,onclick:quick});qb.innerHTML=icon('fast');document.body.append(qb);
+ async function ride(q,on){if(on.leap){leap(q);return}if(on.auto){const m=D(me(),q)*1.25,fare=FARE(m);if(!pay(fare))return;if(on.t?.P){on.t.P=null;on.t.g.visible=false}go(q,'auto');return}if(S.cash<BUS){pay(BUS);return}c.nav0();if(on.at){let b=null;for(const r of[0,14,28,42,60])for(let i=0;i<(r?8:1)&&!(b&&b.d<r-14);i++){const s=halt({x:on.at[0]+Math.sin(i*.785)*r,z:on.at[1]+Math.cos(i*.785)*r}),d=Math.hypot(s.wx-on.at[0],s.wz-on.at[1])+(s.dn<70?60:0);if(!b||d<b.d)b={s,d}}trip={q,mode:'bus',st:1,t:0,A:b.s,B:halt(q)};bar_();const t=trip;if(!await H.bs().depart(b.s)&&trip===t){trip.st=0}return}go(q,'bus')}
  // no question about where: the nearest free table, and the game opens when you get there
  function nearest(){const p=me(),L=Tb().L.filter(t=>!H.taken(t)).sort((a,b)=>D(p,a)-D(p,b)),t=L[0];if(!t)return false;const at=()=>{const f=Tb().near(pl.p,9);if(f&&!H.taken(f))H.play(f);else if(!nearest())places()};way({...target(t.k),x:t.x+Math.sin(t.yaw)*1.9,z:t.z+Math.cos(t.yaw)*1.9,then:at});return true}
  // a ride for its own sake: to a place with a table that is far enough
@@ -89,7 +93,7 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
  const awayFrom=k=>{const t=Tb().L.find(t=>t.k===k);return Math.round(Math.hypot(t.x-me().x,t.z-me().z)*1.2)},spots_=()=>[...new Set(Tb().L.map(t=>t.k))].map(k=>({...at_(k),d:awayFrom(k)}));
  // where to, by bus or auto: the whole country, near places first, with the true way and the fare
  function whereTo(on){const x=X(),en=!ml(),p=me(),seen=new Set(),L=[...['kadal','bus','paris','station','stadium','palli','manj','tgate'].filter(k=>PLACE[k]).map(k=>({...target(k),k})),...SPOTS.map(([k,m,e,a,b])=>({x:a,z:b,n:en?e:m,k:PLACE[k]?k:null,far:1}))].filter(q=>!seen.has(q.n)&&seen.add(q.n)&&D(p,q)>90).map(q=>({q,d:true_(q)})).sort((a,b)=>a.d-b.d);
-  H.lay('box wp wto',el('div',{className:'t5p'},X_(),el('h2',{textContent:en?'Where to?':'എങ്ങോട്ടാ?'}),el('div',{className:'wtl'},...L.map(({q,d})=>el('button',{type:'button',onclick(){H.lift();ride(q,on)}},el('b',{textContent:q.n}),el('small',{textContent:x.m(Math.round(d/100)*100)}),el('em',{textContent:'₹'+(on.auto?FARE(D(p,q)*1.25):BUS)}))))))}
+  H.lay('box wp wto',el('div',{className:'t5p'},X_(),el('h2',{textContent:en?'Where to?':'എങ്ങോട്ടാ?'}),el('div',{className:'wtl'},...L.map(({q,d})=>el('button',{type:'button',onclick(){H.lift();ride(q,on)}},el('b',{textContent:q.n}),el('small',{textContent:x.m(Math.round(d/100)*100)}),on.leap?'':el('em',{textContent:'₹'+(on.auto?FARE(D(p,q)*1.25):BUS)}))))))}
  function places(on){if(on){whereTo(on);return}const x=X(),h3=el('h3',{}),gr=el('div',{className:'wgr'});
   const pick=q=>{H.lift();if(on){ride(target(q.k),on);return}if(!q.f){fullAsk(q.k);return}stopWait();if(q.d<26){const t=q.A.find(t=>!H.taken(t));trip=null;c.goTo(t.x+Math.sin(t.yaw)*1.7,t.z+Math.cos(t.yaw)*1.7,name(q.k));return}way(target(q.k))};
   let key='';const draw=()=>{const L=spots_().filter(q=>!on||q.d>130).sort((a,b)=>(b.f>0)-(a.f>0)||a.d-b.d),k=JSON.stringify(L.map(q=>[q.k,q.f,Math.round(q.w/6e4),Math.round(q.d/20)]));if(k===key)return;key=k;h3.textContent=x.some(L.filter(q=>q.f).length);const y=gr.scrollTop;
@@ -120,4 +124,4 @@ export function Town(c,T,H){const{G,pl,au,V,hgt,ground,$}=c,S=H.S,X=()=>TX[c.lan
   speed:()=>S.hp<1?.55:1,tired:()=>S.hp<6||eat.on,
   find(){if(eat.on)return null;if(!G.auto){const q=stallNear();if(q)return{l:X().eatB,f:()=>menu()};if(!G.bus&&!G.ride&&!trip){const b=byBus();if(b)return{l:X().busOn,f:()=>places(b)};const a=byAuto();if(a)return{l:X().autoOn,f:()=>places(a)}}}return null},
   rent(){return pay(RENT)},landed,
-  tick(dt){health(dt);stallTick(dt);tripTick(dt);waitTick(dt)},late(dt){eat.tick(dt)}}}
+  tick(dt){{const h=!(G.auto&&!G.ride&&G.mode==='play')||H.sat()||!document.getElementById('t5v')?.hidden;if(qb.hidden!==h){qb.hidden=h;qb.ariaLabel=qb.title=X().hurry}}health(dt);stallTick(dt);tripTick(dt);waitTick(dt)},late(dt){eat.tick(dt)}}}
