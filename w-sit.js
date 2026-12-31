@@ -17,4 +17,4 @@ export function Sit(c,H){const X=()=>TX[c.lang()==='en'?'en':'ml'],out=new Map()
  // who has not answered; and a word when somebody sits down on the same bench
  function tick(dt){if((t-=dt)>0)return;t=.7;for(const[id,q]of out)if(Date.now()-q.at>32000){out.delete(id);say(X().late(c.esc(nm(id))))}const o=B()?.on;if(!o){beside.clear();return}
   for(const[id,p]of c.net.others){const by=p.bn&&Math.hypot(p.p.x-o.q.x,p.p.z-o.q.z)<.95;if(by&&!beside.has(id)){beside.add(id);if(o.t>1.2){say(X().here(c.esc(nm(id))));c.pluck?.(880,0,.05,.4)}}else if(!by)beside.delete(id)}}
- return{where,who,on,tick,label:()=>X().b,long:()=>X().long}}
+ return{ask,where,who,on,tick,label:()=>X().b,long:()=>X().long}}

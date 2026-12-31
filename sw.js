@@ -1,7 +1,7 @@
 // Thalasseri Vaa: what the phone has fetched once it keeps, so that the next visit starts at once.
 // The page itself always comes from the net. When its build number is a new one, every file is asked for anew (an unchanged one costs next to nothing);
 // with the same number the kept files are used, and looked over in the background once in an hour.
-const C='tlv2',root=new URL('./',self.location).pathname,HEAVY=/\.(json|bin|webp|jpg|png|woff2)$|^lib\//,SKIP=/^(brand\/share|share\.jpg|app\.webmanifest|world\/)/;let mode=Promise.resolve('net');
+const C='tlv2',root=new URL('./',self.location).pathname,HEAVY=/\.(json|bin|webp|jpg|png|woff2)$|^lib\//,SKIP=/^(go\/|brand\/go-|brand\/share|share\.jpg|app\.webmanifest|world\/)/;let mode=Promise.resolve('net');
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})()));
 const meta=async(k,v)=>{const c=await caches.open(C),u=root+'__'+k;if(v===undefined)return(await(await c.match(u))?.text())||'';await c.put(u,new Response(v))};

@@ -1,5 +1,11 @@
 // One set of line pictures for every round button.
-const P={play:'<rect x="4" y="4" width="16" height="16" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8.700" cy="8.700" r="1.450"/><circle cx="15.300" cy="8.700" r="1.450"/><circle cx="12" cy="12" r="1.450"/><circle cx="8.700" cy="15.300" r="1.450"/><circle cx="15.300" cy="15.300" r="1.450"/></g>',
+const P={cup:'<path d="M8 4h8v5.500a4 4 0 0 1-8 0z"/><path d="M8 5.500H4.500V7A3.500 3.500 0 0 0 8 10.500M16 5.500h3.500V7a3.500 3.500 0 0 1-3.500 3.500M12 13.500V17M8.500 20h7M9.500 20c0-1.800 1-3 2.500-3s2.500 1.200 2.500 3"/>',
+ more:'<g fill="currentColor" stroke="none"><circle cx="5.500" cy="12" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="18.500" cy="12" r="1.900"/></g>',
+ eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
+ fast:'<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/>',
+ call:'<circle cx="9" cy="8.500" r="3.300"/><path d="M3 19.500c0-3.600 2.600-5.800 6-5.800s6 2.200 6 5.800M18.500 8v7M15 11.500h7"/>',
+ insta:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.700" cy="7.300" r="1" fill="currentColor" stroke="none"/>',
+ play:'<rect x="4" y="4" width="16" height="16" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8.700" cy="8.700" r="1.450"/><circle cx="15.300" cy="8.700" r="1.450"/><circle cx="12" cy="12" r="1.450"/><circle cx="8.700" cy="15.300" r="1.450"/><circle cx="15.300" cy="15.300" r="1.450"/></g>',
  fish:'<path d="M3 12c2.800-4.300 6.200-6 9.600-6 3 0 5.300 1.900 6.400 4l2.500-2.600v9.200L19 14c-1.100 2.100-3.400 4-6.400 4C9.200 18 5.800 16.300 3 12z"/><path d="M12.800 8.700c1.300 2 1.300 4.600 0 6.600"/><circle cx="7.900" cy="11.300" r="1" fill="currentColor" stroke="none"/>',
  food:'<path d="M5.500 9h11.500l-1.100 9.300a2.200 2.200 0 0 1-2.200 1.900H8.800a2.200 2.200 0 0 1-2.200-1.900z"/><path d="M16.700 11h1.500a2.600 2.600 0 0 1 0 5.200H16.200M6 13.200h10.500"/><path d="M9 6c-.9-1 .9-1.700 0-2.900M13 6c-.9-1 .9-1.700 0-2.900"/>',
  friends:'<circle cx="9" cy="8.300" r="3.500"/><path d="M2.800 19.500c.5-3.700 3-5.700 6.200-5.700s5.700 2 6.200 5.700"/><path d="M15.700 5.100a3.500 3.500 0 0 1 0 6.400M17.600 14.300c2 .8 3.300 2.600 3.600 5.200"/>',
