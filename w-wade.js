@@ -1,5 +1,5 @@
 // Feet in the water: rings on the surface, a splash with each step, and one goes more slowly.
-import{wade}from'./w-land.js?v=1798708996';
+import{wade}from'./w-land.js?v=1798711185';
 export function Wade(c){const{THREE,scene,G,pl,hgt,ground}=c;let R=null,i=0,t=0,said=false,k=0;const wet=()=>G.mode==='play'&&!G.auto&&!G.bus&&!G.ride&&wade(pl.p.x,pl.p.z)&&pl.p.y<.02;
  function make(){const e=document.createElement('canvas');e.width=e.height=128;const g=e.getContext('2d');for(const[r,w,a]of[[56,5,.95],[42,3,.5]]){g.strokeStyle=`rgba(255,255,255,${a})`;g.lineWidth=w;g.beginPath();g.arc(64,64,r,0,7);g.stroke()}const m=new THREE.CanvasTexture(e);R=Array.from({length:9},()=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:m,transparent:true,opacity:0,depthWrite:false,color:0xe8f6f4}));o.userData.dyn=true;o.renderOrder=3;o.visible=false;o.t=9;scene.add(o);return o})}
  return{get on(){return wet()},speed:()=>1-.42*k,

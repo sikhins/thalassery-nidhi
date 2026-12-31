@@ -1,6 +1,6 @@
 // Fish for cash: cast the net from the end of the pier, carry the basket, sell it at the counter by the sea road.
-import{SPOT}from'./fish.js?v=1798708996';
-import{Hook}from'./w-hook.js?v=1798708996';
+import{SPOT}from'./fish.js?v=1798711185';
+import{Hook}from'./w-hook.js?v=1798711185';
 const BEACH=[13.6,-952,[46,-926,-1.57]],RIVER=[465.6,344,[507.6,358.2,-1.57]];
 const MAX=10,X0=SPOT[0],ROW=k=>-98+k*3.1;
 const AV='fo2134',Z0=SPOT[1];
