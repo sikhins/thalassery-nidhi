@@ -1,30 +1,31 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798682160';
-import{Tut}from'./w-tut.js?v=1798682160';
-import{Fish}from'./w-fish.js?v=1798682160';
-import{Town}from'./w-town.js?v=1798682160';
-import{Dash}from'./w-dash.js?v=1798682160';
-import{Street}from'./w-street.js?v=1798682160';
-import{Rail}from'./w-rail.js?v=1798682160';
-import{Taxi}from'./w-taxi.js?v=1798682160';
-import{Ride}from'./w-ride.js?v=1798682160';
-import{Board}from'./w-board.js?v=1798682160';
-import{Cricket,Both}from'./w-cricket.js?v=1798682160';
-import{Intro}from'./w-intro.js?v=1798682160';
-import{Run}from'./w-run.js?v=1798682160';
-import{Bench}from'./w-bench.js?v=1798682160';
-import{Along}from'./w-along.js?v=1798682160';import{Sit}from'./w-sit.js?v=1798682160';
-import{Reel}from'./w-reel.js?v=1798682160';
-import{Chat}from'./w-chat.js?v=1798682160';
-import{icon}from'./icons.js?v=1798682160';
-import{Names}from'./w-names.js?v=1798682160';
-import{Goals}from'./w-goals.js?v=1798682160';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798682160';
-import{Matches}from'./w-match.js?v=1798682160';
-import{GAMES}from'./w-rules.js?v=1798682160';
-import{Invite}from'./w-invite.js?v=1798682160';
-import{Buses}from'./t50-bus.js?v=1798682160';
+import{Voice}from'./w-voice.js?v=1798682811';
+import{Tut}from'./w-tut.js?v=1798682811';
+import{Fish}from'./w-fish.js?v=1798682811';
+import{Town}from'./w-town.js?v=1798682811';
+import{Dash}from'./w-dash.js?v=1798682811';
+import{Street}from'./w-street.js?v=1798682811';
+import{Rail}from'./w-rail.js?v=1798682811';
+import{Taxi}from'./w-taxi.js?v=1798682811';
+import{Ride}from'./w-ride.js?v=1798682811';
+import{Board}from'./w-board.js?v=1798682811';
+import{Cricket,Both}from'./w-cricket.js?v=1798682811';
+import{Intro}from'./w-intro.js?v=1798682811';
+import{Run}from'./w-run.js?v=1798682811';
+import{Bench}from'./w-bench.js?v=1798682811';
+import{Along}from'./w-along.js?v=1798682811';import{Sit}from'./w-sit.js?v=1798682811';
+import{Reel}from'./w-reel.js?v=1798682811';
+import{Chat}from'./w-chat.js?v=1798682811';
+import{icon}from'./icons.js?v=1798682811';
+import{Names}from'./w-names.js?v=1798682811';
+import{Goals}from'./w-goals.js?v=1798682811';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798682811';
+import{Matches}from'./w-match.js?v=1798682811';
+import{GAMES}from'./w-rules.js?v=1798682811';
+import{Invite}from'./w-invite.js?v=1798682811';
+import{Fresh}from'./w-fresh.js?v=1798682811';
+import{Buses}from'./t50-bus.js?v=1798682811';
 const LINK='https://thalasserivaa.in/';
 const stat=(...a)=>window.tlyStat?.(...a);
 const TX={ml:{title:'',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'Start Game',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
@@ -249,6 +250,7 @@ setInterval(()=>{if(document.hidden)return;const o=!!net.room&&!!window.tlySend,
   const u=demo.c%9,k=u<2.4?Math.sin(u/2.4*Math.PI):0;h.g.visible=true;Tb.sit(h,t,0,dt,k*.85,demo.b.pt(0,0,V(0,0,0)))}
  function demoEnd(){demo.b.gone();demo=null}
  const demoShots=()=>{const t=Tb.L[TT],s=Tb.seat(t,0),f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[f[1],-f[0]],P=(a,b,h)=>V(t.x+f[0]*a+r[0]*b,t.y+h,t.z+f[1]*a+r[1]*b),up=innerWidth<innerHeight,q=TV;const A=up?[P(-1.0,q*3.5,1.75),P(-.4,q*3.7,1.55),P(0,0,.30),P(0,0,.30),50]:[P(-1.25,q*2.75,1.50),P(-.55,q*2.95,1.36),P(-.86,0,.86),P(-.80,0,.86),40];return[[A[0],A[1],A[2],A[3],A[4],26,.0009],[A[1],A[0],A[3],A[2],A[4],26,.0009]]};let TV=-1,TT=0;const tv=T_=>{[TT,TV]=T_;if(demo)demoEnd();c.cine.list=null};addEventListener('resize',()=>{if(G.mode==='title'&&demo&&document.getElementById('av').hidden)c.cine.list=null});
+ Fresh({G,lang:()=>c.lang(),busy:()=>document.getElementById('av')?.hidden===false||document.activeElement?.tagName==='INPUT'||!!window.tlyMe&&!!lobby});
  let sT=0,link_=new URLSearchParams(location.search);
  const used=()=>{try{sessionStorage.removeItem('tly-inv')}catch{}return new URLSearchParams()};function hail(){const id=link_.get('t'),g=GAMES[link_.get('g')]?link_.get('g'):'ludo';if(!id||Mt.on||lobby||asked||busy)return;if(id===window.tlyMe){link_=used();c.say(X().own,null,7000);return}if(!online())return;const w=link_.get('w');link_=used();if(!T.closed())lift();if(w){net.pin.add(id);along_.byLink(id)}else join(id,g,true)}
  // a friend came through my link while I do something that is no trip and no table: he is told where I am
