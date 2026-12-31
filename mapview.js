@@ -51,4 +51,4 @@ export function Full(o){const{box}=o,lay=document.createElement('div'),im=new Im
  // at first the whole country with its towns, on a wide low screen the half of it round the player
  measure();size();{const[x,z]=o.me(),n=Math.max(.2,Math.min(W/1700,Math.max(H/2700,Math.min(.36,H/1080)))),v=H/2/n,g=104/n;see(528,H/n>2300?o.z0+o.h/2:clamp(480,z-v+g,z+v-g),n)}
  document.fonts?.ready.then(()=>{if(box.isConnected){size();names()}});const iv=setInterval(()=>box.isConnected?who():clearInterval(iv),300);
- return{zoom:k=>{const[x,z]=at();fly(x,z,s*k)},me:()=>{const[x,z]=o.me();fly(x,z,Math.max(s,1.1))},fly,get s(){return s}}}
+ return{zoom:k=>{const[x,z]=at();fly(x,z,s*k)},me:()=>{const[x,z]=o.me();fly(x,z,Math.max(s,1.1))},fly,see,get s(){return s}}}

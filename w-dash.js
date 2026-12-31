@@ -1,5 +1,5 @@
 // The dashboard of the auto: arrows for the left thumb, brake and throttle for the right, a speedometer, horn, light and camera.
-import{icon}from'./icons.js?v=1798699492';
+import{icon}from'./icons.js?v=1798703213';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e},SV=(d,vb='0 0 24 24')=>`<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
 const TX={ml:{l:'ഇടത്തേക്ക്',r:'വലത്തേക്ക്',b:'Brake',g:'പോകാം',h:'Horn',li:'Light',c:'Camera',o:'ഇറങ്ങാം',u:'km/h'},en:{l:'Left',r:'Right',b:'Brake',g:'Go',h:'Horn',li:'Light',c:'Camera',o:'Get out',u:'km/h'}};
 export function Dash(c,H){const{G,au,$}=c,st=H.st,x=()=>TX[c.lang()==='en'?'en':'ml'],MAX=60,A0=-128,A1=128,P=(a,r)=>[60+Math.sin(a*Math.PI/180)*r,60-Math.cos(a*Math.PI/180)*r].map(v=>v.toFixed(2)).join(' ');
