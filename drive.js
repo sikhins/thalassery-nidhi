@@ -1,5 +1,5 @@
 // Roads as a network: the way ahead, traffic, rides you sit through, and the feel of the auto.
-import{Crew}from'./crew.js?v=1798678071';
+import{Crew}from'./crew.js?v=1798678685';
 export function Drive(c){
  const crew=Crew(c);
  const{G,au,pl,V,THREE,scene,$,hgt,W,LOW,uT}=c,clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp,N=[],E=[];
@@ -71,6 +71,14 @@ export function Drive(c){
   const L=N.map((n,i)=>[Math.hypot(n.x-x,n.z-z),i]).filter(q=>q[0]>7&&q[0]<260&&E[q[1]].length===2).sort((a,b)=>a[0]-b[0]).slice(0,40);for(const free of[true,false])for(const[,i]of L){const S=stopAt(N[i].x,N[i].z),k=free?4.35:2,px=N[i].x+Math.cos(S.y)*k,pz=N[i].z-Math.sin(S.y)*k;if(free&&c.clearSpot?.(px,pz)===false)continue;au.p.set(px,hgt(px,pz),pz);au.yaw=S.y;au.v=0;return true}return false}
  // at the end of its trip a vehicle you can see drives on to somewhere else instead of vanishing
  function onward(t){const e=t.P[t.P.length-1],h=Math.atan2(e.dx,e.dz),B=near_(e.x,e.z,70,520);for(let i=0;i<9&&B.length;i++){const b=B[Math.random()*B.length|0];if(Math.hypot(N[b].x-e.x,N[b].z-e.z)<70)continue;const Q=path(e.x,e.z,N[b].x,N[b].z);if(!Q||Q.length<4)continue;const y=at(Q,9,0,{}).y;if(Math.cos(y-h)<.2)continue;const L=[],s0=t.s-14;let s=0;for(const n of t.P)if(n.s>=s0)L.push([n.x,n.z]);for(const n of Q)if(Math.hypot(n.x-e.x,n.z-e.z)>2)L.push([n.x,n.z]);const o=L.map((n,i)=>{const a=L[Math.max(0,i-1)],c=L[Math.min(L.length-1,i+1)],dx=c[0]-a[0],dz=c[1]-a[1],l=Math.hypot(dx,dz)||1;if(i)s+=Math.hypot(n[0]-L[i-1][0],n[1]-L[i-1][1]);return{x:n[0],z:n[1],dx:dx/l,dz:dz/l,s}});let best=0;for(const n of t.P)if(n.s>=s0){best=n.s;break}t.P=o;t.s-=best;if(t.pool){t.ks-=best;if(t.hs!=null)t.hs-=best}t.no=0;return}t.no=1}
+ // the bus goes the real way to stop S, from where it is now. 'turn' when it would have to turn round on the road first; about: it is set down facing the other way
+ const steps=L=>{let s=0;return L.map((n,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;if(i)s+=Math.hypot(n[0]-L[i-1][0],n[1]-L[i-1][1]);return{x:n[0],z:n[1],dx:dx/l,dz:dz/l,s}})};
+ function roll(t,S,about=false){const f=at(t.P,t.s+16,0,{}),Q=path(f.x,f.z,S.cx,S.cz);if(!Q||Q.length<3)return false;const q9=at(Q,Math.min(9,Q[Q.length-1].s),0,{}),back=Math.cos(q9.y-f.y)<.15;if(back&&!about)return'turn';
+  const L=[],keep=(x,z)=>{const n=L[L.length-1];if(!n||Math.hypot(n[0]-x,n[1]-z)>1.6)L.push([x,z])};let s1=0;if(!back){const s0=t.s-14;let k0=null;for(const n of t.P)if(n.s>=s0&&n.s<=t.s+13){k0??=n.s;keep(n.x,n.z)}s1=t.s-(k0??t.s)}
+  let on=back;for(const n of Q){if(!on){const e=L[L.length-1];if(e&&(n.x-e[0])*Math.sin(f.y)+(n.z-e[1])*Math.cos(f.y)<1)continue;on=true}keep(n.x,n.z)}
+  // some road beyond the stop, straight on
+  const e=Q[Q.length-1],i=nearest(e.x,e.z)[0];for(const j of run(i,Math.atan2(e.dx,e.dz),70).N)keep(N[j].x,N[j].z);const P=steps(L);if(P.length<4)return false;let k=0,d=1e9;for(const p of P){const q=(p.x-S.cx)**2+(p.z-S.cz)**2;if(q<=d){d=q;k=p.s}}
+  Object.assign(t,{P,s:back?Math.min(6,k):s1,stop:S,ks:k-3.2,hs:null,halt:false,passed:false,given:false,gone:false,keep:true,legs:0,no:1,brk:0});if(back){const q=at(P,t.s,LANE,o1);t.x=q.x;t.z=q.z;t.y=q.y;t.v=3;t.g.position.set(q.x,hgt(q.x,q.z)+.02,q.z);t.g.rotation.set(0,q.y,0);for(const o of T)if(o!==t&&o.P&&Math.hypot(o.x-t.x,o.z-t.z)<16){o.P=null;o.g.visible=false}}return P[P.length-1].s}
  const o2={};let sT=0;
  // who is on the road: you, the friends you can see, and your auto (three points along it). [x, z, reach, how it moves x, z, on foot]
  const HW=k=>k[0]==='b'?1.3:k==='auto'?.72:.95,seen=new Map();let U=[];
@@ -110,7 +118,7 @@ export function Drive(c){
  function unstick(r=16){for(const t of T)if(t.P&&Math.hypot(t.x-au.p.x,t.z-au.p.z)<r){t.P=null;t.g.visible=false}}
  function settle(){unstick(30);const i=nearest(au.p.x,au.p.z)[0],n=N[i],m=N[E[i][0]?.[0]??i],y=Math.atan2(m.x-n.x,m.z-n.z),k=Math.cos(y-au.yaw)<0?-1:1,a=y+(k<0?Math.PI:0);au.p.set(n.x+Math.cos(a)*LANE,hgt(n.x,n.z),n.z-Math.sin(a)*LANE);au.yaw=a;au.v=0;pl.p.copy(au.p)}
  const kmh=$('km');let load=null;const models=()=>load??=c.models().then(make).catch(()=>{load=null});
- return{crew,around:near_,lane,point,room,oncoming,safe:v=>safe(route,sNow,v),has:k=>!!c.hasModel(k),shift(d,t=2.5){shW=d;shT=t},at,settle,unstick,X:XC,models,replan(){goalK='';route=null},get route(){return route},get left(){return route?route[route.length-1].s-sNow:0},path,nearest,roadAt,ride,rideTick,skip,horn,block,hits,touching,stopAt,bus,move,hail,extend:onward,door,bring,T,N,get ahead(){return ahead},get driver(){return drv},
+ return{crew,around:near_,lane,point,room,oncoming,safe:v=>safe(route,sNow,v),has:k=>!!c.hasModel(k),shift(d,t=2.5){shW=d;shT=t},at,settle,unstick,X:XC,models,replan(){goalK='';route=null},get route(){return route},get left(){return route?route[route.length-1].s-sNow:0},path,nearest,roadAt,ride,rideTick,skip,horn,block,hits,touching,stopAt,bus,move,roll,hail,extend:onward,door,bring,T,N,get ahead(){return ahead},get driver(){return drv},
   seatP:()=>V(au.p.x-Math.sin(au.yaw)*.62,au.p.y+.02,au.p.z-Math.cos(au.yaw)*.62),
   tick(dt,th){if(waitX>4.5&&!G.hold&&(G.nav||G.ride)){const n=jam||T.filter(t=>t.P&&Math.hypot(t.x-au.p.x,t.z-au.p.z)<(t.k[0]==='b'?8.5:6)).sort((a,b)=>Math.hypot(a.x-au.p.x,a.z-au.p.z)-Math.hypot(b.x-au.p.x,b.z-au.p.z))[0];if(n){n.P=null;n.g.visible=false;jam=null}waitX=2.5}if(shT>0&&(shT-=dt)<=0)shW=0;shK+=clamp(shW-shK,-2.4*dt,2.4*dt);if(!G.ride)waitX=G.auto&&Math.abs(au.v)<.5?waitX+dt:0;$('jump').style.visibility=G.auto?'hidden':'';way(dt);traffic(dt);air(G.auto&&G.mode==='play'?Math.abs(au.v):0,au.kind);engine(G.auto&&G.mode==='play'&&au.kind!=='cycle',au.v,th,au.kind==='scooter'?1.32:au.kind==='bike'?.86:1);kmh.hidden=!G.auto;$('hn').hidden=!G.auto||!!G.ride;$('vw').hidden=!G.auto||au.kind==='car';if(G.auto){const s=Math.round(Math.abs(au.v)*3.6)+' km/h';if(kmh.textContent!==s)kmh.textContent=s}if(!load&&G.mode==='play')models()}}
 }

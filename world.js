@@ -1,30 +1,30 @@
 // THALASSERY WORLD: sit down anywhere in the town and play. The same town and engine as Thalassery 50, another game.
 // Part 1: tables at four places, XOX and Mini Ludo, against people of the town or friends, and the money you win.
-import{Voice}from'./w-voice.js?v=1798678071';
-import{Tut}from'./w-tut.js?v=1798678071';
-import{Fish}from'./w-fish.js?v=1798678071';
-import{Town}from'./w-town.js?v=1798678071';
-import{Dash}from'./w-dash.js?v=1798678071';
-import{Street}from'./w-street.js?v=1798678071';
-import{Rail}from'./w-rail.js?v=1798678071';
-import{Taxi}from'./w-taxi.js?v=1798678071';
-import{Ride}from'./w-ride.js?v=1798678071';
-import{Board}from'./w-board.js?v=1798678071';
-import{Cricket,Both}from'./w-cricket.js?v=1798678071';
-import{Intro}from'./w-intro.js?v=1798678071';
-import{Run}from'./w-run.js?v=1798678071';
-import{Bench}from'./w-bench.js?v=1798678071';
-import{Sit}from'./w-sit.js?v=1798678071';
-import{Reel}from'./w-reel.js?v=1798678071';
-import{Chat}from'./w-chat.js?v=1798678071';
-import{icon}from'./icons.js?v=1798678071';
-import{Names}from'./w-names.js?v=1798678071';
-import{Goals}from'./w-goals.js?v=1798678071';
-import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798678071';
-import{Matches}from'./w-match.js?v=1798678071';
-import{GAMES}from'./w-rules.js?v=1798678071';
-import{Invite}from'./w-invite.js?v=1798678071';
-import{Buses}from'./t50-bus.js?v=1798678071';
+import{Voice}from'./w-voice.js?v=1798678685';
+import{Tut}from'./w-tut.js?v=1798678685';
+import{Fish}from'./w-fish.js?v=1798678685';
+import{Town}from'./w-town.js?v=1798678685';
+import{Dash}from'./w-dash.js?v=1798678685';
+import{Street}from'./w-street.js?v=1798678685';
+import{Rail}from'./w-rail.js?v=1798678685';
+import{Taxi}from'./w-taxi.js?v=1798678685';
+import{Ride}from'./w-ride.js?v=1798678685';
+import{Board}from'./w-board.js?v=1798678685';
+import{Cricket,Both}from'./w-cricket.js?v=1798678685';
+import{Intro}from'./w-intro.js?v=1798678685';
+import{Run}from'./w-run.js?v=1798678685';
+import{Bench}from'./w-bench.js?v=1798678685';
+import{Sit}from'./w-sit.js?v=1798678685';
+import{Reel}from'./w-reel.js?v=1798678685';
+import{Chat}from'./w-chat.js?v=1798678685';
+import{icon}from'./icons.js?v=1798678685';
+import{Names}from'./w-names.js?v=1798678685';
+import{Goals}from'./w-goals.js?v=1798678685';
+import{Tables,PLACE,LOCALS}from'./w-table.js?v=1798678685';
+import{Matches}from'./w-match.js?v=1798678685';
+import{GAMES}from'./w-rules.js?v=1798678685';
+import{Invite}from'./w-invite.js?v=1798678685';
+import{Buses}from'./t50-bus.js?v=1798678685';
 const LINK='https://thalasserivaa.in/';
 const stat=(...a)=>window.tlyStat?.(...a);
 const TX={ml:{title:'',tag:'ഒരു നാട്. ഒരുപാട് ജീവിതങ്ങൾ.',play:'Start Game',steps:['സ്ഥലം തിരഞ്ഞെടുക്കൂ','ഇരുന്ന് കളിക്കൂ','പൈസ നേടൂ'],keys:t=>t?'':'WASD: നടക്കാം. Mouse: ചുറ്റും നോക്കാം. E: ഇരിക്കാം. P: കളിക്കാം.',
@@ -46,7 +46,9 @@ const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.ap
 // a home town as people write it: short, no strange signs
 export const town=s=>[...String(s??'').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\u200c\u200d .'-]/gu,'').replace(/\s+/g,' ').trimStart()].slice(0,18).join('');
 const num=(v,m=1e7)=>Number.isFinite(v)?Math.max(0,Math.min(m,Math.round(v))):0;
-export function load(s){const o={v:1,cash:100,hp:70,tu:0,w:{},dy:null,run:0,hi:0,lv:0,g:'ludo'};if(!s||typeof s!=='object'||s.v!==1)return o;o.cash=num(s.cash);if([2,3,4].includes(s.np))o.np=s.np;if(s.en!=null)o.en=num(s.en);if(s.ew)o.ew=num(s.ew);if(s.go)o.go=num(s.go,1e4);if(s.gp)o.gp=num(s.gp,99);if(s.br>0)o.br=Math.min(999,+s.br||0);o.hp=Number.isFinite(s.hp)?Math.max(0,Math.min(100,s.hp)):80;o.tu=s.tu==null?9:num(s.tu,9);if(Array.isArray(s.fish))o.fish=s.fish.slice(0,40);if(s.fn)o.fn=num(s.fn,99);if(s.tg)o.tg=1;if(s.iv)o.iv=1;if(typeof s.by==='string'&&s.by.length<129)o.by=s.by;if(Array.isArray(s.iu))o.iu=s.iu.filter(q=>typeof q==='string').slice(-80);if(Array.isArray(s.ic)&&typeof s.ic[0]==='string')o.ic=[s.ic[0].slice(0,10),num(s.ic[1],99)];if(s.tx)o.tx=1;if(Array.isArray(s.p)&&s.p.length===2&&s.p.every(Number.isFinite))o.p=s.p;for(const g in GAMES)if(s.w?.[g])o.w[g]={p:num(s.w[g].p),w:num(s.w[g].w)};o.run=num(s.run,1e4);o.hi=s.hi?1:0;o.lv=num(s.lv,2);if(typeof s.nd==='string')o.nd=town(s.nd);if(GAMES[s.g])o.g=s.g;const d=s.dy;if(d&&typeof d.d==='string'){o.dy={d:d.d.slice(0,10),n:num(d.n),b:{},c:{},h:{}};for(const k in BONUS)if(d.b?.[k])o.dy.b[k]=1;for(const k in d.c||{})if(k.length<9)o.dy.c[k]=num(d.c[k]);for(const k in d.h||{})if(k.length<60)o.dy.h[k]=num(d.h[k])}return o}
+// enough to go to any place on the map, and never less than FLOOR at the first visit of a day
+export const START=500,FLOOR=300;
+export function load(s){const o={v:1,cash:START,hp:70,tu:0,w:{},dy:null,run:0,hi:0,lv:0,g:'ludo'};if(!s||typeof s!=='object'||s.v!==1)return o;o.cash=num(s.cash);if([2,3,4].includes(s.np))o.np=s.np;if(s.en!=null)o.en=num(s.en);if(s.ew)o.ew=num(s.ew);if(s.go)o.go=num(s.go,1e4);if(s.gp)o.gp=num(s.gp,99);if(s.br>0)o.br=Math.min(999,+s.br||0);o.hp=Number.isFinite(s.hp)?Math.max(0,Math.min(100,s.hp)):80;o.tu=s.tu==null?9:num(s.tu,9);if(Array.isArray(s.fish))o.fish=s.fish.slice(0,40);if(s.fn)o.fn=num(s.fn,99);if(s.tg)o.tg=1;if(s.iv)o.iv=1;if(typeof s.by==='string'&&s.by.length<129)o.by=s.by;if(Array.isArray(s.iu))o.iu=s.iu.filter(q=>typeof q==='string').slice(-80);if(Array.isArray(s.ic)&&typeof s.ic[0]==='string')o.ic=[s.ic[0].slice(0,10),num(s.ic[1],99)];if(s.tx)o.tx=1;if(typeof s.tp==='string')o.tp=s.tp.slice(0,10);if(Array.isArray(s.p)&&s.p.length===2&&s.p.every(Number.isFinite))o.p=s.p;for(const g in GAMES)if(s.w?.[g])o.w[g]={p:num(s.w[g].p),w:num(s.w[g].w)};o.run=num(s.run,1e4);o.hi=s.hi?1:0;o.lv=num(s.lv,2);if(typeof s.nd==='string')o.nd=town(s.nd);if(GAMES[s.g])o.g=s.g;const d=s.dy;if(d&&typeof d.d==='string'){o.dy={d:d.d.slice(0,10),n:num(d.n),b:{},c:{},h:{}};for(const k in BONUS)if(d.b?.[k])o.dy.b[k]=1;for(const k in d.c||{})if(k.length<9)o.dy.c[k]=num(d.c[k]);for(const k in d.h||{})if(k.length<60)o.dy.h[k]=num(d.h[k])}return o}
 // what a finished match pays. how: 'win' | 'lose' | 'draw'
 export function settle(S,day,{g,how,human,lv,who}){const P=PAY[g],d=S.dy,L=[];const w=S.w[g]??={p:0,w:0};w.p++;d.n++;let r=how==='win'?human?P.h:P.c[lv]:how==='draw'?P.d:P.l,cap=false;const k=human?null:g;if(how==='win'){w.w++;S.run++;if(human){d.h[who]=(d.h[who]||0)+1;if(d.h[who]>6)r=P.c[1],cap=true}else{d.c[k]=(d.c[k]||0)+1;if(d.c[k]>CAP[g]){r=P.l;cap=true}}}else if(how==='lose')S.run=0;
  L.push([how,r]);if(cap)L.push(['cap',0]);if(how==='win'&&!d.b.first){d.b.first=1;L.push(['first',BONUS.first])}if(d.n>=5&&!d.b.five){d.b.five=1;L.push(['five',BONUS.five])}if(S.run>=3&&!d.b.streak){d.b.streak=1;L.push(['streak',BONUS.streak])}const sum=L.reduce((a,q)=>a+q[1],0);S.cash+=sum;return{L,sum}}
@@ -240,7 +242,7 @@ setInterval(()=>{if(document.hidden)return;const o=!!net.room&&!!window.tlySend,
  const T_={t50:true,world:true,S,L:{cash:1e9,n:{}},pay:()=>true,gain(){},chips,avSaved(){chips()},heard,send,chat,names(){chips()},need1:true,bell(n,t){bs?.ring(n,t)},get bs(){return bs},busTick:dt=>bs?.tickIn(dt),boatTick(){},busCam:(C,dt)=>bs?.cam(C,dt),gate(){},speed:()=>1.12*(town_?.speed()??1),tired:()=>!!town_?.tired(),tour:()=>({X:()=>({inv:X().fr}),share:()=>share()}),stops:()=>[],
   pzBegin(o){c={...c,...o};c.fresh=o.fresh;T_.street=street=Street(c);T_.ride=ride_=Ride(c,{street:()=>street,rode:()=>goals_?.hit('ride'),pay:n=>town_.pay(n)});{const ex=c.exit;c.exit=()=>{ex();ride_.off()}}const B={S:{get got(){return town_?.trip()?.mode==='bus'?9:0},pl:null,cash:0},closed:()=>veil.hidden,free:()=>false,lay(){},lift(){},chips(){},guide:{speak(){}},land:{},dark,zone:(x,z)=>c.zoneReady(x,z),pay:n=>town_.pay(n),fast:true,wants:()=>town_.trip()?.mode==='bus'&&town_.trip().st===1,destName:()=>town_.trip()?.q.n||'',dest:()=>town_.trip()?.B||bs.stops[Math.random()*bs.stops.length|0]};if(window.__g)__g.c=c;rail_=T_.rail=Rail(c,{});taxi_=T_.taxi=Taxi(c,{S,keep,bs:()=>bs,name:nameOf,peers:()=>peers(),trip:()=>!!town_?.trip()||S.tu<9,busy:()=>!T.closed()||Mt.on||!!lobby||!!guest||S.tu<9,gain:n=>{S.cash+=n;keep();float(n)},mark:on=>{if(on){st=5;net.st=1e6+5e5+9900}else if(st===5)status(0)}});names_=T_.streets=Names(c);for(const[k,b]of landQ)boards_(k,b);bench_=T_.bench=Bench(c,{known:k=>!!PLACE[k],friends:(k,b)=>sit_.who(k,b),S,get eat(){return town_.eat},menu:()=>town_.menu(),glass:n=>town_.eat.glassOf(n),pay:n=>town_.pay(n),way:q=>town_.way(q),sip:()=>{goals_?.hit('sip');tut_?.ate()}});run_=T_.run=Run(c,{S,vo:k=>voice(k),keep,way:q=>town_.way(q),busy:()=>Mt.on||!!lobby||!!guest||!T.closed(),done:()=>goals_?.hit('run'),paid:(n,cap)=>{const d=today();d.c.run=(d.c.run||0)+1;if(d.c.run>cap)return 0;S.cash+=n;keep();return n}});sit_=T_.sit=Sit(c,{bench:()=>bench_,name:nameOf,place:k=>placeN(k),send:(id,m)=>T.send(id,m),online,sign:f=>needSign(f),lay,lift,close:()=>X_(),btn,face,peers:()=>peers(),full:p=>full(p.name,of(p.id)),share:()=>share(),free:()=>free_(),busy:()=>Mt.on&&!Mt.m.solo&&!Mt.m.end||!!opening||!!lobby||!!guest||!!asked||!ask.hidden,ask:(id,n,h,s,y,no)=>question(id,n,null,h,s,y,no)});goals_=T_.goals=Goals(c,{S,keep,gain:n=>{S.cash+=n;keep();float(n)},go:k=>goalGo(k)});reel_=T_.reel=Reel(c);chat_=T_.cbx=Chat(c,{online,peers:()=>{const A=peers();for(const p of window.tlyPeers?.()||[])if(!net.others.has(p.id))A.push({id:p.id,name:c.clean(p.n)||X().anon,...(read({st:Math.floor(p.w/1000)})||{s:0})});return A},sign:()=>needSign(()=>chat_.show()),share:()=>share(),party:()=>circle(),match:()=>Mt.on,busy:()=>Mt.on||!!lobby||!!guest||!!asked||!T.closed(),game:g=>X().g[g][0],invite:(id,g)=>invite(id,g),sitL:()=>sit_.long(),sit:id=>sit_.where(id),way:q=>town_.way(q),wave:()=>$('wv').onclick(),say:s=>send(s),send:(id,m)=>T.send(id,m)});board_=T_.board=Board(c,{seen:()=>goals_?.hit('board'),S,el,money,keep,lay,X_,me});town_=T_.twn=Town(c,T,{S,bench:()=>bench_,play:t=>play(t),keep,lift,lay,chip,Tb:()=>Tb,bs:()=>bs,taken,seated,at,begun:()=>begun,sat:()=>Mt.on||!!lobby||!!guest||!!taxi_?.on,busy:()=>Mt.on&&!Mt.m.end||!!lobby,send:(id,v)=>T.send(id,v),face:n=>face('',n),minus:n=>{const e=el('b',{textContent:'-'+money(n),className:'mn'});fl.replaceChildren(e);setTimeout(()=>e.remove(),2000)}});vo_=Voice(c);intro_=T_.intro=Intro(c,{voice:vo_});tut_=Tut(c,{S,keep,voice:vo_,town:()=>town_,tables:()=>Tb.L,idle:()=>!Mt.on&&!lobby&&!guest&&T.closed()&&!fish_.on&&!town_.eat.on,match:()=>Mt.on,eating:()=>town_.eat.on,gain:n=>{S.cash+=n;keep();float(n)},first:t=>{first=0;begins(Mt,{id:'s'+Date.now(),g:'ludo',seed:seed(),first:0,t,seats:[mine(),cpu(t,0,0)],solo:true});Mt.m.s.p[0]=[56,49];Mt.m.b.place(Mt.m.s);status(3,'ludo',t.id,2);T.redo=()=>solo('ludo',0,t,true)}});town_.after=(k,q)=>{if(k==='trip'&&q.byBus)goals_?.hit('bus');if(k==='eat')tut_.ate();else if(k==='trip'&&q.k&&!q.then)voice(Tb.L.some(t=>t.k===q.k&&!taken(t))?'here':'full')};town_.speak=k=>voice(k);fish_=Fish({...c,hud,sky:o.sky},{caught:n=>goals_?.hit('fish',n),voice,S,keep,way:q=>town_.way(q),off:()=>{town_.cancel();lift()},idle:()=>!Mt.on&&!lobby&&!guest&&T.closed(),sat:()=>Mt.on||!!lobby||!!guest,eating:()=>town_.eat.on,anglers:()=>peers().filter(p=>p.s===4),mark:on=>{if(on){st=4;net.st=1e6+4e5+9900}else if(st===4)status(0)},gain:n=>{S.cash+=n;keep();float(n);[1568,2093,2637,3136].forEach((h,i)=>c.pluck(h,[0,.09,.18,.30][i],.05,.35))}});bs=Buses({...c,hud,S:B.S},B);Tb=Tables({...c,sky:o.sky});Mt=T_.mt=Both(Matches({...c,sky:o.sky},T,Tb),Cricket({...c,sky:o.sky,vo:k=>voice(k)},T,Tb));
    const i=setInterval(()=>{if(!c.drive?.N?.length)return;clearInterval(i);try{if(!localStorage.getItem('tly-av'))c.wear('my'+[0,3,4,5][Math.floor(Math.random()*4)]+(1+Math.floor(Math.random()*3))+Math.floor(Math.random()*5)+[1,2,3,4,7,9][Math.floor(Math.random()*6)])}catch{}bs.start();Tb.build();T_.tables=Tb.L;town_.build();fish_.build();c.fresh?.()},60);chips()},
-  welcome(){const w=()=>{if(!Tb.L.length){setTimeout(w,100);return}begun=true;stat('start_game',{player:S.hi?'back':'new',device:matchMedia('(pointer:coarse)').matches?'touch':'keyboard'},1);chips();town_.chips();const inv=link_.get('t');if(inv)inv_.first(inv);(S.p&&!inv?back(S.p):go('kadal',true)).then(()=>{const d=today();let s=S.hi?'':X().hello;if(!d.b.login){d.b.login=1;if(S.hi){S.cash+=BONUS.login;s=X().login(BONUS.login);float(BONUS.login)}}S.hi=1;keep();if(s&&!inv&&S.tu>=9)c.say(s,null,5200);if(!inv){if(S.tu<9){if(!S.iv&&!S.tu&&(!navigator.webdriver||/tour/.test(location.hash))){S.iv=1;keep();G.hold=true;intro_.play(()=>{G.hold=false;tut_.start()})}else tut_.start()}}else if(S.tu<3){S.tu=3;keep()}if(inv)(async()=>{let on_=false;try{on_=localStorage.getItem('tly-in')==='true'}catch{}for(let i=0;i<(on_?80:18)&&!online();i++)await wait(100);if(!online())needSign(()=>hail(),X().signL)})()})};w()},
+  welcome(){const w=()=>{if(!Tb.L.length){setTimeout(w,100);return}begun=true;stat('start_game',{player:S.hi?'back':'new',device:matchMedia('(pointer:coarse)').matches?'touch':'keyboard'},1);chips();town_.chips();const inv=link_.get('t');if(inv)inv_.first(inv);(S.p&&!inv?back(S.p):go('kadal',true)).then(()=>{const d=today();let s=S.hi?'':X().hello;if(!d.b.login){d.b.login=1;if(S.hi){S.cash+=BONUS.login;s=X().login(BONUS.login);float(BONUS.login)}}{const n=new Date().toDateString().slice(0,10);if(S.tp!==n){S.tp=n;if(S.cash<FLOOR){float(FLOOR-S.cash);S.cash=FLOOR;s||=c.lang()==='en'?`₹${FLOOR} game cash to travel anywhere.`:`എവിടെയും പോകാൻ ₹${FLOOR} game cash.`}}}S.hi=1;keep();if(s&&!inv&&S.tu>=9)c.say(s,null,5200);if(!inv){if(S.tu<9){if(!S.iv&&!S.tu&&(!navigator.webdriver||/tour/.test(location.hash))){S.iv=1;keep();G.hold=true;intro_.play(()=>{G.hold=false;tut_.start()})}else tut_.start()}}else if(S.tu<3){S.tu=3;keep()}if(inv)(async()=>{let on_=false;try{on_=localStorage.getItem('tly-in')==='true'}catch{}for(let i=0;i<(on_?80:18)&&!online();i++)await wait(100);if(!online())needSign(()=>hail(),X().signL)})()})};w()},
   goal:()=>'',target:()=>null,hush:()=>!T.closed()||!!fish_?.on||!!Mt?.on||!!lobby||!!guest,
   find(){if(!T.closed()||busy||!Tb||Mt.on||lobby||fish_?.on)return null;if(tut_?.on&&!G.auto){const t=Tb.near(pl.p,5);if(t&&tut_.near(t)){const q=tut_.sit();if(q)return q}}{const q=taxi_?.on||G.auto?taxi_?.find():null;if(q)return q}{const q=fish_?.find();if(q)return q}if(!G.auto){const t=Tb.near(pl.p,3.2);if(t){const w=at(t).find(p=>p.s===1);return w?{l:X().join(w.name),f:()=>touch(t)}:taken(t)?town_?.waiting()===t.k?null:{l:town_.X().waitB,f:()=>touch(t)}:{l:X().sit,f:()=>touch(t)}}{const q=town_?.find();if(q)return q}{const q=bench_?.find()||run_?.find();if(q)return q}{const q=board_?.find();if(q)return q}{const q=taxi_?.find()||ride_?.find();if(q)return q}if(town_?.trip()?.mode!=='bus'&&!au.two&&Math.hypot(au.p.x-pl.p.x,au.p.z-pl.p.z)<2.5&&Math.abs(pl.p.y-au.p.y)<1.5)return{l:town_.X().ride,f(){if(!town_.rent())return;G.auto=true;pl.v=0;c.cv.yaw=au.yaw+Math.PI}}}return null},
   paint:r=>!!fish_?.paint?.(r),

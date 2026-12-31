@@ -1,5 +1,5 @@
 // Benches: on the sea walk by the pier and at eight more places. Sit down, drink a tea, call a friend to sit with you (w-sit.js).
-import{icon}from'./icons.js?v=1798678071';
+import{icon}from'./icons.js?v=1798678685';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(Boolean));return e};
 const TX={ml:{sit:'ഇവിടെ ഇരിക്കാം',up:'എഴുന്നേൽക്കാം',food:'ഭക്ഷണം, ചായ',come:'Bench-ൽ ഇരുന്ന് കടൽ നോക്കി കഴിക്കാം.',come2:'Bench-ൽ ഇരുന്ന് കഴിക്കാം.',n2:'Bench',call:'കൂട്ടുകാരെ വിളിക്കാം',nice2:'ആഹാ! ചൂടു ചായ.',cam:'Camera',n:'കടലിനരികെയുള്ള bench',full:'എല്ലാ bench-ലും ആളുണ്ട്. കുറച്ചു കഴിഞ്ഞ് നോക്കൂ.',nice:'ആഹാ! കടൽക്കാറ്റും ചൂടു ചായയും.'},en:{sit:'Sit here',up:'Stand up',food:'Food and tea',come:'Sit on a bench and eat looking at the sea.',come2:'Sit on a bench and eat.',n2:'A bench',call:'Call friends',nice2:'Hot tea!',cam:'Camera',n:'A bench by the sea',full:'Every bench is taken. Look again in a while.',nice:'Sea breeze and hot tea!'}};
 // each place has its benches: [x, z, which way it looks, height of the seat]. The first of the pier are the new wooden ones near the wall; the low stone ones by the lamps can be sat on too

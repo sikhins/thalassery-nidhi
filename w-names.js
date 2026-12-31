@@ -1,6 +1,6 @@
 // The streets of the town by their real names (as Google Maps gives them for these places) and what the boards say.
 // The game's town is drawn smaller than the real one, so a name stands where its street runs between the same landmarks.
-import{SPOTS,outside}from'./w-land.js?v=1798678071';
+import{SPOTS,outside}from'./w-land.js?v=1798678685';
 const R=(ml,en,...P)=>({ml,en,P:P.map(([x,y])=>[x,-y])});
 export const ROADS=[
  R('ഗുണ്ടർട്ട് റോഡ്','Gundert Road',[134,188],[112,130],[80,74],[48,42]),
