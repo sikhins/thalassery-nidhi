@@ -33,7 +33,7 @@ export function Full(o){const{box}=o,lay=document.createElement('div'),im=new Im
  const size=()=>{for(const q of L){q.e.style.display='';q.tw=q.b.offsetWidth;q.th=q.b.offsetHeight}};
  function names(){const B=[];for(const q of L){let on=s>=NEED[q.r]&&!(q.r===0&&s>.62);const x=X(q.x),z=Z(q.z);if(on){const w=q.tw/2+3,b=q.pin?[x-w,z-27,x+w,z+q.th+2]:[x-w,z-q.th/2,x+w,z+q.th/2];if(B.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1]))on=false;else{B.push(b);q.box=b}}q.on=on;q.e.style.display=on?'':'none';if(on)q.e.style.transform=`translate(${x.toFixed(1)}px,${z.toFixed(1)}px)`}who()}
  function who(){const[x,z,a]=o.me();me.style.transform=`translate(${X(x).toFixed(1)}px,${Z(z).toFixed(1)}px)`;me.firstChild.style.transform=`rotate(${a}rad)`;const R=o.others();while(oth.children.length>R.length)oth.lastChild.remove();R.forEach(([u,v,c],i)=>{const e=oth.children[i]||oth.appendChild(document.createElement('u'));e.style.background=c;e.style.transform=`translate(${X(u).toFixed(1)}px,${Z(v).toFixed(1)}px)`})}
- function put(){const w=o.w*s,h=o.h*s;tx=w<=W?(W-w)/2:clamp(tx,W-w,0);tz=h<=H?(H-h)/2:clamp(tz,H-h,0);lay.style.transform=`translate3d(${tx}px,${tz}px,0)`;tiles()}
+ function put(){const w=o.w*s,h=o.h*s;tx=clamp(tx,W/2-w,W/2);tz=clamp(tz,H/2-h,H/2);lay.style.transform=`translate3d(${tx}px,${tz}px,0)`;tiles()}
  function zoom(n,x=W/2,y=H/2){n=clamp(n,fitZ(),TOP);const f=n/s;tx=x-(x-tx)*f;tz=y-(y-tz)*f;s=n;im.style.transform=til.style.transform=`scale(${s})`;put();names()}
  const see=(x,z,n)=>{s=clamp(n,fitZ(),TOP);im.style.transform=til.style.transform=`scale(${s})`;tx=W/2-X(x);tz=H/2-Z(z);put();names()},at=()=>[(W/2-tx)/s+o.x0,(H/2-tz)/s+o.z0];
  // a flight of a third of a second
@@ -49,6 +49,6 @@ export function Full(o){const{box}=o,lay=document.createElement('div'),im=new Im
  function tap(x,y){const u=x-tx,v=y-tz;let b=null,d=1e9;for(const q of L)if(q.on&&(q.pin||q.r===0)){const B=q.box;if(u>B[0]-5&&u<B[2]+5&&v>B[1]-5&&v<B[3]+5){const k=Math.hypot(X(q.x)-u,Z(q.z)-v);if(k<d){d=k;b=q}}}if(b?.r===0){fly(b.x,b.z,1.05);return}o.pick(b?b.x:u/s+o.x0,b?b.z:v/s+o.z0,b)}
  const re=()=>{if(!box.isConnected){removeEventListener('resize',re);return}const[a,b]=at();measure();see(a,b,s)};addEventListener('resize',re);
  // at first the whole country with its towns, on a wide low screen the half of it round the player
- measure();size();{const[x,z]=o.me(),n=Math.max(.2,Math.min(W/1700,Math.max(H/2700,Math.min(.36,H/1080)))),v=H/2/n,g=104/n;see(528,H/n>2300?o.z0+o.h/2:clamp(480,z-v+g,z+v-g),n)}
+ measure();size();{const[x,z]=o.me(),n=Math.max(.2,Math.min(W/1400,Math.max(H/2700,Math.min(.36,H/1080)))),v=H/2/n,g=104/n;see(W/n<1500?608:528,H/n>2300?o.z0+o.h/2+60:clamp(480,z-v+g,z+v-g),n)}
  document.fonts?.ready.then(()=>{if(box.isConnected){size();names()}});const iv=setInterval(()=>box.isConnected?who():clearInterval(iv),300);
  return{zoom:k=>{const[x,z]=at();fly(x,z,s*k)},me:()=>{const[x,z]=o.me();fly(x,z,Math.max(s,1.1))},fly,see,get s(){return s}}}
