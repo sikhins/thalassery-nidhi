@@ -1,9 +1,9 @@
 // Living in the town: health that walking uses up, food for cash, and every way from one table to another on foot, by bus or by auto.
-import{outside,SPOTS}from'./w-land.js?v=1798698461';
-import{Eat}from'./t50-eat.js?v=1798698461';
-import{PLACE}from'./w-table.js?v=1798698461';
-import{SN}from'./t50-bus.js?v=1798698461';
-import{icon}from'./icons.js?v=1798698461';import{realKm}from'./w-land.js?v=1798698461';
+import{outside,SPOTS}from'./w-land.js?v=1798699492';
+import{Eat}from'./t50-eat.js?v=1798699492';
+import{PLACE}from'./w-table.js?v=1798699492';
+import{SN}from'./t50-bus.js?v=1798699492';
+import{icon}from'./icons.js?v=1798699492';import{realKm}from'./w-land.js?v=1798699492';
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k.filter(q=>q!=null&&q!==''));return e};
 export const BUS=10,RENT=20,FARE=m=>Math.max(20,Math.round((15+m*.10)/5)*5),PER=.085;
 const FOOD=[['tea',10,10,'ചായ','Tea'],['sul',8,8,'സുലൈമാനി','Sulaimani'],['vada',12,14,'പഴംപൊരി','Banana fritter'],['cake',15,16,'പ്ലം കേക്ക്','Plum cake'],['egg',25,28,'ഓംലെറ്റ്','Omelette'],['kall',40,42,'കല്ലുമ്മക്കായ','Mussels fry'],['bir',90,85,'തലശ്ശേരി ബിരിയാണി','Thalassery biryani']];

@@ -1,18 +1,18 @@
-import{Pan}from'./mapview.js?v=1798698461';
-import{shop as shopText,country as country_}from'./w-names.js?v=1798698461';import*as LD_ from'./w-land.js?v=1798698461';import*as FX_ from './fx.js?v=1798698461';
+import{Pan,Full}from'./mapview.js?v=1798699492';
+import{shop as shopText,country as country_}from'./w-names.js?v=1798699492';import*as LD_ from'./w-land.js?v=1798699492';import*as FX_ from './fx.js?v=1798699492';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import*as LK_ from './look.js?v=1798698461';import*as NI_ from './night.js?v=1798698461';
-import {Town50,words} from './t50.js?v=1798698461';
-const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798698461'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
-import {Heaven,Sky} from './sky.js?v=1798698461';
-import {Pace} from './pace.js?v=1798698461';
-import {Shade} from './shade.js?v=1798698461';
-import {Folk} from './folk.js?v=1798698461';
-import*as Re_ from './w-real.js?v=1798698461';
-import {steps} from './bag.js?v=1798698461';
-import {roll,knock,rest} from './roll.js?v=1798698461';
-import {Body} from './body.js?v=1798698461';
-import {Sound} from './sound.js?v=1798698461';
+import*as LK_ from './look.js?v=1798699492';import*as NI_ from './night.js?v=1798699492';
+import {Town50,words} from './t50.js?v=1798699492';
+const WD=!!window.TLW,W_=WD?await import('./world.js?v=1798699492'):null,T5=WD||!/[?&#]old\b/.test(location.search+location.hash),words_=l=>WD?W_.words(l):words(l),nm_=WD&&Object.entries(TX).forEach(([l,o])=>{for(const k in o)if(o[k]?.d?.ma)o[k].d.ma[2]=l==='ml'?'ലുങ്കിയും ബനിയനും':'Lungi and vest'}),SAVE_=WD?'tlw-p':T5?'tly-50p':'tly-nidhi';
+import {Heaven,Sky} from './sky.js?v=1798699492';
+import {Pace} from './pace.js?v=1798699492';
+import {Shade} from './shade.js?v=1798699492';
+import {Folk} from './folk.js?v=1798699492';
+import*as Re_ from './w-real.js?v=1798699492';
+import {steps} from './bag.js?v=1798699492';
+import {roll,knock,rest} from './roll.js?v=1798699492';
+import {Body} from './body.js?v=1798699492';
+import {Sound} from './sound.js?v=1798699492';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -21,11 +21,11 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {Life} from './life.js?v=1798698461';
-import {Drive} from './drive.js?v=1798698461';
-import{cabin,insideOf}from'./crew.js?v=1798698461';
+import {Life} from './life.js?v=1798699492';
+import {Drive} from './drive.js?v=1798699492';
+import{cabin,insideOf}from'./crew.js?v=1798699492';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {TX} from './text.js?v=1798698461';import {Nav} from './nav.js?v=1798698461';
+import {TX} from './text.js?v=1798699492';import {Nav} from './nav.js?v=1798699492';
 const $=i=>document.getElementById(i), V=(x,y,z)=>new THREE.Vector3(x,y,z), clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp, sst=THREE.MathUtils.smoothstep;
 const touch=matchMedia('(pointer:coarse)').matches, LOW=touch||/lite/.test(location.hash);
 let lang='ml', t=TX.ml;
@@ -100,8 +100,8 @@ const aniso=Math.min(LOW?3:8,R.capabilities.getMaxAnisotropy());
 const REST_=/^(?:bark_n|blue_n|brick_n|concrete_n|cream_n|green_n|jute_n|map|ochre_n|p_street_lamp_01_bulb|p_street_lamp_01_bulb_n|p_street_lamp_01_glass|p_street_lamp_01_glass_n|p_vintage_oil_lamp_glass|p_vintage_oil_lamp_glass_n|paver_n|pink_n|plaster_n|pz1|pz2|pz3|rose_n|rust|shutter|shutter_n|sky|stone_n|teal_n|wall_n|wood_n)\./,PG=f=>WD&&LOW&&REST_.test(f)?'rest':/^h_(silk|butta|zari|cloth|mundu|lungi)/.test(f)?'cloth':/^h_(head_[hij]|hair|hgrey|f_|k_|p_)/.test(f)?'women':/^h_(c|head_[lno])/.test(f)?'kids':/^h_(head_[d-g]|head_[abc]_g|skin_[d-g])/.test(f)?'men2':f.startsWith('h_')?'men':'core',PKS={},
  pk=n=>PKS[n]??=fetch(WD&&LOW?`./wpacks/w_${n}.json`:`./packs/${LOW?'m_':''}${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete PKS[n];return{}}),IL=new THREE.ImageLoader(),
  TXW=[],TC={},tex=(f,o={})=>f.startsWith('h_')||f[0]==='@'?TC[f+(o.srgb??1)]??=tex0(f,o):tex0(f,o),slim=async(s,o)=>{const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);const bl=new Blob([u],{type:s.slice(5,s.indexOf(';'))}),op={imageOrientation:o.flip?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};let m=await createImageBitmap(bl,op);if(LITE&&m.width>=512){const w=m.width>>1,h=m.height>>1;m.close();m=await createImageBitmap(bl,{...op,resizeWidth:w,resizeHeight:h,resizeQuality:'medium'})}return m},tex0=(f,o={})=>{let ok;const x=new THREE.Texture();TXW.push(x.w_=new Promise(r=>ok=()=>{x.w_=null;r();LM.itemEnd(f)}));LM.itemStart(f);const g=PG(f),put=i=>{x.image=i;x.needsUpdate=true;ok();o.on?.(x)},own=()=>IL.load(f[0]==='@'?`./folk/${LOW?'m/':''}${f.slice(1)}`:'./tex/'+f,put,undefined,ok);if(f[0]==='@')own();else if(!LOW&&g==='core')own();else pk(g).then(P=>{const s=P[f];if(!s)return own();const old=()=>IL.load(s,put,undefined,own);if(!LOW||f.startsWith('splat')||!self.createImageBitmap)return old();slim(s,o).then(m=>{x.flipY=false;x.onUpdate=()=>{x.onUpdate=null;m.close()};put(m)},old)});x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=aniso;x.flipY=o.flip??false;if(o.srgb!==0)x.colorSpace=THREE.SRGBColorSpace;return x};
-const SL_=WD?await import('./slim.js?v=1798698461'):null,part=(n,e,k)=>WD?SL_.glbOf((LOW&&SL_.can?'low_':'')+n,n).then(u=>unpack({u,done:LOW&&SL_.can},e,k)):fetch(`./${n}.json`).then(r=>r.json()).then(j=>unpack(j,e,k));const unpack0=j=>{if(j.u)return new GLTFLoader().parseAsync(j.u.buffer,'');if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
-const thin_=LOW?import('./thin.js?v=1798698461').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW&&!j.done){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
+const SL_=WD?await import('./slim.js?v=1798699492'):null,part=(n,e,k)=>WD?SL_.glbOf((LOW&&SL_.can?'low_':'')+n,n).then(u=>unpack({u,done:LOW&&SL_.can},e,k)):fetch(`./${n}.json`).then(r=>r.json()).then(j=>unpack(j,e,k));const unpack0=j=>{if(j.u)return new GLTFLoader().parseAsync(j.u.buffer,'');if(Uint8Array.fromBase64)return new GLTFLoader().parseAsync(Uint8Array.fromBase64(j.glb).buffer,'');const s=atob(j.glb),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(u.buffer,'')};
+const thin_=LOW?import('./thin.js?v=1798699492').catch(()=>null):null;const unpack=async(j,e,k)=>{const D=await unpack0(j);if(LOW&&!j.done){const t=await thin_;try{await t?.thin(D.scene,e,k)}catch(x){console.warn('thin',x?.message)}}return D};
 const peopleP=WD?part('folk_men',.0014,.3):part('people',.0035,.22),propsP=part('props',.035,.2);let PEOPLE,PROP={};
 let splatT,idle=()=>{};LM.onLoad=()=>idle();
 const MZ=WD?-1470:-200,MH=WD?2800:690,MW=WD?1740:690,MS=WD?1.25:2,MAP_=WD?'./tex/map3.jpg':'./tex/map.jpg';let LAND=null;
@@ -412,7 +412,16 @@ function choose(x,z,n){if(WD&&life?.town){const T=life.town;shut();if(G.auto&&!G
 const SPOT_=new Set(LD_.SPOTS.map(q=>q[0]));function places(E){const b=document.createElement('div');b.className='pl';for(const[k,x,z]of GO){const e=document.createElement('button');e.textContent=t.gp[k];e.onclick=()=>choose(x,z,t.gp[k]);b.append(e)}pg.querySelector('.mz').before(b);let a=null;E.onpointerdown=e=>a=[e.clientX,e.clientY];E.onclick=e=>{if(!a||Math.hypot(e.clientX-a[0],e.clientY-a[1])>8)return;const r=E.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*MW-260,z=(e.clientY-r.top)/r.height*MH+MZ;const pin=GO.map(q=>[q,Math.hypot(q[1]-x,q[2]-z)]).sort((a,b)=>a[1]-b[1])[0];if(pin[1]<15){choose(pin[0][1],pin[0][2],t.gp[pin[0][0]]);return}if(x<-160||hgt(x,z)<(WD?.5:.3)&&!(x>-152&&Math.abs(z-95)<4)||LAND&&LAND.box(x,z)===null)return;choose(x,z,'')}}
 // the names one reads when the whole country is in the frame
 const BIG_=()=>[['തലശ്ശേരി','Thalassery',110,190],...LD_.SPOTS.filter(q=>['dhar','mzbc','edak','mahe','kath','kuth','pano','chok','kopp','peri','pook','eran','pina','kodi','ponn'].includes(q[0])).map(q=>[q[1],q[2],q[3],q[4]])];
-function mapPage(){open(`<h2>${t.map}</h2><div class="m mz"><canvas width="${MW*MS}" height="${MH*MS}"></canvas></div><p style="margin:0 0 14px;font-size:15px">${t.mapn}</p><button id="ok">${t.close}</button>`);$('ok').onclick=shut;
+// the map of the whole country fills the screen: towns first, more names as one comes nearer
+function bigMap(){const M=lang==='ml',B=BIG_(),big=new Map(LD_.SPOTS.filter(q=>BIGK.includes(q[0])).map(q=>[q[0],1])),ord=[...GO].sort((a,b)=>(BIGK.indexOf(a[0])+99)%99-(BIGK.indexOf(b[0])+99)%99),SM=/^(bakery|tea|fish|stall|walk)/;
+ const items=[{n:B[0][M?0:1],x:B[0][2],z:B[0][3],r:0},...ord.map(([k,x,z])=>({k,n:t.gp[k],x,z,r:big.has(k)?1:SM.test(k)?4:/^(fort|pier|oldbus|bus|station|stadium|pabs|kubs|koor|cham|kutt|dbch|kodu|manj|moke|patt|pook|nala|kund)$/.test(k)?2:3,pin:true})),...PLACES.filter(q=>['Pier Road','Odathil Palli','Logan’s Road','Jubilee Road','TC Road','Chirakkara','Illikkunnu','Jagannath Temple'].includes(q[1])).map(q=>({n:q[M?0:1],x:q[2],z:q[3],r:4}))];
+ open(`<div class="wm"><button id="ok" class="cl" aria-label="${t.close}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="pl"></div><div class="zb"><button data-z="0" aria-label="${M?'ഞാൻ എവിടെ':'Where I am'}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.500"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4"/></svg></button><button data-z="1.6" aria-label="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-z=".625" aria-label="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><p>${t.mapn}</p></div>`,null);
+ const w=pg.querySelector('.wm'),pl_=w.querySelector('.pl');$('ok').onclick=shut;pl_.onpointerdown=e=>e.stopPropagation();for(const[k,x,z]of ord){const e=document.createElement('button');e.textContent=t.gp[k];e.onclick=()=>choose(x,z,t.gp[k]);pl_.append(e)}
+ const V_=Full({box:w,src:MAP_,x0:-260,z0:MZ,w:MW,h:MH,items,tiles:[[-170,-400,510,1090,'./reg/town_m.jpg'],...Object.entries(LAND?.B||{}).map(([k,b])=>[b.x0,b.z0,b.x1-b.x0,b.z1-b.z0,`./reg/${k}_m.jpg`])],me:()=>{const p=G.auto?au.p:pl.p;return[p.x,p.z,Math.PI-(G.auto?au.yaw:pl.yaw)]},others:()=>G.hs?[]:[...net.others.values()].map(o=>[o.p.x,o.p.z,'#'+new THREE.Color(o.col).getHexString()]),
+  pick(x,z,q){if(q){choose(x,z,q.n);return}if(x<-160||hgt(x,z)<.5&&!(x>-152&&Math.abs(z-95)<4)||LAND&&LAND.box(x,z)===null)return;choose(x,z,'')}});
+ w.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>+b.dataset.z?V_.zoom(+b.dataset.z):V_.me())}
+const BIGK=['pano','kuth','mahe','kath','mzbc','dhar','peri','chok','pina','kopp','ponn','kodi','pook','eran','edak'];
+function mapPage(){if(WD){bigMap();return}open(`<h2>${t.map}</h2><div class="m mz"><canvas width="${MW*MS}" height="${MH*MS}"></canvas></div><p style="margin:0 0 14px;font-size:15px">${t.mapn}</p><button id="ok">${t.close}</button>`);$('ok').onclick=shut;
  const cE=pg.querySelector('canvas'),c=cE.getContext('2d'),X=x=>(x+260)*MS,Z=z=>(z-MZ)*MS,im=new Image();{if(WD)cE.style.width=cE.style.maxWidth=Math.round(MW*(innerWidth<700?.95:1.15))+'px';const b=cE.parentNode,q=G.auto?au.p:pl.p,s=cE.clientWidth/(MW*MS);b.scrollLeft=X(q.x)*s-b.clientWidth/2;b.scrollTop=Z(q.z)*s-b.clientHeight/2}
  im.onload=()=>{c.drawImage(im,0,0,MW*MS,MH*MS);const L=(s,x,z)=>{c.font=`800 ${WD?19:27}px Anek,sans-serif`;c.textAlign='center';c.lineWidth=WD?5:7;c.strokeStyle='#f0dfba';c.lineJoin='round';c.strokeText(s,X(x),Z(z));c.fillStyle='#7a2c1a';c.fillText(s,X(x),Z(z))};for(const[ml,en,x,z]of PLACES)L(lang==='ml'?ml:en,x,z);
   if(G.step>=4){c.strokeStyle='#c4201a';c.lineWidth=11;c.lineCap='round';const x=X(-51.5),z=Z(-34);c.beginPath();c.moveTo(x-18,z-18);c.lineTo(x+18,z+18);c.moveTo(x+18,z-18);c.lineTo(x-18,z+18);c.stroke()}
